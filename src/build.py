@@ -349,7 +349,7 @@ TX = {
   "h1": "Débouchage 7j/7 à Bruxelles, en Wallonie et en Flandre", "tag": "Un coup de fil, et l'eau file.",
   "slides": [("sink", "01 · Évier & cuisine", "Bouché&nbsp;? <em>On arrive vite.</em>", "Un technicien équipé part dès votre appel, tous les jours de 6h à 21h. Prix annoncé avant de commencer.", "Évier & cuisine"),
              ("bathroom", "02 · WC, douche & salle de bain", "Débouché <em>sans casse.</em>", "Furet électrique et haute pression : on débouche sans abîmer la faïence, le carrelage ni vos tuyaux.", "Salle de bain"),
-             ("sewer", "03 · Égout & canalisations", "Égout bouché&nbsp;? <em>Haute pression.</em>", "Camion hydrocureur, inspection caméra et rapport pour votre assurance.", "Égout")],
+             ("sewer", "03 · Égout & canalisations", "Égout bouché&nbsp;? <em>Haute pression.</em>", "Haute pression, inspection caméra et rapport pour votre assurance.", "Égout")],
   "avail": ("Technicien disponible", "7j/7, 6h–21h"),
   "intro_chip": "Rapide · Propre · Honnête", "intro_title": "On ne fait pas que déboucher : <em>on règle le problème.</em>",
   "intro_lead": "Chaque intervention commence par comprendre pourquoi ça bloque. On débouche, on vérifie l'écoulement et on vous dit comment éviter que ça recommence.",
@@ -372,7 +372,7 @@ TX = {
   "h1": "Ontstopping 7/7 in Brussel, Vlaanderen en Wallonië", "tag": "Eén telefoontje, en het loopt weer.",
   "slides": [("sink", "01 · Gootsteen & keuken", "Verstopt? <em>Snel bij je.</em>", "Een uitgeruste technieker vertrekt meteen na je oproep, elke dag van 6 tot 21 uur. Prijs vooraf gekend.", "Gootsteen & keuken"),
              ("bathroom", "02 · Wc, douche & badkamer", "Ontstopt <em>zonder breekwerk.</em>", "Elektrische veer en hogedruk: we ontstoppen zonder tegels, porselein of leidingen te beschadigen.", "Badkamer"),
-             ("sewer", "03 · Riool & leidingen", "Riool verstopt? <em>Hogedruk.</em>", "Hogedrukwagen, camera-inspectie en verslag voor je verzekering.", "Riool")],
+             ("sewer", "03 · Riool & leidingen", "Riool verstopt? <em>Hogedruk.</em>", "Hogedruk, camera-inspectie en verslag voor je verzekering.", "Riool")],
   "avail": ("Technieker beschikbaar", "7/7, 6–21 uur"),
   "intro_chip": "Snel · Proper · Eerlijk", "intro_title": "We ontstoppen niet alleen: <em>we lossen het probleem op.</em>",
   "intro_lead": "Elke interventie begint met begrijpen waarom het vastzit. We ontstoppen, controleren de afvoer en zeggen je hoe je herhaling voorkomt.",
@@ -1050,7 +1050,7 @@ TX = {
   "h1": "Débouchage 7j/7 à Bruxelles, en Wallonie et en Flandre", "tag": "Un coup de fil, et l'eau file.",
   "slides": [("sink", "01 · Évier & cuisine", "Bouché&nbsp;? <em>On arrive vite.</em>", "Un technicien équipé part dès votre appel, tous les jours de 6h à 21h. Prix annoncé avant de commencer.", "Évier & cuisine"),
              ("bathroom", "02 · WC, douche & salle de bain", "Débouché <em>sans casse.</em>", "Furet électrique et haute pression : on débouche sans abîmer la faïence, le carrelage ni vos tuyaux.", "Salle de bain"),
-             ("sewer", "03 · Égout & canalisations", "Égout bouché&nbsp;? <em>Haute pression.</em>", "Camion hydrocureur, inspection caméra et rapport pour votre assurance.", "Égout")],
+             ("sewer", "03 · Égout & canalisations", "Égout bouché&nbsp;? <em>Haute pression.</em>", "Haute pression, inspection caméra et rapport pour votre assurance.", "Égout")],
   "avail": ("Technicien disponible", "7j/7, 6h–21h"),
   "intro_chip": "Rapide · Propre · Honnête", "intro_title": "On ne fait pas que déboucher : <em>on règle le problème.</em>",
   "intro_lead": "Chaque intervention commence par comprendre pourquoi ça bloque. On débouche, on vérifie l'écoulement et on vous dit comment éviter que ça recommence.",
@@ -1073,7 +1073,7 @@ TX = {
   "h1": "Ontstopping 7/7 in Brussel, Vlaanderen en Wallonië", "tag": "Eén telefoontje, en het loopt weer.",
   "slides": [("sink", "01 · Gootsteen & keuken", "Verstopt? <em>Snel bij je.</em>", "Een uitgeruste technieker vertrekt meteen na je oproep, elke dag van 6 tot 21 uur. Prijs vooraf gekend.", "Gootsteen & keuken"),
              ("bathroom", "02 · Wc, douche & badkamer", "Ontstopt <em>zonder breekwerk.</em>", "Elektrische veer en hogedruk: we ontstoppen zonder tegels, porselein of leidingen te beschadigen.", "Badkamer"),
-             ("sewer", "03 · Riool & leidingen", "Riool verstopt? <em>Hogedruk.</em>", "Hogedrukwagen, camera-inspectie en verslag voor je verzekering.", "Riool")],
+             ("sewer", "03 · Riool & leidingen", "Riool verstopt? <em>Hogedruk.</em>", "Hogedruk, camera-inspectie en verslag voor je verzekering.", "Riool")],
   "avail": ("Technieker beschikbaar", "7/7, 6–21 uur"),
   "intro_chip": "Snel · Proper · Eerlijk", "intro_title": "We ontstoppen niet alleen: <em>we lossen het probleem op.</em>",
   "intro_lead": "Elke interventie begint met begrijpen waarom het vastzit. We ontstoppen, controleren de afvoer en zeggen je hoe je herhaling voorkomt.",
@@ -1748,10 +1748,10 @@ def plomberie_strip(L):
 TRAVEL_FEE = 65
 PRICE_GRID = {
  "fr": [("Débouchage simple (ventouse pro, pompe)", 195), ("Débouchage au furet électrique", 240),
-        ("Débouchage au nettoyeur haute pression", 280), ("Débouchage à l'hydrocureuse (égout, colonne)", 370),
+        ("Débouchage au nettoyeur haute pression", 280), ("Débouchage haute pression (égout, colonne)", 370),
         ("Curage de canalisation", 235)],
  "nl": [("Eenvoudige ontstopping (pro-zuignap, pomp)", 195), ("Ontstopping met elektrische veer", 240),
-        ("Ontstopping met hogedrukreiniger", 280), ("Ontstopping met hogedrukwagen (riool, kolom)", 370),
+        ("Ontstopping met hogedrukreiniger", 280), ("Hogedrukontstopping (riool, kolom)", 370),
         ("Leidingreiniging", 235)],
 }
 PRICE_NOTE = {
