@@ -236,8 +236,9 @@ def gads_head():
     return ('\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
             'var _c=null;try{_c=localStorage.getItem("abs-consent");}catch(e){}var _g=_c==="1"?"granted":"denied";'
             'gtag("consent","default",{ad_storage:_g,ad_user_data:_g,ad_personalization:"denied",analytics_storage:"denied"});'
-            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");</script>'
-            '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '"></script>')
+            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");'
+            'addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;'
+            's.src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '";document.head.appendChild(s);},0);});</script>')
 
 
 def cookie_bar(L):
@@ -1199,7 +1200,7 @@ def hero_home(L):
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video hv-v3">
  <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high" decoding="async"></picture>
+  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
  <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
