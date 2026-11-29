@@ -1744,13 +1744,53 @@ def plomberie_strip(L):
  <span class="pl-go" aria-hidden="true">{ico("arrow")}</span>
 </a>'''
 
+# Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement). À faire valider par ABS.
+TRAVEL_FEE = 65
+PRICE_GRID = {
+ "fr": [("Débouchage simple (ventouse pro, pompe)", 195), ("Débouchage au furet électrique", 240),
+        ("Débouchage au nettoyeur haute pression", 280), ("Débouchage à l'hydrocureuse (égout, colonne)", 370),
+        ("Curage de canalisation", 235)],
+ "nl": [("Eenvoudige ontstopping (pro-zuignap, pomp)", 195), ("Ontstopping met elektrische veer", 240),
+        ("Ontstopping met hogedrukreiniger", 280), ("Ontstopping met hogedrukwagen (riool, kolom)", 370),
+        ("Leidingreiniging", 235)],
+}
+PRICE_NOTE = {
+ "fr": f"Prix indicatifs, TVA 6 % comprise (habitation de plus de 10 ans), hors déplacement ({TRAVEL_FEE} €). Le prix exact dépend de la situation, de l'accès et de l'heure : il vous est annoncé au téléphone avant l'intervention, et c'est ce prix qui figure sur la facture.",
+ "nl": f"Richtprijzen, btw 6 % inbegrepen (woning ouder dan 10 jaar), exclusief verplaatsing ({TRAVEL_FEE} €). De exacte prijs hangt af van de situatie, de toegang en het uur: je krijgt hem telefonisch vóór de interventie, en die prijs staat op de factuur.",
+}
+
+def price_grid(L, cls="", hl=None):
+    fr = L == "fr"
+    frm = "dès" if fr else "vanaf"
+    rows = "".join(('<li class="hl">' if hl == v else '<li>') + f'<span>{e(n)}</span><b><small>{frm}</small> {v} €</b></li>' for n, v in sorted(PRICE_GRID[L], key=lambda x: x[1]))
+    rows += f'<li class="tr"><span>{"Déplacement" if fr else "Verplaatsing"}</span><b>{TRAVEL_FEE} €</b></li>'
+    title = "Nos prix <em>à partir de</em>" if fr else "Onze prijzen <em>vanaf</em>"
+    lead = "Pour vous faire une idée avant d'appeler." if fr else "Om je een idee te geven voor je belt."
+    sid = "tarifs" if fr else "prijzen"
+    return (f'<section class="section {cls}" id="{sid}"><div class="wrap pg-wrap">\n {sh("Tarifs" if fr else "Prijzen", title, lead)}\n'
+            f' <div class="pg reveal"><ul class="pg-list">{rows}</ul><p class="pg-note">{e(PRICE_NOTE[L])}</p>\n'
+            f' {btn_call(L, "btn-lg", UI[L]["call_now"])}</div>\n</div></section>')
+
+def faq_with_price(L, faq, price):
+    """Ajoute le prix « à partir de » au début de la réponse sur le coût."""
+    if not price: return faq
+    fr = L == "fr"
+    pre = (f"À titre indicatif : à partir de {price} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if fr else
+           f"Ter indicatie: vanaf {price} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). ")
+    out = []
+    for q, a in faq:
+        if (fr and q.lower().startswith("combien coûte")) or (not fr and q.lower().startswith("hoeveel kost")):
+            a = pre + a
+        out.append([q, a])
+    return out
+
 def page_home(L):
     u = UI[L]; t = TX[L]
     body = hero_home(L) + f'''
 <section class="section soft" id="services"><div class="wrap">
  {sh(t["cards_chip"], t["cards_title"], t["cards_lead"])}
  {cards(L)}
-</div></section>''' + diagnostic(L) + zones_section(L) + gmb_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
+</div></section>''' + diagnostic(L) + price_grid(L) + zones_section(L) + gmb_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
     schemas = [business_schema(L), faq_schema([qa for _, qs in HOME_FAQ[L] for qa in qs]),
                {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "inLanguage": f"{L}-BE"}]
     return layout(L, "", u["home_title"], u["home_desc"], body, "", schemas)
@@ -1789,7 +1829,8 @@ def plomberie_side(L):
 
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
-    price = f'<div class="sv-price"><b>{u["on_quote"]}</b><span>{"Prix annoncé avant l’intervention" if L=="fr" else "Prijs vooraf meegedeeld"}</span></div>'
+    pfrom = (f'{"Dès" if L == "fr" else "Vanaf"} {s["price"]} €') if s["price"] else u["on_quote"]
+    price = f'<div class="sv-price"><b>{pfrom}</b><span>{"Prix annoncé avant l’intervention" if L=="fr" else "Prijs vooraf meegedeeld"}</span></div>'
     signs = "".join(f'<li>{ico("alert")}<span>{e(x)}</span></li>' for x in c["signs"])
     causes = "".join(f'<li>{ico("help")}<span>{e(x)}</span></li>' for x in c["causes"])
     method = "".join(f'<li class="reveal" data-d="{i}"><span class="num">{ico(ic)}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, ((a, b), ic) in enumerate(zip(c["method"], ["help", "zap", "check", "shield"])))
@@ -1807,7 +1848,7 @@ def page_service(L, s):
   <div class="box reveal" data-d="1"><h2><span class="ic b">{ico("help")}</span>{u["sv_causes"]}</h2><ul class="list b">{causes}</ul></div>
  </div>
  <div class="tip reveal"><span class="ic">{ico("alert")}</span><div><h3>{u["sv_tip"]}</h3><p>{e(tip)}</p></div></div>
-</div></section>''' + diagnostic(L, pre=s["id"]) + gmb_section(L) + faq_section(L, c["faq"]) + f'''
+</div></section>''' + diagnostic(L, pre=s["id"]) + (price_grid(L, hl=s["price"]) if s["price"] else "") + gmb_section(L) + faq_section(L, faq_with_price(L, c["faq"], s["price"])) + f'''
 <section class="section soft"><div class="wrap">
  {sh(u["s_kick"], u["sv_other"], u["sv_zone"] + ".")}
  {cards(L, exclude=s["id"])}
@@ -1848,7 +1889,7 @@ def page_service(L, s):
     if s["price"]:
         svc_schema["offers"] = {"@type": "Offer", "priceCurrency": "EUR", "price": s["price"],
                                 "priceSpecification": {"@type": "PriceSpecification", "minPrice": s["price"], "priceCurrency": "EUR"}}
-    return layout(L, s["slug"][L], c["title"], c["desc"], body, s["slug"][other], [business_schema(L), svc_schema, faq_schema(c["faq"]), crumbs_schema(crumbs)])
+    return layout(L, s["slug"][L], c["title"], c["desc"], body, s["slug"][other], [business_schema(L), svc_schema, faq_schema(faq_with_price(L, c["faq"], s["price"])), crumbs_schema(crumbs)])
 
 def page_about(L):
     u = UI[L]; a = ABOUT[L]; other = u["other"]
