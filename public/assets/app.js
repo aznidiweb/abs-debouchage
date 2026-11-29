@@ -367,6 +367,9 @@
     }); });
   })();
 
+  /* ---------- Barre mobile : « Questions » renvoie à la FAQ de l'accueil si la page n'en a pas ---------- */
+  d.querySelectorAll("[data-faq-home]").forEach(function(a){ if(!d.getElementById("faq")) a.setAttribute("href", a.getAttribute("data-faq-home")); });
+
   /* ---------- Fiche Google : la carte ne se charge que sur clic (aucun cookie Google avant) ---------- */
   d.querySelectorAll("[data-gmap]").forEach(function(box){
     var b=box.querySelector(".gm-load"); if(!b) return;

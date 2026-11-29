@@ -1143,11 +1143,11 @@ def footer(L):
  </div>
 </div></footer>
 <nav class="tbar" aria-label="{"Accès rapide" if fr else "Snelle toegang"}">
- <a class="tb-i" href="#services">{ico("wrench")}<span>{"Services" if fr else "Diensten"}</span></a>
- <a class="tb-i" href="#zones">{ico("pin")}<span>Zones</span></a>
+ <a class="tb-i" href="{url(L, "")}#services">{ico("wrench")}<span>{"Services" if fr else "Diensten"}</span></a>
+ <a class="tb-i" href="{url(L, "")}#zones">{ico("pin")}<span>Zones</span></a>
  <a class="tb-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}</a>
  <a class="tb-i" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a>
- <a class="tb-i" href="#faq">{ico("help")}<span>{"Questions" if fr else "Vragen"}</span></a>
+ <a class="tb-i" href="#faq" data-faq-home="{url(L, "")}#faq">{ico("help")}<span>{"Questions" if fr else "Vragen"}</span></a>
 </nav>'''
 
 # ---------------------------------------------------------------- héros diaporama
