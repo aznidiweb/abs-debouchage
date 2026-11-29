@@ -624,7 +624,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
     data = {"svc": svc, "ui": ui, "num": WHATSAPP, "pre": pre}
     order = ["wc", "evier", "douche", "egout", "plomberie", "autre"]
     short = {"wc": ("WC", "Wc"), "evier": ("Évier, lavabo, cuisine", "Gootsteen, lavabo, keuken"), "douche": ("Douche, bain", "Douche, bad"), "egout": ("Égout, cave", "Riool, kelder"), "plomberie": ("Plomberie, fuite", "Loodgieter, lek")}
-    opts = "".join(f'<button type="button" class="d-opt" data-svc="{i}" aria-pressed="false">{ico(svc_by_id(i)["icon"] if i != "autre" else "help")}<span>{e(short[i][0 if L == "fr" else 1] if i in short else svc[i]["name"])}</span></button>' for i in order)
+    opts = "".join(f'<button type="button" class="d-opt" data-svc="{i}" aria-pressed="false">{ico(svc_by_id(i)["icon"] if i != "autre" else "help")}<span>{e(short[i][0 if L == "fr" else 1] if i in short else svc[i]["name"])}{f'<small class="d-from">{u["from"]} {svc[i]["price"]} €</small>' if svc[i].get("price") else ""}</span></button>' for i in order)
     uid = f"dg-{L}-{pre or 'x'}"
     pros = "".join(f'<li>{ico("check")}{e(p)}</li>' for p in U["pros"])
     return f'''<section class="section dark diag-sec on-dark" id="diagnostic">
@@ -1411,8 +1411,11 @@ def diagnostic(L, pre=None, photo="pipecam"):
         ph, pos = RQ_PH[pid]; u = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*.62)}&q=65"
         return (f'<span class="rq-img"><img src="{u(260)}" srcset="{u(180)} 180w, {u(260)} 260w, {u(400)} 400w" sizes="(max-width:560px) 30vw, 150px" '
                 f'alt="" width="260" height="161" loading="lazy" decoding="async" style="object-position:{pos}"></span>')
-    cards = "".join(f'<label class="rq-card"><input type="radio" name="problem" value="{pid}">{rq_img(pid, icon)}<span class="rq-l">{e(lfr if fr else lnl)}</span></label>'
-                    for pid, icon, lfr, lnl, _ in REQ_PROBLEMS)
+    def rq_from(sid):
+        pr = next((x["price"] for x in SERVICES if x["id"] == sid), None) if sid else None
+        return f'<small class="rq-from">{"dès" if fr else "vanaf"} {pr} €</small>' if pr else ""
+    cards = "".join(f'<label class="rq-card"><input type="radio" name="problem" value="{pid}">{rq_img(pid, icon)}<span class="rq-l">{e(lfr if fr else lnl)}{rq_from(sid)}</span></label>'
+                    for pid, icon, lfr, lnl, sid in REQ_PROBLEMS)
     urg = "".join(f'<label class="rq-urg rq-u-{k}"><input type="radio" name="urgency" value="{k}"><span class="rq-ui">{ico(ic)}</span><span class="rq-ut"><b>{e(a)}</b><small>{e(b)}</small></span></label>'
                   for k, ic in (("urgent", "alert"), ("soon", "clock"), ("quote", "file")) for a, b in [R["urg"][k]])
     steps_bar = "".join("<i></i>" for _ in R["steps"])
@@ -1790,7 +1793,7 @@ def page_home(L):
 <section class="section soft" id="services"><div class="wrap">
  {sh(t["cards_chip"], t["cards_title"], t["cards_lead"])}
  {cards(L)}
-</div></section>''' + diagnostic(L) + price_grid(L) + zones_section(L) + gmb_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
+</div></section>''' + diagnostic(L) + zones_section(L) + gmb_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
     schemas = [business_schema(L), faq_schema([qa for _, qs in HOME_FAQ[L] for qa in qs]),
                {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "inLanguage": f"{L}-BE"}]
     return layout(L, "", u["home_title"], u["home_desc"], body, "", schemas)
@@ -1845,7 +1848,7 @@ def quick_answer(L, s):
 
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
-    pfrom = (f'{"Dès" if L == "fr" else "Vanaf"} {s["price"]} €') if s["price"] else u["on_quote"]
+    pfrom = u["on_quote"]
     price = f'<div class="sv-price"><b>{pfrom}</b><span>{"Prix annoncé avant l’intervention" if L=="fr" else "Prijs vooraf meegedeeld"}</span></div>'
     signs = "".join(f'<li>{ico("alert")}<span>{e(x)}</span></li>' for x in c["signs"])
     causes = "".join(f'<li>{ico("help")}<span>{e(x)}</span></li>' for x in c["causes"])
@@ -1864,7 +1867,7 @@ def page_service(L, s):
   <div class="box reveal" data-d="1"><h2><span class="ic b">{ico("help")}</span>{u["sv_causes"]}</h2><ul class="list b">{causes}</ul></div>
  </div>
  <div class="tip reveal"><span class="ic">{ico("alert")}</span><div><h3>{u["sv_tip"]}</h3><p>{e(tip)}</p></div></div>
-</div></section>''' + diagnostic(L, pre=s["id"]) + (price_grid(L, hl=s["price"]) if s["price"] else "") + gmb_section(L) + faq_section(L, faq_with_price(L, c["faq"], s["price"])) + f'''
+</div></section>''' + diagnostic(L, pre=s["id"]) + gmb_section(L) + faq_section(L, faq_with_price(L, c["faq"], s["price"])) + f'''
 <section class="section soft"><div class="wrap">
  {sh(u["s_kick"], u["sv_other"], u["sv_zone"] + ".")}
  {cards(L, exclude=s["id"])}
