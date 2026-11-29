@@ -342,12 +342,8 @@
   (function(){
     var cfg=w.ABS_ADS, bar=d.querySelector(".ck-bar"); if(!cfg||!cfg.id||!bar) return;
     var KEY="abs-consent", st=null; try{st=localStorage.getItem(KEY);}catch(e){}
-    var ok=st==="1"?"granted":"denied";
-    w.dataLayer=w.dataLayer||[]; w.gtag=function(){w.dataLayer.push(arguments);};
-    w.gtag("consent","default",{ad_storage:ok,ad_user_data:ok,ad_personalization:"denied",analytics_storage:"denied"});
-    w.gtag("set","ads_data_redaction",true);
-    w.gtag("js",new Date()); w.gtag("config",cfg.id);
-    var s=d.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+encodeURIComponent(cfg.id); d.head.appendChild(s);
+    /* la balise et le consentement par défaut sont posés dans le <head> (build.py : gads_head) */
+    if(!w.gtag){ w.dataLayer=w.dataLayer||[]; w.gtag=function(){w.dataLayer.push(arguments);}; }
     function grant(){ w.gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted"}); w.gtag("set","ads_data_redaction",false); }
     function conv(label){ if(label&&w.gtag) w.gtag("event","conversion",{send_to:cfg.id+"/"+label}); }
     d.addEventListener("click",function(ev){

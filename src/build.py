@@ -174,7 +174,7 @@ def faq_schema(items):
 
 def business_schema(L):
     return {
-        "@context": "https://schema.org", "@type": ["Plumber", "EmergencyService"], "@id": SITE_URL + "/#business",
+        "@context": "https://schema.org", "@type": ["LocalBusiness", "Plumber", "EmergencyService"], "@id": SITE_URL + "/#business",
         "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "telephone": PHONE_TEL, "email": EMAIL, "sameAs": [u_ for k_, n_, u_ in SOCIAL if u_] + [GBP_MAPS_URL], "hasMap": GBP_MAPS_URL,
         "vatID": VAT_RAW, "image": SITE_URL + "/assets/og.png", "logo": SITE_URL + "/assets/logo.png",
         "priceRange": "€€", "currenciesAccepted": "EUR",
@@ -228,6 +228,17 @@ def urg_dialog(L):
  <ol class="urg-steps">{steps}</ol>
  <div class="urg-cta">{btn_call(L, "btn-lg btn-block", T["call"] + " · " + PHONE_DISPLAY)}</div>
 </dialog>'''
+
+def gads_head():
+    """Balise Google Ads dans le <head>, en mode consentement avancé (tout refusé par défaut)."""
+    if not GADS_ID:
+        return ""
+    return ('\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
+            'var _c=null;try{_c=localStorage.getItem("abs-consent");}catch(e){}var _g=_c==="1"?"granted":"denied";'
+            'gtag("consent","default",{ad_storage:_g,ad_user_data:_g,ad_personalization:"denied",analytics_storage:"denied"});'
+            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");</script>'
+            '\n<script async src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '"></script>')
+
 
 def cookie_bar(L):
     """Bandeau de consentement : présent seulement quand la mesure Google Ads est active (GADS_ID)."""
@@ -285,9 +296,9 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/video/hero-v2-480.avif 480w, /assets/video/hero-v2-800.avif 800w, /assets/video/hero-v2-941.avif 941w, /assets/video/hero-v2-1400.avif 1400w" imagesizes="(max-width:960px) 100vw, min(52vw, 760px)" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
 </head>
 <body>
@@ -886,7 +897,7 @@ def faq_schema(items):
 
 def business_schema(L):
     return {
-        "@context": "https://schema.org", "@type": ["Plumber", "EmergencyService"], "@id": SITE_URL + "/#business",
+        "@context": "https://schema.org", "@type": ["LocalBusiness", "Plumber", "EmergencyService"], "@id": SITE_URL + "/#business",
         "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "telephone": PHONE_TEL, "email": EMAIL, "sameAs": [u_ for k_, n_, u_ in SOCIAL if u_] + [GBP_MAPS_URL], "hasMap": GBP_MAPS_URL,
         "vatID": VAT_RAW, "image": SITE_URL + "/assets/og.png", "logo": SITE_URL + "/assets/logo.png",
         "priceRange": "€€", "currenciesAccepted": "EUR",
@@ -986,9 +997,9 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" type="image/avif" imagesrcset="/assets/video/hero-v2-480.avif 480w, /assets/video/hero-v2-800.avif 800w, /assets/video/hero-v2-941.avif 941w, /assets/video/hero-v2-1400.avif 1400w" imagesizes="(max-width:960px) 100vw, min(52vw, 760px)" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
 </head>
 <body>
@@ -1188,7 +1199,7 @@ def hero_home(L):
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video hv-v3">
  <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=70" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=640&q=70 640w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=70 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=70 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=70 1920w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=2560&q=70 2560w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high" decoding="async"></picture>
+  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high" decoding="async"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
  <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
