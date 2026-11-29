@@ -1827,6 +1827,22 @@ def plomberie_side(L):
     li = "".join(f'<li>{ico(i)}<span>{e(t)}</span></li>' for i, t in items)
     return f'''<div class="pl-side"><p class="pl-side-t">{"Ce qu'on fait" if fr else "Wat we doen"}</p><ul>{li}</ul><p class="pl-side-s">{"Devis gratuit · 7j/7 · 6h–21h" if fr else "Gratis offerte · 7/7"}</p></div>'''
 
+def quick_answer(L, s):
+    """Réponse directe en tête de page de service (citable par Google et les IA)."""
+    fr = L == "fr"; c = s[L]; n = c["name"]
+    if fr:
+        t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, à Bruxelles, en Wallonie et en Flandre, tous les jours de 6h à 21h, week-end compris. "
+             + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if s["price"] else "Le prix dépend de la situation. ")
+             + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : le prix exact vous est donné avant le départ du technicien.")
+        h = "En bref"
+    else:
+        t = (f"{BRAND} komt voor: {n[0].lower() + n[1:]}, in Brussel, Vlaanderen en Wallonië, elke dag van 6 tot 21 uur, ook in het weekend. "
+             + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). " if s["price"] else "De prijs hangt af van de situatie. ")
+             + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de exacte prijs voor de technieker vertrekt.")
+        h = "In het kort"
+    upd = "Page mise à jour en novembre 2026." if fr else "Pagina bijgewerkt in november 2026."
+    return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2><p>{e(t)}</p><p class="qa-up">{upd}</p></div></div></section>'
+
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
     pfrom = (f'{"Dès" if L == "fr" else "Vanaf"} {s["price"]} €') if s["price"] else u["on_quote"]
@@ -1842,7 +1858,7 @@ def page_service(L, s):
     communes = ", ".join(x[0] if L == "fr" else x[1] for x in COMMUNES)
     slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c["intro"], c["name"])]
     body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Bruxelles et toute la Belgique" if L == "fr" else "Interventie 7/7 · Brussel en heel België"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
-<section class="section"><div class="wrap">
+''' + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
  <div class="cols2">
   <div class="box reveal"><h2><span class="ic">{ico("alert")}</span>{u["sv_signs"]}</h2><ul class="list">{signs}</ul></div>
   <div class="box reveal" data-d="1"><h2><span class="ic b">{ico("help")}</span>{u["sv_causes"]}</h2><ul class="list b">{causes}</ul></div>
