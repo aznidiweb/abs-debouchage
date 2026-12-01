@@ -444,8 +444,8 @@ def footer(L):
 
 # ---------------------------------------------------------------- héros diaporama
 def hero_trust(L):
-    items = (("Prix annoncé avant de partir", "Facture avec TVA", "7j/7 · 6h–21h") if L == "fr"
-             else ("Prijs vooraf aan de telefoon", "Factuur met btw", "7/7 · 6–21 uur"))
+    items = (("Sur place au plus vite", "Prix et heure d'arrivée annoncés à l'appel", "Facture avec TVA", "7j/7 · 6h–21h") if L == "fr"
+             else ("Snel ter plaatse", "Prijs en aankomsttijd vooraf aan de telefoon", "Factuur met btw", "7/7 · 6–21 uur"))
     return '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>'
 
 def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side=""):
@@ -1841,12 +1841,12 @@ def quick_answer(L, s):
     if fr:
         t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, à Bruxelles, en Wallonie et en Flandre, tous les jours de 6h à 21h, week-end compris. "
              + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if s["price"] else "Le prix dépend de la situation. ")
-             + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : le prix exact vous est donné avant le départ du technicien.")
+             + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : on vous donne le prix et l'heure d'arrivée avant le départ du technicien, et on vient au plus vite.")
         h = "En bref"
     else:
         t = (f"{BRAND} komt voor: {n[0].lower() + n[1:]}, in Brussel, Vlaanderen en Wallonië, elke dag van 6 tot 21 uur, ook in het weekend. "
              + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). " if s["price"] else "De prijs hangt af van de situatie. ")
-             + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de exacte prijs voor de technieker vertrekt.")
+             + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de prijs en het aankomstuur voor de technieker vertrekt, en we komen zo snel mogelijk.")
         h = "In het kort"
     upd = "Page mise à jour en novembre 2026." if fr else "Pagina bijgewerkt in november 2026."
     return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2><p>{e(t)}</p><p class="qa-up">{upd}</p></div></div></section>'
