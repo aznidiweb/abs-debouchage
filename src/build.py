@@ -443,6 +443,11 @@ def footer(L):
 <div class="mbar">{btn_call(L, "", u["call"])}<a class="btn btn-wa" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a></div>'''
 
 # ---------------------------------------------------------------- héros diaporama
+def hero_trust(L):
+    items = (("Prix annoncé avant de partir", "Facture avec TVA", "7j/7 · 6h–21h") if L == "fr"
+             else ("Prijs vooraf aan de telefoon", "Factuur met btw", "7/7 · 6–21 uur"))
+    return '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>'
+
 def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side=""):
     """slides : liste de (photo, kicker, titre_html, texte, libellé_barre)"""
     u = UI[L]; t = TX[L]
@@ -466,7 +471,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
   {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
   <div class="slide-txt">{txts}</div>
   {extra}
-  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
   {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
   <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
  </div>
@@ -502,7 +507,7 @@ def hero_home(L):
    
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
-   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
    <ul class="hp-checks">{checks}</ul>
   </div>
  </div>
@@ -1174,7 +1179,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
   {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
   <div class="slide-txt">{txts}</div>
   {extra}
-  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
   {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
   <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
  </div>
@@ -1210,7 +1215,7 @@ def hero_home(L):
    
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
-   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
    <ul class="hp-checks">{checks}</ul>
   </div>
  </div>
@@ -1860,7 +1865,7 @@ def page_service(L, s):
     crumbs = [(u["home"], abs_url(L)), (c["name"], abs_url(L, s["slug"][L]))]
     communes = ", ".join(x[0] if L == "fr" else x[1] for x in COMMUNES)
     slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c["intro"], c["name"])]
-    body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Bruxelles et toute la Belgique" if L == "fr" else "Interventie 7/7 · Brussel en heel België"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
+    body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Wallonie, Flandre, Bruxelles" if L == "fr" else "Interventie 7/7 · Vlaanderen, Wallonië, Brussel"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
 ''' + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
  <div class="cols2">
   <div class="box reveal"><h2><span class="ic">{ico("alert")}</span>{u["sv_signs"]}</h2><ul class="list">{signs}</ul></div>
