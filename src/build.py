@@ -250,7 +250,7 @@ def gads_head():
     return ('\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
             'var _c=null;try{_c=localStorage.getItem("abs-consent");}catch(e){}var _g=_c==="1"?"granted":"denied";'
             'gtag("consent","default",{ad_storage:_g,ad_user_data:_g,ad_personalization:"denied",analytics_storage:"denied"});'
-            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");' + gads_phone() +
+            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");'
             'addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;'
             's.src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '";document.head.appendChild(s);},0);});</script>')
 
@@ -264,7 +264,7 @@ def cookie_bar(L):
            if fr else "We tellen de oproepen via onze Google-advertenties. Met je akkoord gebruiken we daarvoor een meetcookie. Niets meer.")
     more = "En savoir plus" if fr else "Meer info"
     yes, no = ("Accepter", "Refuser") if fr else ("Akkoord", "Weigeren")
-    cfg = json.dumps({"id": GADS_ID, "call": GADS_CALL, "wa": GADS_WA, "form": GADS_FORM})
+    cfg = json.dumps({"id": GADS_ID, "call": GADS_CALL, "wa": GADS_WA, "form": GADS_FORM, "phone": GADS_PHONE, "num": PHONE_DISPLAY}, ensure_ascii=False)
     return (f'<script>window.ABS_ADS={cfg}</script>'
             f'<div class="ck-bar" role="region" aria-label="Cookies" hidden>'
             f'<p>{e(txt)} <a href="{url(L, UI[L]["privacy_slug"])}">{more}</a></p>'
@@ -350,8 +350,8 @@ PHOTOS = {
 SVC_PHOTO = {"wc": "wc", "sanibroyeur": "wallwork", "evier": "sink", "lavabo": "siphon", "douche": "bathroom",
              "baignoire": "bath", "cuisine": "pipes", "egout": "sewer", "fosse": "sewer", "siphon": "floordrain", "camera": "pipecam", "plomberie": "pipes"}
 
-def photo_url(key, w=1200, h=None):
-    return f"https://images.unsplash.com/{PHOTOS[key][0]}?auto=format&fit=crop&w={w}{f'&h={h}' if h else ''}&q=72"
+def photo_url(key, w=960, h=None):
+    return f"https://images.unsplash.com/{PHOTOS[key][0]}?auto=format&fit=crop&w={w}{f'&h={h}' if h else ''}&q=62"
 
 def img(key, L, eager=False, sizes="(max-width: 960px) 100vw, 600px", widths=(480, 800, 1200, 1600)):
     src = ", ".join(f"{photo_url(key, w)} {w}w" for w in widths)
@@ -424,7 +424,7 @@ def header(L, alt_url, current=""):
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<div class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
+<header class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
  <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
  <nav class="nav" id="nav" aria-label="Navigation">
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>
@@ -436,7 +436,7 @@ def header(L, alt_url, current=""):
  <div class="lang" role="group" aria-label="Langue / Taal">{lang_sw}</div>
  <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
  <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
-</div></div></div>'''
+</div></div></header>'''
 
 def footer(L):
     """Pied de page compact : tous les liens restent présents (référencement), sur moins de place."""
@@ -451,7 +451,7 @@ def footer(L):
  <nav class="fc-svc" aria-label="{u["foot_services"]}"><details class="fc-dt" open><summary><h2 class="fh">{u["foot_services"]}</h2>{ico("chev")}</summary><ul>{svc}</ul></details></nav>
  <div class="fc-bottom">
   <p class="fc-legal">© {datetime.date.today().year} {BRAND} · {LEGAL_NAME} · {STREET}, {POSTCODE} {CITY[L]} · {u["vat"]} {VAT}</p>
-  <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
+  <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["legal_slug"])}">{u["legal"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
  </div>
 </div></footer>
 <div class="mbar">{btn_call(L, "", u["call"])}<a class="btn btn-wa" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a></div>'''
@@ -1056,8 +1056,8 @@ PHOTOS = {
 SVC_PHOTO = {"wc": "wc", "sanibroyeur": "wallwork", "evier": "sink", "lavabo": "siphon", "douche": "bathroom",
              "baignoire": "bath", "cuisine": "pipes", "egout": "sewer", "fosse": "sewer", "siphon": "floordrain", "camera": "pipecam", "plomberie": "pipes"}
 
-def photo_url(key, w=1200, h=None):
-    return f"https://images.unsplash.com/{PHOTOS[key][0]}?auto=format&fit=crop&w={w}{f'&h={h}' if h else ''}&q=72"
+def photo_url(key, w=960, h=None):
+    return f"https://images.unsplash.com/{PHOTOS[key][0]}?auto=format&fit=crop&w={w}{f'&h={h}' if h else ''}&q=62"
 
 def img(key, L, eager=False, sizes="(max-width: 960px) 100vw, 600px", widths=(480, 800, 1200, 1600)):
     src = ", ".join(f"{photo_url(key, w)} {w}w" for w in widths)
@@ -1130,7 +1130,7 @@ def header(L, alt_url, current=""):
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<div class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
+<header class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
  <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
  <nav class="nav" id="nav" aria-label="Navigation">
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>
@@ -1142,7 +1142,7 @@ def header(L, alt_url, current=""):
  <div class="lang" role="group" aria-label="Langue / Taal">{lang_sw}</div>
  <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
  <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
-</div></div></div>'''
+</div></div></header>'''
 
 def footer(L):
     """Pied de page compact : tous les liens restent présents (référencement), sur moins de place."""
@@ -1158,7 +1158,7 @@ def footer(L):
  <div class="fc-bottom">
   <p class="fc-legal">© {datetime.date.today().year} {BRAND} · {LEGAL_NAME} · {STREET}, {POSTCODE} {CITY[L]} · {u["vat"]} {VAT}</p>
   <ul class="fc-links fc-guides">{"".join(f'<li><a href="{url(L, g["slug"][L])}">{e(g[L]["nav"])}</a></li>' for g in GUIDES)}</ul>
-  <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
+  <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["legal_slug"])}">{u["legal"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
  </div>
 </div></footer>
 <nav class="tbar" aria-label="{"Accès rapide" if fr else "Snelle toegang"}">
@@ -1219,7 +1219,7 @@ def hero_home(L):
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video hv-v3">
  <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
+  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
  <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
@@ -1970,6 +1970,44 @@ def page_privacy(L):
              else "Privacybeleid van ABS Débouchage: gegevens via telefoon en WhatsApp, bewaartermijn, cookies en je rechten volgens de AVG (GDPR).")
     return layout(L, u["privacy_slug"], f"{t} | {BRAND}", pdesc, body, UI[other]["privacy_slug"], current="solid")
 
+def page_legal(L):
+    """Mentions légales (Code de droit économique, livre XII) : uniquement les informations confirmées."""
+    u = UI[L]; other = u["other"]; fr = L == "fr"
+    bce = VAT.replace("BE ", "")
+    if fr:
+        t = "Mentions légales"
+        rows = [("Éditeur du site", f"{LEGAL_NAME}, exploitant la marque {BRAND}"),
+                ("Siège", f"{STREET}, {POSTCODE} {CITY[L]}, Belgique"),
+                ("Numéro d'entreprise (BCE)", bce),
+                ("Numéro de TVA", VAT),
+                ("Téléphone", f'<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>'),
+                ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
+                ("Activité", "Débouchage de canalisations et petits travaux de plomberie"),
+                ("Hébergement", "Cloudflare, Inc. (cloudflare.com)")]
+        extra = ["Photos d'illustration : Unsplash. Les textes et le logo appartiennent à ABS Débouchage ; toute reproduction demande notre accord.",
+                 "Les informations du site sont données à titre indicatif ; le prix exact est annoncé avant chaque intervention."]
+        desc = "Mentions légales d'ABS Débouchage : éditeur, siège, numéro d'entreprise, TVA, contact et hébergement du site."
+        priv = f'Pour vos données personnelles, voir notre <a href="{url(L, u["privacy_slug"])}">politique de confidentialité</a>.'
+    else:
+        t = "Wettelijke vermeldingen"
+        rows = [("Uitgever van de site", f"{LEGAL_NAME}, uitbater van het merk {BRAND}"),
+                ("Maatschappelijke zetel", f"{STREET}, {POSTCODE} {CITY[L]}, België"),
+                ("Ondernemingsnummer (KBO)", bce),
+                ("Btw-nummer", VAT),
+                ("Telefoon", f'<a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a>'),
+                ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
+                ("Activiteit", "Ontstopping van leidingen en kleine loodgieterswerken"),
+                ("Hosting", "Cloudflare, Inc. (cloudflare.com)")]
+        extra = ["Illustratiefoto's: Unsplash. De teksten en het logo zijn eigendom van ABS Débouchage; overname alleen met onze toestemming.",
+                 "De informatie op de site is indicatief; de juiste prijs wordt vóór elke interventie meegedeeld."]
+        desc = "Wettelijke vermeldingen van ABS Débouchage: uitgever, zetel, ondernemingsnummer, btw, contact en hosting van de site."
+        priv = f'Voor je persoonsgegevens, zie ons <a href="{url(L, u["privacy_slug"])}">privacybeleid</a>.'
+    dl = "".join(f"<dt>{e(k)}</dt><dd>{v if v.startswith('<a ') else e(v)}</dd>" for k, v in rows)
+    body = f'''<section class="section page-top"><div class="wrap">
+ <h1 style="font-size:clamp(32px,4vw,46px);margin-bottom:28px">{e(t)}</h1>
+ <div class="prose"><dl class="legal-dl">{dl}</dl>{"".join(f"<p>{e(x)}</p>" for x in extra)}<p>{priv}</p></div></div></section>'''
+    return layout(L, u["legal_slug"], f"{t} | {BRAND}", desc, body, UI[other]["legal_slug"], current="solid")
+
 # ---------------------------------------------------------------- pages locales et guides
 import unicodedata
 from local_data import LOCAL, HABITAT, GUIDES
@@ -2271,6 +2309,7 @@ def build():
         write(pre + u["about_slug"] + ".html", page_about(L))
         write(pre + u["contact_slug"] + ".html", page_contact(L))
         write(pre + u["privacy_slug"] + ".html", page_privacy(L))
+        write(pre + u["legal_slug"] + ".html", page_legal(L))
         for c in COMMUNES:
             write(pre + commune_slug(L, c) + ".html", page_commune(L, c))
         for g in GUIDES:
@@ -2281,7 +2320,7 @@ def build():
 
     pairs = [("", "", "1.0")] + [(s["slug"]["fr"], s["slug"]["nl"], "0.9") for s in SERVICES] + \
             [(UI["fr"]["contact_slug"], UI["nl"]["contact_slug"], "0.7"), (UI["fr"]["about_slug"], UI["nl"]["about_slug"], "0.6"),
-             (UI["fr"]["privacy_slug"], UI["nl"]["privacy_slug"], "0.2")]
+             (UI["fr"]["privacy_slug"], UI["nl"]["privacy_slug"], "0.2"), (UI["fr"]["legal_slug"], UI["nl"]["legal_slug"], "0.2")]
     pairs += [(commune_slug("fr", c), commune_slug("nl", c), "0.8") for c in COMMUNES] + [(ville_slug("fr", v), ville_slug("nl", v), "0.8") for v in VILLES] + [(g["slug"]["fr"], g["slug"]["nl"], "0.6") for g in GUIDES]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for fr, nl, pr in pairs:
@@ -2312,6 +2351,24 @@ def build():
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://static.cloudflareinsights.com; connect-src 'self' https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.google.be https://google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src https://*.google.com https://maps.google.com https://*.doubleclick.net https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+/favicon.svg
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/favicon.ico
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/apple-touch-icon.png
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
+
+/site.webmanifest
+  ! Cache-Control
+  Cache-Control: public, max-age=604800
 
 /assets/*
   ! Cache-Control

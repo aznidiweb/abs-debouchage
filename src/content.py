@@ -520,7 +520,7 @@ UI = {
   "foot_hours": "Ouvert 7j/7 · 6h–21h", "foot_info": "Informations", "foot_services": "Services",
   "vat": "TVA", "insured": "Facture et rapport pour votre assurance", "rights": "Tous droits réservés", "privacy": "Confidentialité",
   # Pages
-  "about_slug": "a-propos", "contact_slug": "contact", "privacy_slug": "politique-de-confidentialite",
+  "about_slug": "a-propos", "contact_slug": "contact", "privacy_slug": "politique-de-confidentialite", "legal": "Mentions légales", "legal_slug": "mentions-legales",
   "notfound": "Page introuvable", "notfound_lead": "Cette page n'existe pas ou a été déplacée. Besoin d'un débouchage ? On est là 7j/7, de 6h à 21h.",
  },
  "nl": {
@@ -575,7 +575,7 @@ UI = {
   "foot_about": "Spoedontstopping, hogedrukreiniging en camera-inspectie voor particulieren, syndici en bedrijven, in Brussel en in heel België.",
   "foot_hours": "Elke dag open · 6–21 uur", "foot_info": "Informatie", "foot_services": "Diensten",
   "vat": "Btw", "insured": "Factuur en verslag voor je verzekering", "rights": "Alle rechten voorbehouden", "privacy": "Privacy",
-  "about_slug": "over-ons", "contact_slug": "contact", "privacy_slug": "privacybeleid",
+  "about_slug": "over-ons", "contact_slug": "contact", "privacy_slug": "privacybeleid", "legal": "Wettelijke vermeldingen", "legal_slug": "wettelijke-vermeldingen",
   "notfound": "Pagina niet gevonden", "notfound_lead": "Deze pagina bestaat niet of werd verplaatst. Nood aan een ontstopping? We zijn er elke dag van 6 tot 21 uur.",
  }
 }

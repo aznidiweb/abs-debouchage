@@ -340,6 +340,17 @@
      Sans accord, aucun cookie publicitaire : Google ne reçoit que des signaux anonymes (sans cookie)
      qui lui permettent d'estimer les appels venus des annonces. « Accepter » active le cookie de mesure. */
   (function(){
+    (function(A){
+      /* Appels depuis le site : pour un visiteur venu d'une annonce, Google donne un numéro de renvoi (vers le même 0484).
+         On remplace le texte du numéro et les liens tel:, jamais le lien WhatsApp ni les données structurées. */
+      if(!A||!A.id||!A.phone||!A.num||!w.gtag) return;
+      w.gtag("config",A.id+"/"+A.phone,{phone_conversion_number:A.num,phone_conversion_callback:function(f){
+        if(!f) return; var t=f.replace(/[^0-9+]/g,""), tw=d.createTreeWalker(d.body,4), n, a=[];
+        while((n=tw.nextNode())){ if(n.nodeValue.indexOf(A.num)>-1){ var p=n.parentNode; if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&!(p.closest&&p.closest('a[href*="wa.me"]'))) a.push(n); } }
+        a.forEach(function(x){ x.nodeValue=x.nodeValue.split(A.num).join(f); });
+        d.querySelectorAll('a[href^="tel:"]').forEach(function(l){ l.setAttribute("href","tel:"+t); });
+      }});
+    })(w.ABS_ADS);
     var cfg=w.ABS_ADS, bar=d.querySelector(".ck-bar"); if(!cfg||!cfg.id||!bar) return;
     var KEY="abs-consent", st=null; try{st=localStorage.getItem(KEY);}catch(e){}
     /* la balise et le consentement par défaut sont posés dans le <head> (build.py : gads_head) */
