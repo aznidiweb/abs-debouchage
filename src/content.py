@@ -36,6 +36,7 @@ BRAND = "ABS Débouchage"
 GADS_ID = "AW-18584749791"      # identifiant du compte (Outils > Conversions > balise Google)
 GADS_CALL = "9gY3CNTsmrwdEN-N851F"    # libellé de la conversion « Clic sur le numéro »
 GADS_WA = "KNNmCNfsmrwdEN-N851F"      # libellé de la conversion « Clic WhatsApp »
+GADS_PHONE = "KHWZCMCq3sMdEN-N851F"   # libellé de la conversion « Appel depuis le site (numéro Google) » : appels ≥ 60 s via numéro de renvoi Google
 GADS_FORM = ""   # libellé de la conversion « Demande envoyée (formulaire) » : à créer dans Google Ads puis coller ici
 LEGAL_NAME = "C.R.N.M. & Cie SRL"
 STREET = "Rue de la Carpe 2"

@@ -229,6 +229,20 @@ def urg_dialog(L):
  <div class="urg-cta">{btn_call(L, "btn-lg btn-block", T["call"] + " · " + PHONE_DISPLAY)}</div>
 </dialog>'''
 
+def gads_phone():
+    """Appels depuis le site : pour un visiteur venu d'une annonce, Google remplace le numéro affiché
+    par un numéro de renvoi (vers le même 0484) et compte les appels de 60 s et plus.
+    Le rappel remplace le texte du numéro et les liens tel:, jamais le lien WhatsApp ni les données structurées."""
+    if not (GADS_ID and GADS_PHONE):
+        return ""
+    return ('gtag("config","' + GADS_ID + '/' + GADS_PHONE + '",{phone_conversion_number:"' + PHONE_DISPLAY + '",'
+            'phone_conversion_callback:function(f){if(!f)return;var d=document,t=f.replace(/[^0-9+]/g,""),'
+            'w=d.createTreeWalker(d.body,4),n,a=[];while(n=w.nextNode())if(n.nodeValue.indexOf("' + PHONE_DISPLAY + '")>-1){'
+            'var p=n.parentNode;if(p&&!/^(SCRIPT|STYLE)$/.test(p.nodeName)&&!(p.closest&&p.closest(\'a[href*="wa.me"]\')))a.push(n);}'
+            'a.forEach(function(x){x.nodeValue=x.nodeValue.split("' + PHONE_DISPLAY + '").join(f);});'
+            'd.querySelectorAll(\'a[href^="tel:"]\').forEach(function(l){l.setAttribute("href","tel:"+t);});}});')
+
+
 def gads_head():
     """Balise Google Ads dans le <head>, en mode consentement avancé (tout refusé par défaut)."""
     if not GADS_ID:
@@ -236,7 +250,7 @@ def gads_head():
     return ('\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}'
             'var _c=null;try{_c=localStorage.getItem("abs-consent");}catch(e){}var _g=_c==="1"?"granted":"denied";'
             'gtag("consent","default",{ad_storage:_g,ad_user_data:_g,ad_personalization:"denied",analytics_storage:"denied"});'
-            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");'
+            'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");' + gads_phone() +
             'addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;'
             's.src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '";document.head.appendChild(s);},0);});</script>')
 
