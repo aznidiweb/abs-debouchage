@@ -2946,6 +2946,15 @@ p,li,.sv-d,.tl-s{text-wrap:pretty}
 .rq-next:hover,.rq-send:hover{background:#0f4fb6}
 .rq-send.btn-wa{background:var(--wa,#25d366);color:var(--wa-ink,#073b1d)}
 .rq-send.busy{opacity:.75;cursor:progress}
+/* étape 6 sans envoi direct : l'appel passe devant, WhatsApp reste en second choix */
+.rq-callbox{margin:18px 0 0;padding:16px;border-radius:14px;background:#eef4ff;border:1px solid #cfe0ff}
+.rq-callbox-t{margin:0 0 12px;font-size:15px;font-weight:700;line-height:1.45;color:#0f2238}
+.rq-callbox .rq-call-big{display:flex;width:100%;justify-content:center;--h:56px;font-size:17px;font-weight:800}
+.rq-or{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.rq-callbox+.rq-nav{margin-top:10px}
+.rq-send.rq-send-alt{background:#fff!important;color:#166534!important;border:1.5px solid #86efac;box-shadow:none}
+.rq-send.rq-send-alt:hover{background:#f0fdf4!important}
+
 .rq-send.busy .ico{animation:rqSpin .9s linear infinite}
 @keyframes rqSpin{to{transform:rotate(360deg)}}
 .rq-note{margin:12px 0 0;font-size:13.5px;color:var(--muted);line-height:1.5}

@@ -644,6 +644,8 @@
       box.querySelector("[data-sendlbl]").textContent=ready?U.send:U.send_wa;
       box.querySelector("[data-submit]").classList.toggle("btn-wa",!ready);
       box.querySelector("[data-wanote]").hidden=ready;
+      var cb=box.querySelector("[data-callbox]"); if(cb) cb.hidden=ready;
+      box.querySelector("[data-submit]").classList.toggle("rq-send-alt",!ready);
     }
     form.querySelector("[data-recap]").addEventListener("click",function(ev){ var b=ev.target.closest("[data-edit]"); if(!b) return; editing=true; go(Number(b.getAttribute("data-edit")),true); });
 

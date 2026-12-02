@@ -1480,6 +1480,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
     <fieldset class="rq-p" data-p="6" hidden><legend class="rq-q" tabindex="-1">{R["q6"]}</legend><p class="rq-hint">{R["h6"]}</p>
      <div class="rq-recap" data-recap></div>
      <p class="rq-price">{ico("euro")}<span>{U["price_q"]}</span></p>
+     <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call"] + " · " + PHONE_DISPLAY)}<p class="rq-or">{R["or_wa"]}</p></div>
      <div class="rq-nav rq-nav-end"><button type="button" class="rq-back" data-back>{ico("chevl")}{R["back"]}</button>
       <button type="submit" class="btn rq-send" data-submit><span data-sendlbl>{R["send"]}</span>{ico("arrow")}</button></div>
      <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p><p class="rq-note rq-sent" data-wasent role="status" hidden></p></fieldset>
