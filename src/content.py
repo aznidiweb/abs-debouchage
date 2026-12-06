@@ -828,3 +828,10 @@ REQ_UI = {
   "noscript": "Voor een interventieaanvraag, bel ons rechtstreeks:",
  },
 }
+
+# Prix « à partir de » masqués tant qu'ABS ne les a pas validés (décision du 6/12/2026).
+# Pour les remettre : SHOW_PRICES = True (ou corriger les montants dans SERVICES).
+SHOW_PRICES = False
+if not SHOW_PRICES:
+    for _svc in SERVICES:
+        _svc["price"] = None
