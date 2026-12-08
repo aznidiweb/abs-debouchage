@@ -252,7 +252,19 @@ def gads_head():
             'gtag("consent","default",{ad_storage:_g,ad_user_data:_g,ad_personalization:"denied",analytics_storage:"denied"});'
             'gtag("set","ads_data_redaction",_g!=="granted");gtag("js",new Date());gtag("config","' + GADS_ID + '");'
             'addEventListener("load",function(){setTimeout(function(){var s=document.createElement("script");s.async=true;'
-            's.src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '";document.head.appendChild(s);},0);});</script>')
+            's.src="https://www.googletagmanager.com/gtag/js?id=' + GADS_ID + '";document.head.appendChild(s);},0);});</script>' + clarity_head())
+
+
+def clarity_head():
+    """Microsoft Clarity : sans accord, mode sans cookie (consentv2 refusé) ; « Accepter » active les cookies."""
+    cid = globals().get("CLARITY_ID", "")
+    if not cid:
+        return ""
+    return ('\n<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+            't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);'
+            '})(window,document,"clarity","script","' + cid + '");'
+            'var _k=null;try{_k=localStorage.getItem("abs-consent");}catch(e){}var _s=_k==="1"?"granted":"denied";'
+            'clarity("consentv2",{ad_Storage:_s,analytics_Storage:_s});</script>')
 
 
 def cookie_bar(L):
@@ -2352,7 +2364,7 @@ def build():
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://static.cloudflareinsights.com; connect-src 'self' https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.google.be https://google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src https://*.google.com https://maps.google.com https://*.doubleclick.net https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://static.cloudflareinsights.com https://www.clarity.ms https://*.clarity.ms; connect-src 'self' https://*.clarity.ms https://c.bing.com https://*.googletagmanager.com https://*.googleadservices.com https://*.google.com https://*.google.be https://google.com https://*.gstatic.com https://*.doubleclick.net https://*.googlesyndication.com https://*.google-analytics.com https://*.analytics.google.com https://cloudflareinsights.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src https://*.google.com https://maps.google.com https://*.doubleclick.net https://*.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
 
 /favicon.svg
   ! Cache-Control

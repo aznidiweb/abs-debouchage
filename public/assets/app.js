@@ -355,7 +355,7 @@
     var KEY="abs-consent", st=null; try{st=localStorage.getItem(KEY);}catch(e){}
     /* la balise et le consentement par défaut sont posés dans le <head> (build.py : gads_head) */
     if(!w.gtag){ w.dataLayer=w.dataLayer||[]; w.gtag=function(){w.dataLayer.push(arguments);}; }
-    function grant(){ w.gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted"}); w.gtag("set","ads_data_redaction",false); }
+    function grant(){ w.gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted"}); w.gtag("set","ads_data_redaction",false); if(w.clarity) w.clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"}); }
     function conv(label){ if(label&&w.gtag) w.gtag("event","conversion",{send_to:cfg.id+"/"+label}); }
     d.addEventListener("click",function(ev){
       var a=ev.target.closest&&ev.target.closest("a[href]"); if(!a) return;
