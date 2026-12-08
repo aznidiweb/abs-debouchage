@@ -3138,3 +3138,34 @@ p,li,.sv-d,.tl-s{text-wrap:pretty}
 main>section.page-top{padding-top:118px!important;margin-top:0;border-radius:0;box-shadow:none}
 main>section.page-top::before{display:none}
 @media(min-width:960px){main>section.page-top{padding-top:150px!important}}
+
+/* ===== 8/12/2026 : boutons et repères plus sobres, qui se fondent dans le site (demande de Rayane) ===== */
+/* Boutons : coins légèrement arrondis, aplats simples, pas d'ombre, pas de bulle autour de l'icône */
+.btn,.btn-lg,.hero-video .cta-row .btn,.hero-video .cta-row .btn-glass{border-radius:10px!important;box-shadow:none!important;font-weight:600!important}
+.btn:hover,.btn-lg:hover,.hero-video .cta-row .btn-call:active{transform:none!important}
+a.btn.btn-call,.hero-video .cta-row .btn-call{padding:0 22px!important;gap:10px!important;background:#1156c7!important;animation:none!important}
+a.btn.btn-call>.ico,.hero-video .cta-row .btn-call>.ico{width:18px!important;height:18px!important;padding:0!important;margin:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;color:#fff!important;animation:none!important}
+a.btn.btn-call>span{flex:0 1 auto}
+a.btn.btn-call:hover,.hero-video .cta-row .btn-call:hover{background:#0f4aa8!important}
+.btn-glass,.hero-video .cta-row .btn-glass{background:transparent!important;border:1px solid rgba(255,255,255,.22)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.btn-glass:hover,.hero-video .cta-row .btn-glass:hover{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.4)!important}
+.btn-line{border-width:1px}
+.btn-call::before{display:none!important}
+.mbar .btn-call .ico,.head-call .ico{animation:none!important}
+/* Coches : plus de vert, une simple coche discrète */
+.hero-trust .ico,.hp-checks .ico,.lp-checks .ico,.rq-price .ico{color:currentColor!important;opacity:.55;background:none!important;padding:0!important}
+.ticks .ico,.peng li .ico,.pr-eng .ico,.ba-chips .ico,.zn-okline>.ico{background:none!important;color:currentColor!important;opacity:.55;padding:0!important}
+.zn-ok,.zn-okline b,.zn-okt b{color:inherit!important}
+/* Urgence : plus de rouge */
+.rq-urgent,.rq-urgent:hover{background:transparent!important;color:inherit!important;border:1px solid var(--line-2,#d6dbe3)}
+.rq-u-urgent .rq-ui{background:var(--soft,#f3f5f8)!important;color:inherit!important}
+.rq-u-urgent:has(input:checked){border-color:var(--brand)!important;background:#f5f8ff!important;box-shadow:0 0 0 3px rgba(17,86,199,.12)!important}
+.pipe-chip .dot{background:#94a3b8!important;box-shadow:none!important}
+.dg-badge{display:none!important}
+html body a.btn,html body button.btn{border-radius:10px!important}
+/* Barre du bas (mobile) : barre simple, bouton d'appel intégré dans la barre, sans rond qui dépasse */
+@media(max-width:959px){
+ .tbar{left:0!important;right:0!important;bottom:0!important;border-radius:0!important;height:calc(62px + env(safe-area-inset-bottom))!important;padding:0 6px env(safe-area-inset-bottom)!important;background:#0b1118!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:1px solid rgba(255,255,255,.08)!important;box-shadow:none!important}
+ .tb-call{width:52px!important;height:42px!important;margin-top:0!important;border:0!important;border-radius:10px!important;background:#1156c7!important;box-shadow:none!important}
+ .tb-call .ico{width:20px!important;height:20px!important;animation:none!important}
+}

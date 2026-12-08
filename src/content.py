@@ -469,8 +469,8 @@ UI = {
   "brand_sub": "Débouchage & plomberie · Belgique",
   "top": "Techniciens disponibles 7j/7 · 6h–21h",
   "nav_services": "Services", "nav_prices": "Tarifs", "nav_zones": "Zones", "nav_about": "À propos", "nav_contact": "Contact", "nav_all": "Tous nos services",
-  "call": "Appeler", "call_now": "Appeler maintenant", "wa_quote": "Devis gratuit WhatsApp", "menu": "Menu",
-  "chk": ["Devis gratuit", "Prix annoncé avant", "Garantie sur l'intervention", "Facture pour l'assurance"],
+  "call": "Appeler", "call_now": "Appeler maintenant", "wa_quote": "Écrire sur WhatsApp", "menu": "Menu",
+  "chk": [],  # liste retirée le 8/12/2026 (demande de Rayane)
   "from": "dès", "on_quote": "Devis gratuit", "learn": "En savoir plus",
   "home": "Accueil",
   # Devis
@@ -529,8 +529,8 @@ UI = {
   "brand_sub": "Ontstopping & loodgieterij · België",
   "top": "Techniekers beschikbaar 7/7 · 6–21 uur",
   "nav_services": "Diensten", "nav_prices": "Prijzen", "nav_zones": "Regio", "nav_about": "Over ons", "nav_contact": "Contact", "nav_all": "Al onze diensten",
-  "call": "Bellen", "call_now": "Nu bellen", "wa_quote": "Gratis offerte via WhatsApp", "menu": "Menu",
-  "chk": ["Gratis offerte", "Prijs vooraf", "Factuur voor je verzekering"],
+  "call": "Bellen", "call_now": "Nu bellen", "wa_quote": "Schrijf ons op WhatsApp", "menu": "Menu",
+  "chk": [],  # liste retirée le 8/12/2026 (demande de Rayane)
   "from": "vanaf", "on_quote": "Gratis offerte", "learn": "Meer info",
   "home": "Home",
   "q_kick": "Snelle offerte", "q_title": "Je offerte via WhatsApp in 1 minuut",
@@ -671,7 +671,7 @@ DIAG_UI = {
  "fr": {
   "label": "Diagnostic express", "title": "Décrivez votre problème, on vous dit quoi faire",
   "lead": "Moins d'une minute. Vous obtenez le niveau d'urgence, le prix de départ et les bons gestes en attendant. Votre demande nous arrive ensuite déjà complète sur WhatsApp.",
-  "pros": ["Gratuit et sans engagement", "Réponse rapide, 7j/7 de 6h à 21h", "Prix annoncé avant toute intervention"],
+  "pros": ["Réponse rapide, 7j/7 de 6h à 21h"],
   "alt": "Vous préférez appeler directement ?",
   "box": "Diagnostic express", "step": "Étape {n} sur 3",
   "q1": "Quel est le problème ?", "h1": "Choisissez ce qui correspond le mieux.",
@@ -693,7 +693,7 @@ DIAG_UI = {
  "nl": {
   "label": "Snelle diagnose", "title": "Beschrijf je probleem, wij zeggen wat je moet doen",
   "lead": "Minder dan een minuut. Je krijgt het dringendheidsniveau, de startprijs en wat je intussen kunt doen. Je aanvraag komt daarna volledig ingevuld bij ons op WhatsApp.",
-  "pros": ["Gratis en vrijblijvend", "Snel antwoord, 7/7 van 6 tot 21 uur", "Prijs gekend vóór elke interventie"],
+  "pros": ["Snel antwoord, 7/7 van 6 tot 21 uur"],
   "alt": "Liever meteen bellen?",
   "box": "Snelle diagnose", "step": "Stap {n} van 3",
   "q1": "Wat is het probleem?", "h1": "Kies wat het best overeenkomt.",
@@ -740,7 +740,7 @@ REQ_ODEURS_SITS = [("today", "Odeur d'égout dans la maison", "Rioolgeur in huis
 REQ_UI = {
  "fr": {
   "box": "Diagnostic express", "badge": "Gratuit · 2 min",
-  "aside_t": "Votre demande d'intervention, en 2 minutes.",
+  "aside_t": "Votre demande d'intervention.",
   "aside": [("gauge", "Le niveau d'urgence", "évalué avec vous"), ("euro", "Le prix", "annoncé avant tout déplacement"), ("shield", "Les bons gestes", "à faire en attendant")],
   "steps": ["Le problème", "L'urgence", "L'adresse", "Photos", "Vos coordonnées", "Récapitulatif"],
   "step": "Étape {n} sur {t}",
@@ -785,7 +785,7 @@ REQ_UI = {
  },
  "nl": {
   "box": "Snelle diagnose", "badge": "Gratis · 2 min",
-  "aside_t": "Je interventieaanvraag, in 2 minuten.",
+  "aside_t": "Je interventieaanvraag.",
   "aside": [("gauge", "Het dringendheidsniveau", "samen ingeschat"), ("euro", "De prijs", "gekend voor we vertrekken"), ("shield", "De juiste reflexen", "in afwachting")],
   "steps": ["Het probleem", "De dringendheid", "Het adres", "Foto's", "Je gegevens", "Overzicht"],
   "step": "Stap {n} van {t}",

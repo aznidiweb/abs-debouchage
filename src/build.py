@@ -89,7 +89,7 @@ def btn_wa(L, cls="btn-lg", href="#devis", label=None):
 def header(L, alt_url, current=""):
     u = UI[L]
     items = "".join(
-        f'<a href="{url(L, s["slug"][L])}"><span class="tile tile-blue">{ico(s["icon"])}</span><span>{e(s[L]["name"])}<small>{u["on_quote"]}</small></span></a>'
+        f'<a href="{url(L, s["slug"][L])}"><span class="tile tile-blue">{ico(s["icon"])}</span><span>{e(s[L]["name"])}</span></a>'
         for s in SERVICES)
     lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
                else f'<a href="{alt_url}" hreflang="fr" lang="fr">FR</a><span>NL</span>')
@@ -428,7 +428,7 @@ def sh(c, title, lead=None, center=False):
 def header(L, alt_url, current=""):
     u = UI[L]
     def _it(s):
-        return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}<small>{u["on_quote"]}</small></span></a>'
+        return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}</span></a>'
     items = (f'<span class="dd-h">{"Débouchage" if L == "fr" else "Ontstopping"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] != "plomberie") +
              f'<span class="dd-h">{"Plomberie" if L == "fr" else "Loodgieterij"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] == "plomberie"))
     lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
@@ -520,6 +520,7 @@ def hero_home(L):
         aria = "Animatie: een verstopte leiding wordt ontstopt met een elektrische veer en hogedruk, daarna loopt het water weg."
         lab, rep = "Doorsnede", "Opnieuw"
     checks = "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"])
+    checks_ul = f'<ul class="hp-checks">{checks}</ul>' if checks else ""
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video">
  <div class="hv-media hv-photo" aria-hidden="true">
@@ -534,7 +535,7 @@ def hero_home(L):
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
    <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
-   <ul class="hp-checks">{checks}</ul>
+   {checks_ul}
   </div>
  </div>
 </section>'''
@@ -579,7 +580,7 @@ def cards(L, exclude=None):
         links = " · ".join(f'<span>{e(svc_by_id(o)[L]["name"])}</span>' for o in others)
         items.append(f'''<li class="reveal" data-d="{i%2}"><a class="sv sv-land" href="{url(L, s["slug"][L])}">
  <span class="sv-anim sc-mini" data-mini>{scene_mini(L, main, f"g{i}")}<span class="sv-ic" aria-hidden="true">{ico(s["icon"])}</span></span>
- <span class="sv-body"><span class="sv-t">{e(title[L])}</span><span class="sv-d">{e(desc[L])}</span><span class="sv-m">{"Devis gratuit · 7/7" if L == "fr" else "Gratis offerte · 7/7"}</span></span>
+ <span class="sv-body"><span class="sv-t">{e(title[L])}</span><span class="sv-d">{e(desc[L])}</span><span class="sv-m">7/7</span></span>
  <span class="sv-go" aria-hidden="true">{ico("arrow")}</span>
 </a></li>''')
     return f'<ul class="svc-grid land g-4">{"".join(items)}</ul>'
@@ -668,7 +669,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
    <p class="dg-start" aria-hidden="true"><span>{"Commencez ici" if L == "fr" else "Begin hier"}</span><svg class="dg-arrow" viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
   </div>
   <div class="diag reveal" data-d="2" data-diag='{e(json.dumps(data, ensure_ascii=False), quote=True)}'>
-   <div class="diag-head"><div><h3>{U["box"]}</h3><span class="dg-badge">{"Gratuit · 1 min" if L == "fr" else "Gratis · 1 min"}</span></div><div class="diag-steps" aria-live="polite"><span data-steplabel>{U["step"].replace("{n}", "1")}</span><span class="diag-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div></div>
+   <div class="diag-head"><div><h3>{U["box"]}</h3></div><div class="diag-steps" aria-live="polite"><span data-steplabel>{U["step"].replace("{n}", "1")}</span><span class="diag-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div></div>
    <div class="diag-body">
     <div class="diag-panel" data-p="1"><p class="diag-q" tabindex="-1">{U["q1"]}</p><p class="diag-hint">{U["h1"]}</p><div class="diag-grid">{opts}</div></div>
     <div class="diag-panel" data-p="2" hidden><p class="diag-q" tabindex="-1">{U["q2"]}</p><p class="diag-hint">{U["h2"]}</p><div class="d-list" data-sits></div>
@@ -1134,7 +1135,7 @@ def sh(c, title, lead=None, center=False):
 def header(L, alt_url, current=""):
     u = UI[L]
     def _it(s):
-        return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}<small>{u["on_quote"]}</small></span></a>'
+        return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}</span></a>'
     items = (f'<span class="dd-h">{"Débouchage" if L == "fr" else "Ontstopping"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] != "plomberie") +
              f'<span class="dd-h">{"Plomberie" if L == "fr" else "Loodgieterij"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] == "plomberie"))
     lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
@@ -1228,6 +1229,7 @@ def hero_home(L):
         aria = "Animatie: een verstopte leiding wordt ontstopt met een elektrische veer en hogedruk, daarna loopt het water weg."
         lab, rep = "Doorsnede", "Opnieuw"
     checks = "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"])
+    checks_ul = f'<ul class="hp-checks">{checks}</ul>' if checks else ""
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video hv-v3">
  <div class="hv-media hv-photo" aria-hidden="true">
@@ -1242,7 +1244,7 @@ def hero_home(L):
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
    <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
-   <ul class="hp-checks">{checks}</ul>
+   {checks_ul}
   </div>
  </div>
  {hero_quick(L)}
@@ -1468,7 +1470,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
    <p class="rq-aside-call">{call("", R["call_now"] + " · " + PHONE_DISPLAY)}</p>
   </div>
   <div class="diag rq reveal" data-d="2" data-req='{e(json.dumps(data, ensure_ascii=False), quote=True)}'>
-   <div class="rq-head"><div class="rq-title"><h3>{R["box"]}</h3><span class="dg-badge">{R["badge"]}</span></div>
+   <div class="rq-head"><div class="rq-title"><h3>{R["box"]}</h3></div>
     <a class="rq-urgent" href="tel:{PHONE_TEL}" aria-label="{"Urgence ? Appeler le" if fr else "Spoed? Bel"} {PHONE_DISPLAY}">{ico("phone")}<span>{"Urgence ?" if fr else "Spoed?"} <b>{PHONE_DISPLAY}</b></span></a></div>
    <div class="rq-prog" aria-hidden="true">{steps_bar}</div>
    <p class="rq-steplbl" aria-live="polite"><span data-steplabel>{R["step"].replace("{n}", "1").replace("{t}", str(len(R["steps"])))}</span> · <b data-stepname>{R["steps"][0]}</b></p>
@@ -1860,7 +1862,7 @@ def plomberie_side(L):
     items = ([("drain", "Fuites d'eau"), ("sink", "Robinetterie"), ("toilet", "Sanitaires & WC"), ("gauge", "Chauffe-eau & pression"), ("pipes", "Canalisations"), ("wrench", "Installation & remplacement")] if fr else
              [("drain", "Waterlekken"), ("sink", "Kranen"), ("toilet", "Sanitair & wc"), ("gauge", "Boiler & waterdruk"), ("pipes", "Leidingen"), ("wrench", "Installatie & vervanging")])
     li = "".join(f'<li>{ico(i)}<span>{e(t)}</span></li>' for i, t in items)
-    return f'''<div class="pl-side"><p class="pl-side-t">{"Ce qu'on fait" if fr else "Wat we doen"}</p><ul>{li}</ul><p class="pl-side-s">{"Devis gratuit · 7j/7 · 6h–21h" if fr else "Gratis offerte · 7/7"}</p></div>'''
+    return f'''<div class="pl-side"><p class="pl-side-t">{"Ce qu'on fait" if fr else "Wat we doen"}</p><ul>{li}</ul><p class="pl-side-s">{"7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"}</p></div>'''
 
 def quick_answer(L, s):
     """Réponse directe en tête de page de service (citable par Google et les IA)."""
@@ -1881,7 +1883,7 @@ def quick_answer(L, s):
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
     pfrom = u["on_quote"]
-    price = f'<div class="sv-price"><b>{pfrom}</b><span>{"Prix annoncé avant l’intervention" if L=="fr" else "Prijs vooraf meegedeeld"}</span></div>'
+    price = ''
     signs = "".join(f'<li>{ico("alert")}<span>{e(x)}</span></li>' for x in c["signs"])
     causes = "".join(f'<li>{ico("help")}<span>{e(x)}</span></li>' for x in c["causes"])
     method = "".join(f'<li class="reveal" data-d="{i}"><span class="num">{ico(ic)}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, ((a, b), ic) in enumerate(zip(c["method"], ["help", "zap", "check", "shield"])))
@@ -2157,7 +2159,7 @@ def page_ville(L, v):
         h1 = f"Ontstopping in {e(name)}, <em>7/7.</em>"
         lead = f"Wc, gootsteen, douche of riool verstopt in {name}? Bel ons: je krijgt de prijs en het aankomstuur voor we vertrekken."
         label = f"Ontstopper {e(name)} · {v[5][0]}"
-    checks = '<ul class="lp-checks">' + "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"]) + '</ul>'
+    checks = ('<ul class="lp-checks">' + "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"]) + '</ul>') if u["chk"] else ""
     slide = [("sewer" if v[2] == "wal" else "pipes", name, h1, lead, name)]
     faq = ville_faq(L, v)
     zone_t = (f"À {e(name)} et autour" if fr else f"In {e(name)} en omgeving")
@@ -2213,7 +2215,7 @@ def page_guide(L, g):
  <article class="gd-body">{"".join(out)}</article>
  <aside class="gd-side"><div class="box">
   <h2>{"Ça ne passe pas ?" if fr else "Lukt het niet?"}</h2>
-  <p>{"Un technicien part chez vous, 7j/7. Devis gratuit, prix annoncé avant l'intervention." if fr else "Een technieker vertrekt naar je toe, 7/7. Gratis offerte, prijs vooraf meegedeeld."}</p>
+  <p>{"Un technicien part chez vous, 7j/7, de 6h à 21h." if fr else "Een technieker vertrekt naar je toe, 7/7, van 6 tot 21 uur."}</p>
   {btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}
   {svc_link}
  </div></aside>
