@@ -19,6 +19,7 @@ async function setup(b, { ready = true, post = 200, mobile = false, path = "/" }
     return route.fulfill({ status: post, contentType: "application/json", body: JSON.stringify({ ok: false, error: "delivery_failed" }) });
   });
   await p.addInitScript(() => { window.__opened = []; window.open = (u) => { window.__opened.push(u); return null; }; });
+  p.__wa = []; await p.route("https://wa.me/**", (r) => { p.__wa.push(r.request().url()); return r.abort(); });
   await p.goto(BASE + path, { waitUntil: "domcontentloaded" });
   await p.addStyleTag({ content: ".js .reveal{opacity:1!important;transform:none!important}" });
   await p.locator("#diagnostic").scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
@@ -122,19 +123,22 @@ async function fillAll(p, { photos = [] } = {}) {
   { const { ctx, p } = await setup(b, { post: 502 });
     await fillAll(p); await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(800);
     ok(await vis(p, "ko") && !(await vis(p, "ok")), "écran d'erreur, pas de confirmation");
-    await p.locator('[data-req] [data-kowa]').click();
-    const u = await p.evaluate(() => window.__opened[0] || "");
-    ok(u.startsWith("https://wa.me/32484724724?text=") && decodeURIComponent(u).includes("Marie Dupont") && decodeURIComponent(u).includes("1050 Ixelles"), "WhatsApp prérempli avec toute la demande");
-    await p.locator('[data-req] [data-retry]').click(); ok(await vis(p, 6), "« Réessayer » revient au récapitulatif");
     await p.screenshot({ path: SHOTS + "/dko.png", clip: await p.locator("[data-req]").boundingBox() });
+    await p.locator('[data-req] [data-retry]').click(); ok(await vis(p, 6), "« Réessayer » revient au récapitulatif");
+    await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(800);
+    await p.locator('[data-req] [data-kowa]').click(); await p.waitForTimeout(600);
+    const u = p.__wa[0] || "";
+    ok(u.startsWith("https://wa.me/32484724724?text=") && decodeURIComponent(u).includes("Marie Dupont") && decodeURIComponent(u).includes("1050 Ixelles"), "WhatsApp prérempli avec toute la demande");
     await ctx.close(); }
 
   console.log("5. Serveur non configuré : WhatsApp comme aujourd'hui");
   { const { ctx, p, posts } = await setup(b, { ready: false });
     await fillAll(p);
     ok((await p.locator('[data-req] [data-sendlbl]').innerText()) === "Envoyer via WhatsApp" && await p.locator('[data-req] [data-wanote]').isVisible(), "bouton « Envoyer via WhatsApp » + explication");
-    await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(300);
-    ok(posts.length === 0 && (await p.evaluate(() => window.__opened.length)) === 1, "aucun envoi serveur, WhatsApp ouvert");
+    const sms = await p.locator('[data-req] [data-sms]').getAttribute("href");
+    ok(await p.locator('[data-req] [data-smsline]').isVisible() && sms.startsWith("sms:+32484724724?&body=") && decodeURIComponent(sms).includes("Marie Dupont"), "lien « par SMS » visible et prérempli");
+    await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(700);
+    ok(posts.length === 0 && p.__wa.length === 1 && decodeURIComponent(p.__wa[0]).includes("Marie Dupont"), "aucun envoi serveur, WhatsApp ouvert dans le même onglet");
     ok(!(await vis(p, "ok")), "pas d'écran « Demande envoyée »");
     await ctx.close(); }
 

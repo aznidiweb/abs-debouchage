@@ -657,6 +657,7 @@
       box.querySelector("[data-wanote]").hidden=ready;
       var cb=box.querySelector("[data-callbox]"); if(cb) cb.hidden=ready;
       box.querySelector("[data-submit]").classList.toggle("rq-send-alt",!ready);
+      var sm=box.querySelector("[data-smsline]"); if(sm){ sm.hidden=ready; var sa=sm.querySelector("[data-sms]"); if(sa&&st.problem) sa.href="sms:+"+D.num+"?&body="+encodeURIComponent(waText()); }
     }
     form.querySelector("[data-recap]").addEventListener("click",function(ev){ var b=ev.target.closest("[data-edit]"); if(!b) return; editing=true; go(Number(b.getAttribute("data-edit")),true); });
 
@@ -669,7 +670,9 @@
       if(photos.length) L.push("",W.photos);
       return L.join("\n");
     }
-    function openWa(){ var A=w.ABS_ADS; if(A&&A.id&&A.wa&&w.gtag) w.gtag("event","conversion",{send_to:A.id+"/"+A.wa}); w.open("https://wa.me/"+D.num+"?text="+encodeURIComponent(waText()),"_blank","noopener"); }
+    function openWa(){ var A=w.ABS_ADS; if(A&&A.id&&A.wa&&w.gtag) w.gtag("event","conversion",{send_to:A.id+"/"+A.wa});
+      /* même onglet : une fenêtre ouverte par window.open peut être bloquée sur mobile, et le visiteur ne voit alors rien se passer */
+      var u="https://wa.me/"+D.num+"?text="+encodeURIComponent(waText()); setTimeout(function(){ location.href=u; },150); }
     function allValid(){ for(var n=1;n<=5;n++) if(!checks[n]()){ editing=false; go(n,true); firstInvalid(n); return false; } return true; }
     function fmtDate(iso){ try{ return new Date(iso).toLocaleString(D.lang==="nl"?"nl-BE":"fr-BE",{dateStyle:"long",timeStyle:"short",timeZone:"Europe/Brussels"}); }catch(e){ return iso; } }
     function done(res){

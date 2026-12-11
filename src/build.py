@@ -490,7 +490,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
         cr = '<ol class="crumbs">' + "".join((f'<li><a href="{h}">{e(n)}</a></li>' if h else f'<li aria-current="page">{e(n)}</li>') for n, h in crumbs) + '</ol>'
     a1, a2 = t["avail"]
     return f'''<section class="hero {cls}"{" data-slider" if len(slides)>1 else ""}>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
+ <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
  <div class="slides">{imgs}</div>
  <div class="wrap hero-inner">
   {'<div class="hero-split"><div class="hero-main">' if side else ""}{cr}
@@ -527,7 +527,7 @@ def hero_home(L):
   <picture><source type="image/avif" srcset="/assets/video/hero-v2-480.avif 480w, /assets/video/hero-v2-800.avif 800w, /assets/video/hero-v2-941.avif 941w, /assets/video/hero-v2-1400.avif 1400w" sizes="(max-width:960px) 100vw, min(52vw, 760px)"><source type="image/webp" srcset="/assets/video/hero-v2-480.webp 480w, /assets/video/hero-v2-800.webp 800w, /assets/video/hero-v2-941.webp 941w, /assets/video/hero-v2-1400.webp 1400w" sizes="(max-width:960px) 100vw, min(52vw, 760px)"><img class="hp-photo" src="/assets/video/hero-v2.jpg" alt="" width="941" height="1672" fetchpriority="high" decoding="async"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
+ <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
    <h1 class="sr">{t["h1"]}</h1>
@@ -1199,7 +1199,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
         cr = '<ol class="crumbs">' + "".join((f'<li><a href="{h}">{e(n)}</a></li>' if h else f'<li aria-current="page">{e(n)}</li>') for n, h in crumbs) + '</ol>'
     a1, a2 = t["avail"]
     return f'''<section class="hero {cls}"{" data-slider" if len(slides)>1 else ""}>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
+ <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
  <div class="slides">{imgs}</div>
  <div class="wrap hero-inner">
   {'<div class="hero-split"><div class="hero-main">' if side else ""}{cr}
@@ -1236,7 +1236,7 @@ def hero_home(L):
   <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · 8 avis Google</span></a>
+ <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
    <h1 class="sr">{t["h1"]}</h1>
@@ -1511,7 +1511,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
      <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call"] + " · " + PHONE_DISPLAY)}<p class="rq-or">{R["or_wa"]}</p></div>
      <div class="rq-nav rq-nav-end"><button type="button" class="rq-back" data-back>{ico("chevl")}{R["back"]}</button>
       <button type="submit" class="btn rq-send" data-submit><span data-sendlbl>{R["send"]}</span>{ico("arrow")}</button></div>
-     <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p><p class="rq-note rq-sent" data-wasent role="status" hidden></p></fieldset>
+     <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p><p class="rq-note rq-sms" data-smsline hidden>{"Pas de WhatsApp ?" if fr else "Geen WhatsApp?"} <a href="sms:+{WHATSAPP}" data-sms>{"Envoyer la même demande par SMS" if fr else "Stuur dezelfde aanvraag per sms"}</a></p><p class="rq-note rq-sent" data-wasent role="status" hidden></p></fieldset>
 
     <div class="rq-p rq-done" data-p="ok" hidden tabindex="-1">
      <span class="rq-done-ic">{ico("check")}</span><h4 class="rq-q" tabindex="-1">{R["ok_t"]}</h4><p data-okp></p>

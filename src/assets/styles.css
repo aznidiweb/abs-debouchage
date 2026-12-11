@@ -3169,3 +3169,5 @@ html body a.btn,html body button.btn{border-radius:10px!important}
  .tb-call{width:52px!important;height:42px!important;margin-top:0!important;border:0!important;border-radius:10px!important;background:#1156c7!important;box-shadow:none!important}
  .tb-call .ico{width:20px!important;height:20px!important;animation:none!important}
 }
+
+.rq-sms a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
