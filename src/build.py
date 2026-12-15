@@ -470,8 +470,9 @@ def footer(L):
 
 # ---------------------------------------------------------------- héros diaporama
 def hero_trust(L):
-    items = (("Sur place au plus vite", "Prix et heure d'arrivée annoncés à l'appel", "Facture avec TVA", "7j/7 · 6h–21h") if L == "fr"
-             else ("Snel ter plaatse", "Prijs en aankomsttijd vooraf aan de telefoon", "Factuur met btw", "7/7 · 6–21 uur"))
+    # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, déplacement 50 €, garantie 6 mois, Bancontact/cash)
+    items = (("Départ dès votre appel", "Déplacement 50 €", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
+             else ("Vertrek meteen na je oproep", "Verplaatsing € 50", "6 maanden garantie", "Bancontact of cash"))
     return '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>'
 
 def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side=""):
@@ -497,7 +498,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
   {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
   <div class="slide-txt">{txts}</div>
   {extra}
-  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
+  {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
   {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
   <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
  </div>
@@ -534,7 +535,7 @@ def hero_home(L):
    
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
-   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
+   {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
    {checks_ul}
   </div>
  </div>
@@ -1206,7 +1207,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
   {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
   <div class="slide-txt">{txts}</div>
   {extra}
-  <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
+  {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
   {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
   <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
  </div>
@@ -1243,7 +1244,7 @@ def hero_home(L):
    
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
-   <div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{hero_trust(L)}{urg_btn(L)}
+   {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
    {checks_ul}
   </div>
  </div>

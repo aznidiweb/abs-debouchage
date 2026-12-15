@@ -3171,3 +3171,8 @@ html body a.btn,html body button.btn{border-radius:10px!important}
 }
 
 .rq-sms a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* 15/12 : sur mobile, le badge d avis Google ne chevauche plus le fil d Ariane des pages de service */
+@media (max-width:560px){.hero .crumbs{margin-top:34px}}
+/* 15/12 : preuves chiffrées au-dessus des boutons d appel */
+.hero-trust{margin:16px 0 18px}.hero-trust li{color:#fff;font-weight:700}
