@@ -79,15 +79,16 @@ SERVICES = [
   "fr": {
    "name": "Débouchage WC",
    "card": "Cuvette qui déborde ou se vide mal : on débouche sans abîmer la faïence.",
-   "title": "Débouchage WC 7j/7 – Bruxelles & Belgique | ABS Débouchage",
-   "desc": "WC bouché à Bruxelles ou ailleurs en Belgique ? Technicien disponible 7j/7. Débouchage propre au furet électrique, prix annoncé avant travaux, devis gratuit.",
-   "h1": "Débouchage WC en Wallonie, en Flandre et à Bruxelles, 7j/7",
-   "intro": "Des toilettes bouchées, c'est l'urgence la plus fréquente… et la plus stressante. Nos techniciens interviennent à Bruxelles et dans toute la Belgique, avec un furet électrique professionnel qui débouche la cuvette et le tuyau d'évacuation sans rayer la porcelaine.",
+   "title": "WC bouché ? Débouchage WC 7j/7 en Wallonie et à Bruxelles | ABS Débouchage",
+   "desc": "WC ou toilette bouchée ? Départ dès votre appel, 7j/7 de 6h à 21h, à Charleroi, Namur, Mons, La Louvière et partout en Belgique. Déplacement 50 €, garantie 6 mois.",
+   "h1": "WC bouché, toilette bouchée ? Débouchage 7j/7",
+   "lead": "Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
+   "intro": "Un WC bouché ou une toilette bouchée, c'est l'urgence la plus fréquente… et la plus stressante. Nos techniciens interviennent à Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles, à Bruxelles et dans toute la Belgique, avec un furet électrique professionnel qui débouche la cuvette et le tuyau d'évacuation sans rayer la porcelaine.",
    "signs": ["L'eau monte jusqu'au bord de la cuvette après la chasse", "La cuvette se vide très lentement ou fait des bruits de glouglou", "Une odeur d'égout remonte dans la salle de bain", "La ventouse ne donne plus aucun résultat"],
    "causes": ["Trop de papier toilette en une fois", "Lingettes, cotons-tiges ou serviettes hygiéniques jetés dans le WC", "Objet tombé dans la cuvette (jouet, brosse, déodorant)", "Dépôts de calcaire qui réduisent le passage du tuyau"],
    "method": [["Diagnostic", "On identifie où se trouve le bouchon : cuvette, coude ou colonne d'évacuation."], ["Débouchage", "Furet électrique rotatif ou pompe haute pression selon le cas, sans démonter le WC."], ["Test", "Plusieurs chasses d'eau pour vérifier un écoulement parfait."], ["Nettoyage", "La zone est nettoyée et désinfectée avant notre départ."]],
    "tip": "En attendant le technicien : ne tirez plus la chasse, fermez le robinet d'arrivée d'eau derrière le WC et évitez les produits chimiques, qui abîment les joints et sont dangereux pour nos techniciens.",
-   "faq": [["Combien coûte un débouchage de WC à Bruxelles ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Faut-il démonter les toilettes ?", "Dans la grande majorité des cas, non. Le furet électrique passe directement par la cuvette jusqu'au bouchon."], ["Quels sont vos horaires pour un WC bouché ?", "Tous les jours, de 6h à 21h, week-end compris."]]
+   "faq": [["Combien coûte un débouchage de WC ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture. L'intervention est garantie 6 mois."], ["Intervenez-vous pour une toilette bouchée à Charleroi, Namur ou Mons ?", "Oui. Nous intervenons dans toute la Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre. Le technicien part dès votre appel et vous donne son heure d'arrivée."], ["Faut-il démonter les toilettes ?", "Dans la grande majorité des cas, non. Le furet électrique passe directement par la cuvette jusqu'au bouchon."], ["Quels sont vos horaires pour un WC bouché ?", "Tous les jours, de 6h à 21h, week-end compris."]]
   },
   "nl": {
    "name": "Ontstopping wc",
@@ -137,15 +138,16 @@ SERVICES = [
   "fr": {
    "name": "Débouchage évier",
    "card": "Graisse et restes de repas : dégraissage complet du siphon et du tuyau.",
-   "title": "Débouchage évier 7j/7 – Bruxelles & Belgique | ABS Débouchage",
-   "desc": "Évier de cuisine bouché à Bruxelles ou ailleurs en Belgique ? Débouchage et dégraissage haute pression, 7j/7. Prix annoncé avant travaux, devis gratuit.",
-   "h1": "Débouchage d'évier de cuisine en Wallonie, en Flandre et à Bruxelles",
+   "title": "Évier bouché ? Débouchage évier 7j/7 en Wallonie et à Bruxelles | ABS Débouchage",
+   "desc": "Évier de cuisine bouché ? Débouchage et dégraissage, départ dès votre appel, 7j/7 à Charleroi, Namur, Mons et partout en Belgique. Déplacement 50 €, garantie 6 mois.",
+   "h1": "Évier bouché ? Débouchage d'évier 7j/7",
+   "lead": "Débouchage et dégraissage du siphon et de la canalisation. Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre.",
    "intro": "L'évier de cuisine reçoit chaque jour de la graisse chaude, qui fige dans les tuyaux et retient les restes alimentaires. Résultat : l'eau stagne et les odeurs s'installent. Nous débouchons et dégraissons le siphon et la canalisation pour retrouver un écoulement comme neuf.",
    "signs": ["L'eau stagne dans les bacs de l'évier", "Odeur de graisse rance ou d'égout", "Gargouillements quand le lave-vaisselle se vide", "L'eau remonte dans le second bac"],
    "causes": ["Graisse de cuisson versée dans l'évier", "Marc de café, riz, pâtes et restes alimentaires", "Siphon encrassé jamais nettoyé", "Lave-vaisselle raccordé sur une évacuation trop étroite"],
    "method": [["Démontage du siphon", "Nettoyage complet du siphon et de la bonde."], ["Furet électrique", "Passage du furet dans la canalisation pour casser le bouchon de graisse."], ["Dégraissage", "Rinçage haute pression pour nettoyer les parois du tuyau."], ["Contrôle", "Test à plein débit, évier et lave-vaisselle."]],
    "tip": "En attendant : n'utilisez plus le lave-vaisselle et ne versez pas d'eau bouillante si le tuyau est en PVC, elle peut le déformer.",
-   "faq": [["Combien coûte un débouchage d'évier ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Mon évier se rebouche souvent, que faire ?", "C'est souvent un dépôt de graisse en profondeur. Un hydrocurage ou une inspection caméra permet de traiter la cause."], ["Intervenez-vous dans les restaurants ?", "Oui, nous intervenons aussi pour les cuisines professionnelles, 7j/7."]]
+   "faq": [["Combien coûte un débouchage d'évier ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture. L'intervention est garantie 6 mois."], ["Mon évier se rebouche souvent, que faire ?", "C'est souvent un dépôt de graisse en profondeur. Un hydrocurage ou une inspection caméra permet de traiter la cause."], ["Intervenez-vous dans les restaurants ?", "Oui, nous intervenons aussi pour les cuisines professionnelles, 7j/7."]]
   },
   "nl": {
    "name": "Ontstopping gootsteen",
@@ -311,10 +313,11 @@ SERVICES = [
   "fr": {
    "name": "Vidange fosse septique",
    "card": "Fosse septique pleine, odeurs, débordement : vidange par camion.",
-   "title": "Vidange fosse septique 7j/7 – Belgique | ABS Débouchage",
-   "desc": "Fosse septique pleine ou qui déborde ? Vidange et curage par camion, 7j/7 en Wallonie, Flandre et Bruxelles. Prix annoncé avant. ☎ 0484 72 47 24",
-   "h1": "Vidange et curage de fosse septique",
-   "intro": "Une fosse septique pleine fait remonter les eaux usées, sent mauvais et peut abîmer le système d'épuration. Nous venons avec un camion de vidange : aspiration des boues, curage des canalisations d'arrivée et contrôle de l'écoulement. Le prix est annoncé au téléphone avant le départ.",
+   "title": "Vidange fosse septique 7j/7 en Wallonie – Fosse pleine ? | ABS Débouchage",
+   "desc": "Fosse septique pleine ou qui déborde ? Vidangeur agréé : vidange et curage par camion, 7j/7 à Charleroi, Namur, Mons et partout en Wallonie. Prix annoncé avant le départ.",
+   "h1": "Fosse septique pleine ? Vidange et curage 7j/7",
+   "lead": "Vidangeur agréé : vidange par camion et curage des canalisations, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
+   "intro": "Une fosse septique pleine fait remonter les eaux usées, sent mauvais et peut abîmer le système d'épuration. Nous vidons les fosses septiques à Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles et partout en Wallonie. Nous venons avec un camion de vidange : aspiration des boues, curage des canalisations d'arrivée et contrôle de l'écoulement. Le prix est annoncé au téléphone avant le départ.",
    "signs": ["Odeurs d'égout autour de la maison ou dans le jardin", "WC et éviers qui s'écoulent lentement partout", "Eau ou boues qui remontent par le regard de la fosse", "Pas de vidange depuis plusieurs années"],
    "causes": ["Fosse pleine : boues et graisses accumulées", "Canalisation d'arrivée bouchée", "Lingettes et graisses envoyées dans les WC", "Préfiltre ou dégraisseur colmaté"],
    "method": [["Ouverture", "Repérage et ouverture du regard de la fosse."], ["Vidange", "Aspiration des boues et des eaux par camion."], ["Curage", "Débouchage des canalisations d'arrivée et de sortie si besoin."], ["Contrôle", "Test d'écoulement et conseils d'entretien, facture remise sur place."]],

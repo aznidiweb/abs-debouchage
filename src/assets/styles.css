@@ -3176,3 +3176,6 @@ html body a.btn,html body button.btn{border-radius:10px!important}
 @media (max-width:560px){.hero .crumbs{margin-top:34px}}
 /* 15/12 : preuves chiffrées au-dessus des boutons d appel */
 .hero-trust{margin:16px 0 18px}.hero-trust li{color:#fff;font-weight:700}
+/* 17/12 : ligne « entreprise enregistrée » dans l'encadré En bref des pages de service */
+.qa .qa-firm{font-size:.92em;font-weight:600;margin-top:.7em}
+.qa p+p{margin-top:.6em}

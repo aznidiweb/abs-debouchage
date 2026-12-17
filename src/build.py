@@ -1783,7 +1783,7 @@ def plomberie_strip(L):
 </a>'''
 
 # Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement). À faire valider par ABS.
-TRAVEL_FEE = 65
+TRAVEL_FEE = 50
 PRICE_GRID = {
  "fr": [("Débouchage simple (ventouse pro, pompe)", 195), ("Débouchage au furet électrique", 240),
         ("Débouchage au nettoyeur haute pression", 280), ("Débouchage haute pression (égout, colonne)", 370),
@@ -1869,7 +1869,8 @@ def quick_answer(L, s):
     """Réponse directe en tête de page de service (citable par Google et les IA)."""
     fr = L == "fr"; c = s[L]; n = c["name"]
     if fr:
-        t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, à Bruxelles, en Wallonie et en Flandre, tous les jours de 6h à 21h, week-end compris. "
+        zone = "en Wallonie, à Bruxelles et en Flandre" if c.get("lead") else "en Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre"
+        t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, {zone}, tous les jours de 6h à 21h, week-end compris. "
              + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if s["price"] else "Le prix dépend de la situation. ")
              + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : on vous donne le prix et l'heure d'arrivée avant le départ du technicien, et on vient au plus vite.")
         h = "En bref"
@@ -1878,8 +1879,12 @@ def quick_answer(L, s):
              + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). " if s["price"] else "De prijs hangt af van de situatie. ")
              + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de prijs en het aankomstuur voor de technieker vertrekt, en we komen zo snel mogelijk.")
         h = "In het kort"
-    upd = "Page mise à jour en novembre 2026." if fr else "Pagina bijgewerkt in november 2026."
-    return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2><p>{e(t)}</p><p class="qa-up">{upd}</p></div></div></section>'
+    upd = "Page mise à jour en décembre 2026." if fr else "Pagina bijgewerkt in december 2026."
+    # 17/12 : quand le haut de page a une phrase courte (« lead »), le texte complet passe ici
+    intro = f'<p>{e(c["intro"])}</p>' if c.get("lead") else ""
+    firm = (f"Entreprise belge enregistrée : {LEGAL_NAME}, TVA {VAT}. Facture avec TVA, paiement par Bancontact ou en cash, intervention garantie 6 mois."
+            if fr else f"Ingeschreven Belgisch bedrijf: {LEGAL_NAME}, btw {VAT}. Factuur met btw, betalen met Bancontact of cash, 6 maanden garantie op de interventie.")
+    return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2>{intro}<p>{e(t)}</p><p class="qa-firm">{e(firm)}</p><p class="qa-up">{upd}</p></div></div></section>'
 
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
@@ -1894,7 +1899,7 @@ def page_service(L, s):
     tip = tip[0].upper() + tip[1:]
     crumbs = [(u["home"], abs_url(L)), (c["name"], abs_url(L, s["slug"][L]))]
     communes = ", ".join(x[0] if L == "fr" else x[1] for x in COMMUNES)
-    slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c["intro"], c["name"])]
+    slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c.get("lead", c["intro"]), c["name"])]
     body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Wallonie, Flandre, Bruxelles" if L == "fr" else "Interventie 7/7 · Vlaanderen, Wallonië, Brussel"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
 ''' + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
  <div class="cols2">
@@ -1906,6 +1911,7 @@ def page_service(L, s):
 <section class="section soft"><div class="wrap">
  {sh(u["s_kick"], u["sv_other"], u["sv_zone"] + ".")}
  {cards(L, exclude=s["id"])}
+ <p class="sv-communes"><b>{"Wallonie" if L == "fr" else "Vlaanderen"} :</b> {ville_links(L, region=("wal" if L == "fr" else "vl"))}.</p>
  <p class="sv-communes"><b>{"Bruxelles" if L == "fr" else "Brussel"} :</b> {commune_links(L)}.</p>
  <p class="sv-communes"><b>{"Guides pratiques" if L == "fr" else "Praktische gidsen"} :</b> {guide_links(L)}.</p>
 </div></section>''' + band(L)
