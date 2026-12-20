@@ -174,3 +174,6 @@ a.btn.btn-call:hover,.hero-video .cta-row .btn-call:hover{background:#000!import
 section.hero.hero-pipe.hero-video.hv-v3{background-color:#0a0a0a!important}
 .gm-stars svg,.gm-st1 svg{fill:#0a0a0a}
 .dark .gm-stars svg,.footer .gm-st1 svg,.dark .gm-st1 svg{fill:#fff}
+/* Formulaire : carte claire posée sur une section noire */
+[data-req] a.btn.btn-call,.dark [data-req] a.btn.btn-call{background:#0a0a0a!important;color:#fff!important}
+[data-req] a.btn.btn-call>.ico{color:#fff!important}
