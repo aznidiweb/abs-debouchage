@@ -1228,7 +1228,7 @@ def footer(L):
   <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["legal_slug"])}">{u["legal"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
  </div>
 </div></footer>
-<nav class="tbar" aria-label="{"Accès rapide" if fr else "Snelle toegang"}">
+<nav class="tbar" hidden aria-label="{"Accès rapide" if fr else "Snelle toegang"}">
  <a class="tb-i" href="{url(L, "")}#services">{ico("wrench")}<span>{"Services" if fr else "Diensten"}</span></a>
  <a class="tb-i" href="{url(L, "")}#zones">{ico("pin")}<span>Zones</span></a>
  <a class="tb-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}</a>
@@ -1822,28 +1822,34 @@ GBP_REVIEWS = [("Marxan G.", "Service au top"), ("Ibrahim B.", "Excellent"), ("S
 LOGO_SM = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1156c7"/><path d="M24 9.5c5.6 6.6 9.4 11.8 9.4 17a9.4 9.4 0 0 1-18.8 0c0-5.2 3.8-10.4 9.4-17z" fill="#fff"/><path d="M19.6 27.4a4.7 4.7 0 0 0 4.6 4.4" stroke="#1156c7" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'
 
 def gmb_section(L):
+    """20/12 (22h) : résumé façon fiche Google (note, répartition réelle des étoiles), les deux avis écrits
+    en grandes citations, les autres notes en pastilles. Tout vient de la fiche, rien n'est inventé."""
     fr = L == "fr"
     n = GBP_COUNT
-    h = "Nos clients nous notent sur Google" if fr else "Onze klanten beoordelen ons op Google"
-    cnt = (f"{n} avis sur Google" if fr else f"{n} reviews op Google")
-    see = "Voir tous nos avis" if fr else "Alle reviews bekijken"
+    h = "Ce que disent nos clients" if fr else "Wat onze klanten zeggen"
+    see = "Lire sur Google" if fr else "Lezen op Google"
     leave = "Laisser un avis" if fr else "Laat een review achter"
-    stars = "".join(STAR for _ in range(5))
-    note = "Note 5 étoiles" if fr else "5 sterren"
-    src_l = "Avis Google" if fr else "Google-review"
-    cards = "".join(f'''<li class="rv-c"><div class="rv-top"><span class="rv-av" aria-hidden="true">{e(nm[0])}</span><span class="rv-n"><b>{e(nm)}</b><small>{src_l}</small></span><span class="rv-logo" aria-hidden="true">{LOGO_SM}</span></div>
-  <span class="rv-st" aria-label="5/5">{stars}</span><p class="rv-t">{("« " + e(tx) + " »") if tx else f'<span class="rv-none">{note}</span>'}</p></li>''' for nm, tx in GBP_REVIEWS)
-    return f'''<section class="section gm-sec rv-sec" id="avis"><div class="wrap">
- <div class="rv-head gm-rev reveal">
+    star = lambda k=5: "".join(STAR for _ in range(k))
+    bars = "".join(f'<li><span>{k}</span><i style="--w:{100 if k == 5 else 0}%"></i><b>{n if k == 5 else 0}</b></li>' for k in (5, 4, 3, 2, 1))
+    texted = [(nm, tx) for nm, tx in GBP_REVIEWS if tx]
+    silent = [nm for nm, tx in GBP_REVIEWS if not tx]
+    quotes = "".join(f'''<figure class="rv-q" style="--i:{k}"><span class="rv-st" aria-label="5/5">{star()}</span><blockquote>{e(tx)}</blockquote>
+   <figcaption><span class="rv-av" aria-hidden="true">{e(nm[0])}</span><b>{e(nm)}</b><small>{"sur Google" if fr else "op Google"}</small></figcaption></figure>''' for k, (nm, tx) in enumerate(texted))
+    pills = "".join(f'<li title="{e(nm)}"><span class="rv-av" aria-hidden="true">{e(nm[0])}</span>{e(nm)}</li>' for nm in silent)
+    more = (f"{len(silent)} autres clients ont mis 5 étoiles" if fr else f"{len(silent)} andere klanten gaven 5 sterren")
+    return f'''<section class="section rv2" id="avis"><div class="wrap rv2-g">
+ <div class="rv2-sum gm-rev reveal">
   <span class="rv-brand" aria-hidden="true">{LOGO_SM}</span>
-  <div><h2>{h}</h2>
-  <div class="gm-score" aria-label="{GBP_RATING} / 5, {cnt}"><b>{GBP_RATING}</b><span class="gm-stars">{stars}</span><span class="gm-cnt">{cnt}</span></div></div>
-  <div class="gm-btns">
-   <a class="btn btn-line" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{see}{ico("arrow")}</a>
-   <a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
-  </div>
+  <h2>{h}</h2>
+  <p class="rv2-big"><b>{GBP_RATING}</b><span><span class="rv-st">{star()}</span><small>{n} {"avis Google" if fr else "Google-reviews"}</small></span></p>
+  <ul class="rv2-bars" aria-label="{"Répartition des notes" if fr else "Verdeling van de scores"}">{bars}</ul>
+  <div class="gm-btns"><a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
+   <a class="rv2-link" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{see}{ico("arrow")}</a></div>
  </div>
- <ul class="rv-row reveal" data-d="1">{cards}</ul>
+ <div class="rv2-wall reveal" data-d="1">
+  {quotes}
+  <div class="rv2-more"><p>{more}</p><ul>{pills}</ul></div>
+ </div>
 </div></section>'''
 
 # ---------------------------------------------------------------- pages

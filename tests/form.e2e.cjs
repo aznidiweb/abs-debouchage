@@ -175,7 +175,7 @@ async function fillAll(p, { photos = [] } = {}) {
   console.log("8. Le reste du site fonctionne toujours");
   { const { ctx, p, errs } = await setup(b);
     ok(await p.locator(".hp-quick").count() === 0 && await p.locator(".urgc a[href^='tel:']").count() === 1, "encart urgence à la place de la barre « Qu'est-ce qui bouche ? »");
-    ok(await p.locator(".rv-c").count() === 6, "6 cartes d'avis Google");
+    ok(await p.locator(".rv-q").count() === 2 && await p.locator(".rv2-more li").count() === 4, "avis : 2 citations + 4 notes");
     ok(await p.locator(".tl-5 .tl").count() === 5, "5 catégories");
     await p.locator("#faq-4 summary").click(); ok(/locataire/i.test(await p.locator(".fq-panel").innerText()), "FAQ : réponse affichée à côté");
     await p.locator(".zn-ask input").fill("1050"); await p.locator(".zn-ask button[type=submit], .zn-ask button").first().click(); await p.waitForTimeout(400);
