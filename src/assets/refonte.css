@@ -210,3 +210,18 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 .h3d-card::after{display:none}
 .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(220,235,248,.55) 0,rgba(220,235,248,.72) 22%,rgba(220,235,248,.9) 45%,#dcebf8 70%)!important}
 .sh p,.sh .lead{color:#4a5664}
+
+/* 20/12 (21h55) : vraie image en fond du haut de page (salle de bain claire, Unsplash, décor), voilée de bleu clair */
+.hero.hv-v3 .hv-photo{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;top:0!important}
+.hero.hv-v3 .hv-photo img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;transform:none!important;filter:none!important;opacity:1!important}
+@media (min-width:1100px){
+ .hero.hv-v3 .hv-photo{display:block!important}
+ .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(90deg,rgba(226,238,249,.97) 0%,rgba(226,238,249,.9) 38%,rgba(226,238,249,.55) 70%,rgba(226,238,249,.35) 100%)!important}
+}
+/* Téléphone : le titre ne passe plus sous l'en-tête, la note Google ne le recouvre plus */
+@media (max-width:1099px){
+ .hero.hero-video.hv-v3{display:block!important;min-height:0!important}
+ .hero.hv-v3 .hv-inner{padding-top:104px!important;padding-bottom:28px!important;position:relative;z-index:2}
+ .hero.hv-v3 .hp-rev{display:none!important}
+ .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(226,238,249,.82) 0,rgba(226,238,249,.88) 40%,rgba(226,238,249,.96) 70%,#e2eef9 100%)!important}
+}
