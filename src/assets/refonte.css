@@ -19,7 +19,7 @@
 h1,h2,h3{letter-spacing:-.035em}
 
 /* Photos et illustrations : même traitement noir et blanc partout */
-img[src*="images.unsplash.com"]{filter:grayscale(1) contrast(1.08)}
+main img,.tl-photo img,.rq-img img,.hq-ph img{filter:grayscale(1) contrast(1.08)}
 .scene,.svc-scene,.hq-ph,.pt-art,.zn-map,.brand svg,.ba,.pipe-wrap,[data-pipe]{filter:grayscale(1)}
 
 /* ---------- Boutons ---------- */
