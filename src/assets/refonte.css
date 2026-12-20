@@ -208,3 +208,5 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 .urgc .urgc-call span{white-space:nowrap}
 .band5 .b5-s,.band5 p{color:#3f4b59!important}
 .h3d-card::after{display:none}
+.hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(220,235,248,.55) 0,rgba(220,235,248,.72) 22%,rgba(220,235,248,.9) 45%,#dcebf8 70%)!important}
+.sh p,.sh .lead{color:#4a5664}
