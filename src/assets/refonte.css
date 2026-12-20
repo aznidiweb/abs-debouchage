@@ -177,3 +177,89 @@ section.hero.hero-pipe.hero-video.hv-v3{background-color:#0a0a0a!important}
 /* Formulaire : carte claire posée sur une section noire */
 [data-req] a.btn.btn-call,.dark [data-req] a.btn.btn-call{background:#0a0a0a!important;color:#fff!important}
 [data-req] a.btn.btn-call>.ico{color:#fff!important}
+
+/* =====================================================================
+   20/12 (soir) : bleu clair à la place du noir.
+   Palette : bleu clair #d5e6f6, bleu très clair #eef4fa, blanc, noir #0a0a0a.
+   Le noir reste pour les boutons d'appel, le texte et le pied de page.
+   ===================================================================== */
+:root{--sky:#d5e6f6;--sky-2:#eef4fa;--sky-line:#b8d0ea;--sky-deep:#2d6aa6;--brand-50:#eef4fa;--brand-100:#d5e6f6;--soft:#eef4fa;--muted:#46505b}
+::selection{background:#bcd6f0;color:#0a0a0a}
+.section.soft,.soft{background:#eef4fa}
+
+/* Les grandes zones autrefois noires */
+section.hero.hero-pipe.hero-video.hv-v3,.hero-pipe,.hero-pipe.hv-v3,section.hero.sv-hero,.section.dark.diag-sec,.band.band5{background:#d5e6f6!important;color:#0a0a0a!important}
+@media (min-width:1100px){section.hero.hero-pipe.hero-video.hv-v3{background:#d5e6f6 radial-gradient(760px 560px at 80% 52%,#eaf3fc,rgba(213,230,246,0) 70%)!important}}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :is(h1,h2,h3,h4,p,li,span,b,strong,small,label,a,dt,dd,div):not(.btn):not(.btn *):not([data-req] *):not(.hp-rev):not(.hp-rev *):not(.h3d *):not(figure *){color:#0a0a0a!important}
+:is(.hv-v3,.sv-hero) .hp-title em,:is(.hv-v3,.sv-hero) h1 em{color:#2d6aa6!important;-webkit-text-fill-color:#2d6aa6!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) .ico{color:inherit}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :focus-visible{outline-color:#0a0a0a!important}
+
+/* Photo de fond (téléphone, tablette, pages de service) : lavée de bleu, le texte reste lisible */
+.hv-photo img,.sv-hero .slides img{filter:grayscale(1) contrast(1.05)!important;opacity:.55}
+.hp-shade,.sv-hero .shade,.sv-hero .sv-shade,.sv-hero .hero-shade{background:linear-gradient(180deg,rgba(213,230,246,.80) 0%,rgba(213,230,246,.90) 45%,rgba(213,230,246,.97) 100%)!important}
+.diag-sec .bgimg{display:none!important}
+
+/* Boutons dans les zones bleues */
+.hero a.btn.btn-call,.hero-video .cta-row .btn-call,.band a.btn.btn-call,.diag-sec a.btn.btn-call,.band5 .b5-call{background:#0a0a0a!important;color:#fff!important;border-color:#0a0a0a!important}
+.hero a.btn.btn-call:hover,.hero-video .cta-row .btn-call:hover,.band5 .b5-call:hover{background:#000!important}
+.hero-video .cta-row .btn-call>.ico,.hero a.btn.btn-call>.ico,.band5 .b5-call .ico{color:#fff!important}
+.hero .btn-glass,.sv-hero .btn-glass,.diag-sec .btn-glass{background:rgba(255,255,255,.55)!important;border:1px solid #0a0a0a!important;color:#0a0a0a!important}
+.hero .btn-glass:hover,.sv-hero .btn-glass:hover{background:#fff!important}
+.hero .btn-wa,.diag-sec .btn-wa,.band5 .btn-wa{background:#fff!important;color:#0a0a0a!important;border-color:#0a0a0a!important}
+.hp-rev{background:#fff!important;border:1px solid #b8d0ea!important;color:#0a0a0a!important}
+.hp-rev *{color:#0a0a0a!important}.hp-rev svg{fill:#0a0a0a!important}
+.hp-quick a{background:rgba(255,255,255,.6)!important;border:1px solid #b8d0ea!important;color:#0a0a0a!important}
+.hp-quick a:hover{background:#fff!important;border-color:#0a0a0a!important;color:#0a0a0a!important}
+.hp-quick .hq-row,.hp-quick{border-color:#b8d0ea!important}
+.chip,.sh-chip{background:#0a0a0a!important;color:#fff!important}
+
+/* Décor 3D sur fond bleu : une plaque bleue derrière la photo donne l'épaisseur */
+.h3d-card{box-shadow:0 46px 80px -34px rgba(16,45,80,.55),0 0 0 1px rgba(10,10,10,.06)}
+.h3d-plate{position:absolute;inset:0;border-radius:30px;background:#b8d0ea;transform:translate3d(30px,30px,-80px)}
+.h3d-tag i{background:#0a0a0a;box-shadow:0 0 0 4px rgba(10,10,10,.08)}
+.h3d-tag s{background:rgba(10,10,10,.55)}
+.h3d-tag b{background:#0a0a0a;color:#fff;box-shadow:0 14px 26px -12px rgba(16,45,80,.6)}
+
+/* En-tête posé sur le bleu */
+.nav-wrap.on-light .hs-box{background:rgba(255,255,255,.7)}
+.nav-wrap.on-light .lang-sw{background:rgba(255,255,255,.7)}
+
+/* Barre du bas sur téléphone : blanche, bouton d'appel noir */
+.tbar{background:rgba(255,255,255,.94)!important;border:1px solid #cfe0f1!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important;box-shadow:0 10px 30px -12px rgba(16,45,80,.35)!important}
+.tbar a,.tbar .tb-i,.tbar .tb-i *{color:#0a0a0a!important}
+.tbar a.tb-call{background:#0a0a0a!important;color:#fff!important}
+.tbar a.tb-call .ico{color:#fff!important}
+
+/* Réponse des questions fréquentes : carte bleue au lieu de noire */
+.fq-panel>*{background:#d5e6f6!important;color:#0a0a0a!important}
+.fq-panel>* *{color:#0a0a0a!important}
+.fq-panel .btn-call{background:#0a0a0a!important;color:#fff!important}.fq-panel .btn-call *{color:#fff!important}
+
+/* Titre affiché tout de suite (plus d'écriture lettre par lettre) */
+.hp-title,.js .hp-title,.hp-title.tw-on{opacity:1!important;visibility:visible!important;transform:none!important;animation:none!important}
+.hp-title .tw-c{animation:none!important;opacity:1!important;transform:none!important}
+/* Voile de la photo (téléphone) : bleu clair au lieu de noir */
+.hv-photo::after,.hv-media::after{background:linear-gradient(180deg,rgba(213,230,246,.55) 0%,rgba(213,230,246,.2) 30%,rgba(213,230,246,.85) 62%,#d5e6f6 100%)!important}
+.hv-photo::before,.hv-media::before{background:none!important}
+.hero-video .cta-row .btn-glass,.hero .cta-row .btn-glass{background:rgba(255,255,255,.55)!important;border:1px solid #0a0a0a!important;color:#0a0a0a!important}
+.hero-video .cta-row .btn-glass *{color:#0a0a0a!important}
+/* Carte de réponse des questions */
+div.fq-panel{background:#d5e6f6!important;background-image:none!important;color:#0a0a0a!important;border:1px solid #b8d0ea}
+div.fq-panel div.fq-in{background:transparent!important}
+div.fq-panel div.fq-in :is(p,li,span,b,strong,a){color:#26303b!important}
+div.fq-panel div.fq-in :is(h3,h4){color:#0a0a0a!important}
+section.hero.hero-video.hv-v3 .hv-media.hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(213,230,246,.6) 0%,rgba(213,230,246,.78) 35%,rgba(213,230,246,.9) 60%,#d5e6f6 100%)!important}
+section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(213,230,246,.96) 0%,rgba(213,230,246,.88) 45%,rgba(213,230,246,.55) 100%)!important}
+@media (max-width:900px){section.hero.sv-hero::after{background:linear-gradient(180deg,rgba(213,230,246,.82),rgba(213,230,246,.95))!important}}
+section.hero.sv-hero::before{background:none!important}
+
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :is(h1,h2,h3,p,li,span,b,em,strong){text-shadow:none!important}
+.fq.is-split div.fq-panel,.fq div.fq-panel{background:#d5e6f6!important;background-image:none!important;box-shadow:none!important;border:1px solid #b8d0ea!important}
+.section.dark.diag-sec::after,.section.dark.diag-sec::before{background:none!important}
+/* La photo du décor prend le bleu de la page (les blancs deviennent bleu clair, les noirs restent noirs) */
+.h3d-card::after{content:"";position:absolute;inset:0;background:#c9ddf2;mix-blend-mode:multiply;pointer-events:none}
+/* Icônes de téléphone lisibles */
+.band5 .b5-call .ico{background:#fff!important;color:#0a0a0a!important;fill:none}
+.fq-more .fq-link:first-child{background:#0a0a0a!important;color:#fff!important}
+.fq-more .fq-link:first-child .ico{color:#fff!important}

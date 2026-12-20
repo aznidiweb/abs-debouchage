@@ -319,7 +319,7 @@
     /* une fois écrit, le titre redevient du texte normal (pas de scintillement sur iPhone) */
     setTimeout(function(){ t.innerHTML=original; t.classList.add("tw-done"); }, delay+n*step+900);
   }
-  d.querySelectorAll(".hp-title").forEach(function(t){ typeIt(t,250,55); });
+  /* 20/12 : titre affiché directement (l'écriture lettre par lettre est retirée) */
   /* ---------- Fluidité : toutes les animations d'une section s'arrêtent quand elle n'est pas à l'écran ---------- */
   if("IntersectionObserver" in w){
     var offIO=new IntersectionObserver(function(en){en.forEach(function(x){x.target.classList.toggle("is-off",!x.isIntersecting);});},{rootMargin:"150px 0px"});

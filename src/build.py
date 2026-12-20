@@ -1310,15 +1310,11 @@ def hero_3d(L):
     fr = L == "fr"
     ph = "photo-1738918941142-00fe2cbe3c0d"
     src = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*1.2)}&q=70"
-    chips = (("Départ dès votre appel", "Prix annoncé avant le départ", "Garantie 6 mois") if fr
-             else ("Vertrek meteen na je oproep", "Prijs vooraf meegedeeld", "6 maanden garantie"))
     tag = "7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
   <div class="h3d-scene">
-   <div class="h3d-card"><img src="{src(700)}" srcset="{src(500)} 500w, {src(700)} 700w, {src(1000)} 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"><span class="h3d-glare"></span></div>
-   <div class="h3d-chip c1">{ico("check")}<span>{chips[0]}</span></div>
-   <div class="h3d-chip c2">{ico("euro")}<span>{chips[1]}</span></div>
-   <div class="h3d-chip c3">{ico("shield")}<span>{chips[2]}</span></div>
+   <div class="h3d-plate"></div>
+   <div class="h3d-card"><img src="{src(700)}" srcset="{src(500)} 500w, {src(700)} 700w, {src(1000)} 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"></div>
   </div>
   <div class="h3d-tag" data-swing><i></i><s></s><b>{tag}</b></div>
  </div>'''
@@ -1801,7 +1797,7 @@ def band(L):
             '<g fill="#64748b"><rect x="48" y="8" width="10" height="28" rx="2"/><rect x="262" y="8" width="10" height="28" rx="2"/></g>'
             '</svg>')
     return f'''<section class="band band5"><div class="wrap b5">
- <div class="b5-txt"><p class="b5-k">{k}</p><h2>{h}</h2><p class="b5-s">{sub}</p></div>
+ <div class="b5-txt"><h2>{h}</h2><p class="b5-s">{sub}</p></div>
  <a class="btn b5-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
 </div></section>'''
 
@@ -1832,7 +1828,6 @@ def gmb_section(L):
     stars = "".join(STAR for _ in range(5))
     return f'''<section class="section gm-sec" id="avis"><div class="wrap gm reveal">
  <div class="gm-rev">
-  <p class="gm-k">{k}</p>
   <h2>{h}</h2>
   <div class="gm-score" aria-label="{GBP_RATING} / 5, {cnt}"><b>{GBP_RATING}</b><span class="gm-stars">{stars}</span><span class="gm-cnt">{cnt}</span></div>
   <p class="gm-lead">{lead}</p>
