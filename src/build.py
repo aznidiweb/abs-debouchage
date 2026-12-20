@@ -2382,7 +2382,7 @@ def build():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     from scenes import scene_css
     with open(os.path.join(OUT, "assets", "styles.css"), "w") as f:   # styles + animations des scènes services
-        f.write(mono_css(open(os.path.join(ROOT, "assets", "styles.css")).read() + "\n/* ---------- Scènes animées des services (généré par scenes.py) ---------- */\n" + scene_css()) + "\n" + open(os.path.join(ROOT, "assets", "refonte.css")).read() + "\n")
+        f.write(open(os.path.join(ROOT, "assets", "styles.css")).read() + "\n/* ---------- Scènes animées des services (généré par scenes.py) ---------- */\n" + scene_css() + "\n" + open(os.path.join(ROOT, "assets", "refonte.css")).read() + "\n")
     shutil.copy(os.path.join(ROOT, "assets", "app.js"), os.path.join(OUT, "assets", "app.js"))
     shutil.copy(os.path.join(ROOT, "assets", "fx.js"), os.path.join(OUT, "assets", "fx.js"))
     # police hébergée sur le site (pas de Google Fonts : rien n'est envoyé à Google, conforme RGPD)
