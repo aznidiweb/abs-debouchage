@@ -27,21 +27,20 @@ async function setup(b, { ready = true, post = 200, mobile = false, path = "/" }
 }
 const vis = (p, n) => p.locator(`[data-req] [data-p="${n}"]`).isVisible();
 const next = async (p) => { await p.locator('[data-req] .rq-p:not([hidden]) [data-next]').click(); await p.waitForTimeout(350); };
+const more = async (p) => { const d = p.locator('[data-req] .rq-p:not([hidden]) details.rq-more'); if (!(await d.getAttribute("open") !== null)) await d.locator("summary").click(); };
 async function fillAll(p, { photos = [] } = {}) {
   await p.locator('[data-req] label.rq-card:has(input[value=wc])').click(); await p.waitForTimeout(450);
   await p.locator('[data-req] .rq-chip').first().click();
-  await p.locator('[data-req] [name=desc]').fill("Le WC du rez-de-chaussée déborde.");
-  await next(p);
   await p.locator('[data-req] [name=cp]').fill("1050");
+  await more(p);
+  await p.locator('[data-req] [name=desc]').fill("Le WC du rez-de-chaussée déborde.");
   await p.locator('[data-req] [name=addr]').fill("Rue de la Paix 12");
-  await next(p);
   if (photos.length) { await p.locator('[data-req] [data-file]').setInputFiles(photos); await p.waitForTimeout(1500); }
   await next(p);
   await p.locator('[data-req] [name=name]').fill("Marie Dupont");
   await p.locator('[data-req] [name=tel]').fill("0470 12 34 56");
   await p.locator('[data-req] [name=mail]').fill("marie@exemple.be");
   await p.locator('[data-req] [name=consent]').check();
-  await next(p);
 }
 
 (async () => {
@@ -59,16 +58,16 @@ async function fillAll(p, { photos = [] } = {}) {
     await p.locator('[data-req] label.rq-urg:has(input[value=urgent])').click();
     ok(await p.locator('[data-req] [data-urgbox]').isVisible(), "urgence → bouton d'appel et conseils affichés");
     await p.screenshot({ path: SHOTS + "/d2.png", clip: await p.locator("[data-req]").boundingBox() });
-    await next(p); ok(await vis(p, 3), "étape 3");
     await p.locator('[data-req] [name=cp]').fill("12"); await next(p);
     ok(await p.locator('[data-err=cp].show').isVisible() && await p.locator('[data-err=city].show').isVisible(), "code postal et ville invalides refusés");
     await p.locator('[data-req] [name=cp]').fill("4000");
     ok((await p.locator('[data-req] [name=city]').inputValue()) === "Liège", "ville préremplie depuis le code postal (4000 → Liège)");
     ok(!(await p.locator('[data-err=cp].show').isVisible()), "l'erreur disparaît dès que c'est corrigé");
+    await next(p); ok(await vis(p, 3), "étape 3 (coordonnées)");
     await p.locator('[data-req] .rq-p:not([hidden]) [data-back]').click(); ok(await vis(p, 2), "retour à l'étape 2");
     ok(await p.locator('[data-req] input[name=urgency][value=urgent]').isChecked(), "les choix sont conservés au retour");
-    await next(p); await next(p); ok(await vis(p, 4), "étape 4 (photos facultatives)"); await next(p);
-    await p.locator('[data-req] [name=tel]').fill("123"); await next(p);
+    await next(p);
+    await p.locator('[data-req] [name=tel]').fill("123"); await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(350);
     ok(await p.locator('[data-err=name].show').isVisible() && await p.locator('[data-err=tel].show').isVisible() && await p.locator('[data-err=consent].show').isVisible(), "nom, téléphone et consentement exigés");
     await p.locator('[data-req] [name=mail]').fill("pas-un-mail"); await p.locator('[data-req] [name=mail]').blur(); await p.waitForTimeout(350);
     ok(await p.locator('[data-err=mail].show').isVisible(), "e-mail invalide signalé à la sortie du champ");
@@ -79,8 +78,8 @@ async function fillAll(p, { photos = [] } = {}) {
   console.log("2. Photos : ajout, compression, suppression, limites");
   { const { ctx, p } = await setup(b);
     await p.locator('[data-req] label.rq-card:has(input[value=wc])').click(); await p.waitForTimeout(450);
-    await p.locator('[data-req] label.rq-urg:has(input[value=soon])').click(); await next(p);
-    await p.locator('[data-req] [name=cp]').fill("1050"); await next(p);
+    await p.locator('[data-req] label.rq-urg:has(input[value=soon])').click();
+    await p.locator('[data-req] [name=cp]').fill("1050"); await more(p);
     await p.locator('[data-req] [data-file]').setInputFiles(["/tmp/rqimg/p1.jpg", "/tmp/rqimg/p2.jpg"]); await p.waitForTimeout(1500);
     ok(await p.locator('[data-req] [data-thumbs] li').count() === 2, "2 photos ajoutées avec aperçu");
     const sizes = await p.evaluate(() => [...document.querySelectorAll('[data-thumbs] img')].map((i) => [i.naturalWidth, i.naturalHeight]));
@@ -98,16 +97,16 @@ async function fillAll(p, { photos = [] } = {}) {
   console.log("3. Récapitulatif, modification, envoi réussi");
   { const { ctx, p, posts, errs } = await setup(b);
     await fillAll(p, { photos: ["/tmp/rqimg/p1.jpg", "/tmp/rqimg/p2.jpg"] });
-    ok(await vis(p, 6), "récapitulatif affiché");
+    ok(await vis(p, 3), "récapitulatif affiché avec les coordonnées");
     const rc = await p.locator('[data-req] [data-recap]').innerText();
-    ok(/WC bouché/.test(rc) && /Intervention urgente/.test(rc) && /1050 Ixelles \(Bruxelles\)/.test(rc) && /Marie Dupont/.test(rc) && /déborde/.test(rc), "récapitulatif complet (problème, urgence, adresse + région, description, coordonnées)");
+    ok(/WC bouché/.test(rc) && /Intervention urgente/.test(rc) && /1050 Ixelles \(Bruxelles\)/.test(rc) && /déborde/.test(rc), "récapitulatif complet (problème, urgence, adresse + région, description)");
     ok(await p.locator('[data-req] .rq-mini img').count() === 2, "les 2 photos figurent dans le récapitulatif");
     ok((await p.locator('[data-req] [data-sendlbl]').innerText()) === "Envoyer ma demande", "bouton d'envoi direct (serveur prêt)");
     await p.screenshot({ path: SHOTS + "/d6.png", clip: await p.locator("[data-req]").boundingBox() });
-    await p.locator('[data-req] [data-edit="3"]').click(); ok(await vis(p, 3), "« Modifier » ouvre la bonne étape");
+    await p.locator('[data-req] [data-edit="2"]').first().click(); ok(await vis(p, 2), "« Modifier » ouvre la bonne étape");
     ok((await p.locator('[data-req] .rq-p:not([hidden]) [data-nextlbl]').innerText()) === "Revenir au récapitulatif", "bouton « Revenir au récapitulatif »");
-    await p.locator('[data-req] [name=addr]').fill("Avenue Louise 200"); await next(p);
-    ok(await vis(p, 6) && /Avenue Louise 200/.test(await p.locator('[data-req] [data-recap]').innerText()), "modification reportée dans le récapitulatif");
+    await more(p); await p.locator('[data-req] [name=addr]').fill("Avenue Louise 200"); await next(p);
+    ok(await vis(p, 3) && /Avenue Louise 200/.test(await p.locator('[data-req] [data-recap]').innerText()), "modification reportée dans le récapitulatif");
     await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(800);
     ok(await vis(p, "ok"), "écran de confirmation après réponse positive du serveur");
     ok((await p.locator('[data-req] [data-okid]').innerText()) === "ABS-20261117-K7Q2M", "numéro de demande affiché");
@@ -124,7 +123,7 @@ async function fillAll(p, { photos = [] } = {}) {
     await fillAll(p); await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(800);
     ok(await vis(p, "ko") && !(await vis(p, "ok")), "écran d'erreur, pas de confirmation");
     await p.screenshot({ path: SHOTS + "/dko.png", clip: await p.locator("[data-req]").boundingBox() });
-    await p.locator('[data-req] [data-retry]').click(); ok(await vis(p, 6), "« Réessayer » revient au récapitulatif");
+    await p.locator('[data-req] [data-retry]').click(); ok(await vis(p, 3), "« Réessayer » revient au récapitulatif");
     await p.locator('[data-req] [data-submit]').click(); await p.waitForTimeout(800);
     await p.locator('[data-req] [data-kowa]').click(); await p.waitForTimeout(600);
     const u = p.__wa[0] || "";
@@ -145,11 +144,11 @@ async function fillAll(p, { photos = [] } = {}) {
   console.log("6. Sauvegarde temporaire et page service");
   { const { ctx, p } = await setup(b);
     await p.locator('[data-req] label.rq-card:has(input[value=douche])').click(); await p.waitForTimeout(450);
-    await p.locator('[data-req] label.rq-urg:has(input[value=quote])').click(); await next(p);
+    await p.locator('[data-req] label.rq-urg:has(input[value=quote])').click();
     await p.locator('[data-req] [name=cp]').fill("9000");
     await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForTimeout(500);
     ok(await p.locator('[data-req] input[value=douche]').isChecked() && (await p.locator('[data-req] [name=cp]').inputValue()) === "9000" && (await p.locator('[data-req] [name=city]').inputValue()) === "Gand", "réponses retrouvées après rechargement (même onglet)");
-    ok(await vis(p, 3), "reprise à la bonne étape");
+    ok(await vis(p, 2), "reprise à la bonne étape");
     await ctx.close();
     const s = await setup(b, { path: "/debouchage-sanibroyeur.html" });
     ok(await s.p.locator('[data-req] input[value=wc]').isChecked(), "page sanibroyeur : « WC bouché » présélectionné");
@@ -163,7 +162,7 @@ async function fillAll(p, { photos = [] } = {}) {
     await p.screenshot({ path: SHOTS + "/m1.png", clip: await p.locator("[data-req]").boundingBox() });
     const ov = await p.evaluate(() => document.documentElement.scrollWidth > innerWidth); ok(!ov, "pas de défilement horizontal");
     await fillAll(p, { photos: ["/tmp/rqimg/p1.jpg"] });
-    ok(await vis(p, 6), "parcours complet au doigt");
+    ok(await vis(p, 3), "parcours complet au doigt");
     await p.screenshot({ path: SHOTS + "/m6.png", clip: await p.locator("[data-req]").boundingBox() });
     const small = await p.evaluate(() => [...document.querySelectorAll("[data-req] button:not([hidden]), [data-req] .rq-card, [data-req] .rq-urg")].filter((e) => e.offsetParent && e.getBoundingClientRect().height < 40).map((e) => e.className + ":" + Math.round(e.getBoundingClientRect().height)));
     ok(small.length === 0 || small.every((s) => /rq-edit/.test(s)), "cibles tactiles ≥ 40 px (" + small.join(",") + ")");
@@ -175,7 +174,8 @@ async function fillAll(p, { photos = [] } = {}) {
 
   console.log("8. Le reste du site fonctionne toujours");
   { const { ctx, p, errs } = await setup(b);
-    ok(await p.locator(".hp-quick a").count() === 5, "barre « Qu'est-ce qui bouche ? »");
+    ok(await p.locator(".hp-quick").count() === 0 && await p.locator(".urgc a[href^='tel:']").count() === 1, "encart urgence à la place de la barre « Qu'est-ce qui bouche ? »");
+    ok(await p.locator(".rv-c").count() === 6, "6 cartes d'avis Google");
     ok(await p.locator(".tl-5 .tl").count() === 5, "5 catégories");
     await p.locator("#faq-4 summary").click(); ok(/locataire/i.test(await p.locator(".fq-panel").innerText()), "FAQ : réponse affichée à côté");
     await p.locator(".zn-ask input").fill("1050"); await p.locator(".zn-ask button[type=submit], .zn-ask button").first().click(); await p.waitForTimeout(400);

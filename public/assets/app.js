@@ -595,6 +595,7 @@
           var c=D.cp[st.cp], city=f("city"); if(c&&(!city.value.trim()||city.getAttribute("data-auto")==="1")){ city.value=c; st.city=c; city.setAttribute("data-auto","1"); setErr("city",""); } }
         if(n==="city") i.removeAttribute("data-auto");
         if(i.getAttribute("aria-invalid")==="true"){ var stp=n==="cp"||n==="city"?2:3; checks[stp](); }
+        if(cur===T) smsRef();
         save();
       });
       i.addEventListener("blur",function(){
@@ -655,8 +656,9 @@
       box.querySelector("[data-wanote]").hidden=ready;
       var cb=box.querySelector("[data-callbox]"); if(cb) cb.hidden=ready;
       box.querySelector("[data-submit]").classList.toggle("rq-send-alt",!ready);
-      var sm=box.querySelector("[data-smsline]"); if(sm){ sm.hidden=ready; var sa=sm.querySelector("[data-sms]"); if(sa&&st.problem) sa.href="sms:+"+D.num+"?&body="+encodeURIComponent(waText()); }
+      var sm=box.querySelector("[data-smsline]"); if(sm){ sm.hidden=ready; smsRef(); }
     }
+    function smsRef(){ var sa=box.querySelector("[data-sms]"); if(sa&&st.problem) sa.href="sms:+"+D.num+"?&body="+encodeURIComponent(waText()); }
     form.querySelector("[data-recap]").addEventListener("click",function(ev){ var b=ev.target.closest("[data-edit]"); if(!b) return; editing=true; go(Number(b.getAttribute("data-edit")),true); });
 
     /* ---- envoi ---- */

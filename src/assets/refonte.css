@@ -189,7 +189,7 @@ div.fq-panel .chip,div.fq-panel [class*=chip]{background:#fff!important;color:#1
 .rv-st{display:flex;gap:2px}.rv-st svg{width:17px;height:17px}
 .rv-t{margin:0;font-size:16px;font-weight:600;color:#0a111a}
 .rv-none{font-weight:500;font-size:14px;color:#5b6775}
-@media (min-width:1100px){.rv-row{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible}}
+@media (min-width:900px){.rv-row{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);overflow:visible}}
 @media (max-width:860px){.rv-head{grid-template-columns:auto 1fr}.rv-head .gm-btns{grid-column:1/-1}}
 
 /* ---------- Demande de devis : bloc facultatif replié ---------- */
@@ -201,3 +201,8 @@ div.fq-panel .chip,div.fq-panel [class*=chip]{background:#fff!important;color:#1
 .rq-more[open]>summary .ico{transform:rotate(180deg)}
 .rq-more[open]{padding-bottom:14px}
 .diag-sec .diag{box-shadow:0 30px 60px -36px rgba(17,40,80,.5)!important}
+section.hero .urgc a.btn.btn-call.urgc-call{background:#d92d20!important;color:#fff!important;border-color:#d92d20!important}
+section.hero .urgc a.btn.btn-call.urgc-call:hover{background:#b42318!important}
+section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
+.urgc .urgc-wa span{white-space:nowrap}
+.urgc .urgc-call span{white-space:nowrap}
