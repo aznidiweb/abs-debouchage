@@ -1326,7 +1326,7 @@ def hero_3d(L):
     """20/12 : décor en relief (ordinateur) : photo de tuyaux en noir et blanc (Unsplash, licence libre, décor
     seulement), qui s'incline avec la souris, avec des étiquettes à différentes profondeurs."""
     fr = L == "fr"
-    ph = "photo-1738918941142-00fe2cbe3c0d"
+    ph = "photo-1769376695235-d3253548a5d7"
     src = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*1.2)}&q=70"
     tag = "7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
@@ -1385,7 +1385,7 @@ GROUPS = [  # (service principal = lien + animation, autres services de la famil
 
 TILE_PHOTO = {"wc": "photo-1631048500351-8c0b9c19fa7b", "evier": "photo-1629078692818-c5a0443f4ae3",
               "douche": "photo-1576678433413-202829a1ab98", "egout": "photo-1697497709686-c433fce09de4",
-              "plomberie": "photo-1769376695235-d3253548a5d7"}
+              "plomberie": "photo-1542855368-ca6ea825bca2"}
 TILE_POS = {"wc": "35% 60%", "evier": "50% 50%", "douche": "50% 40%", "egout": "50% 50%", "plomberie": "50% 50%"}
 
 def tile_photo(key):

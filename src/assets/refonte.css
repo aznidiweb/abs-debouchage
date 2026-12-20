@@ -206,3 +206,5 @@ section.hero .urgc a.btn.btn-call.urgc-call:hover{background:#b42318!important}
 section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 .urgc .urgc-wa span{white-space:nowrap}
 .urgc .urgc-call span{white-space:nowrap}
+.band5 .b5-s,.band5 p{color:#3f4b59!important}
+.h3d-card::after{display:none}
