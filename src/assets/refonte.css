@@ -263,3 +263,16 @@ section.hero.sv-hero::before{background:none!important}
 .band5 .b5-call .ico{background:#fff!important;color:#0a0a0a!important;fill:none}
 .fq-more .fq-link:first-child{background:#0a0a0a!important;color:#fff!important}
 .fq-more .fq-link:first-child .ico{color:#fff!important}
+
+/* 20/12 (21h15) : fond travaillé mais sobre. Trame de plans en bleu très léger + lumière douce.
+   La barre « Qu'est-ce qui bouche ? » est retirée de l'accueil : le visiteur a déjà la carte 3D,
+   le bouton d'appel et « Diagnostic express ». */
+section.hero.hero-video.hv-v3{
+  background-color:#d5e6f6!important;
+  background-image:
+    radial-gradient(700px 520px at 78% 46%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),
+    linear-gradient(rgba(45,106,166,.09) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(45,106,166,.09) 1px,transparent 1px)!important;
+  background-size:auto,64px 64px,64px 64px!important;
+  background-position:0 0,-1px -1px,-1px -1px!important}
+section.hero.hero-video.hv-v3 .hp-quick{display:none!important}
