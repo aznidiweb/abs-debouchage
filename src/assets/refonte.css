@@ -172,3 +172,5 @@ a.btn.btn-call:hover,.hero-video .cta-row .btn-call:hover{background:#000!import
 
 /* Le haut de page garde un vrai fond noir (le menu en tient compte pour rester lisible) */
 section.hero.hero-pipe.hero-video.hv-v3{background-color:#0a0a0a!important}
+.gm-stars svg,.gm-st1 svg{fill:#0a0a0a}
+.dark .gm-stars svg,.footer .gm-st1 svg,.dark .gm-st1 svg{fill:#fff}
