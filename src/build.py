@@ -11,10 +11,36 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(ROOT), "public")
 TODAY = datetime.date.today().isoformat()
 import hashlib
+
+# 20/12/2026 : refonte noir et blanc. Toutes les couleurs de la feuille de style passent en gris
+# (luminance conservée) ; les couleurs vives et foncées (ancien bleu de marque) deviennent presque noires.
+# Seul le rouge des alertes et des erreurs est gardé.
+import colorsys as _cs
+def _mono_rgb(r, g, b):
+    h, l, sat = _cs.rgb_to_hls(r / 255, g / 255, b / 255)
+    if sat > .45 and (h < .04 or h > .95) and l < .7:
+        return r, g, b                      # rouge d'alerte gardé
+    y = .2126 * r + .7152 * g + .0722 * b
+    if sat > .45 and y < 140:
+        y = y * .22                         # accents foncés -> quasi noir
+    y = int(round(max(0, min(255, y))))
+    return y, y, y
+def mono_css(css):
+    def hx(m):
+        v = m.group(1)
+        if len(v) == 3: v = "".join(c * 2 for c in v)
+        r, g, b = (int(v[i:i + 2], 16) for i in (0, 2, 4))
+        return "#%02x%02x%02x" % _mono_rgb(r, g, b)
+    css = re.sub(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b(?![0-9a-fA-F])', hx, css)
+    def rg(m):
+        r, g, b = (int(float(x)) for x in m.group(2, 3, 4))
+        r, g, b = _mono_rgb(r, g, b)
+        return f"{m.group(1)}({r},{g},{b}{m.group(5)})"
+    return re.sub(r'(rgba?)\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*((?:,\s*[\d.]+\s*)?)\)', rg, css)
 from scenes import scene, scene_mini
 from house import house_svg
 from beforeafter import compare_html
-VERSION = hashlib.md5((open(os.path.join(ROOT,"assets","styles.css"),"rb").read()+open(os.path.join(ROOT,"assets","app.js"),"rb").read()+open(os.path.join(ROOT,"assets","hero-pipe.js"),"rb").read()+open(os.path.join(ROOT,"scenes.py"),"rb").read()+open(os.path.join(ROOT,"house.py"),"rb").read()+open(os.path.join(ROOT,"beforeafter.py"),"rb").read())).hexdigest()[:10]
+VERSION = hashlib.md5((open(os.path.join(ROOT,"assets","styles.css"),"rb").read()+open(os.path.join(ROOT,"assets","app.js"),"rb").read()+open(os.path.join(ROOT,"assets","hero-pipe.js"),"rb").read()+open(os.path.join(ROOT,"assets","fx.js"),"rb").read()+open(os.path.join(ROOT,"assets","refonte.css"),"rb").read()+open(os.path.join(ROOT,"scenes.py"),"rb").read()+open(os.path.join(ROOT,"house.py"),"rb").read()+open(os.path.join(ROOT,"beforeafter.py"),"rb").read())).hexdigest()[:10]
 e = html.escape
 
 # ---------------------------------------------------------------- icônes SVG
@@ -91,8 +117,15 @@ def header(L, alt_url, current=""):
     items = "".join(
         f'<a href="{url(L, s["slug"][L])}"><span class="tile tile-blue">{ico(s["icon"])}</span><span>{e(s[L]["name"])}</span></a>'
         for s in SERVICES)
-    lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
-               else f'<a href="{alt_url}" hreflang="fr" lang="fr">FR</a><span>NL</span>')
+    # 20/12 : interrupteur FR/NL (il s'écrase quand on appuie, puis bascule) ; sans script, c'est un lien normal
+    lang_sw = (f'<a class="lang-sw" href="{alt_url}" hreflang="{u["other"]}" lang="{u["other"]}" data-lsw aria-label="{"Nederlandse versie" if L == "fr" else "Version française"}"><span class="ls-t" aria-hidden="true"></span><span class="ls-a{" on" if L == "fr" else ""}">FR</span><span class="ls-b{" on" if L == "nl" else ""}">NL</span></a>')
+    hs_ph = "Votre commune ?" if L == "fr" else "Uw gemeente?"
+    hsearch = (f'<div class="hsearch" data-hsearch data-home="{url(L)}"><div class="hs-box">'
+               f'<button type="button" class="hs-ico" aria-label="{"Vérifier ma commune" if L == "fr" else "Mijn gemeente controleren"}" aria-expanded="false"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="7.5"/></svg></button>'
+               f'<span class="hs-handle" aria-hidden="true"></span>'
+               f'<form class="hs-form" role="search"><input type="search" name="q" placeholder="{hs_ph}" aria-label="{hs_ph}" enterkeyhint="go" autocomplete="address-level2"></form>'
+               f'<button type="button" class="hs-x" aria-label="{"Fermer" if L == "fr" else "Sluiten"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
+               f'</div></div>')
     def cur(k): return ' aria-current="page"' if current == k else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
 <div class="topbar"><div class="wrap">
@@ -323,7 +356,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
 <script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
@@ -337,6 +370,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 {urg_dialog(L)}
 {cookie_bar(L)}
 <script src="/assets/app.js?v={VERSION}" defer></script>
+<script src="/assets/fx.js?v={VERSION}" defer></script>
 </body>
 </html>'''
 
@@ -431,8 +465,15 @@ def header(L, alt_url, current=""):
         return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}</span></a>'
     items = (f'<span class="dd-h">{"Débouchage" if L == "fr" else "Ontstopping"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] != "plomberie") +
              f'<span class="dd-h">{"Plomberie" if L == "fr" else "Loodgieterij"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] == "plomberie"))
-    lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
-               else f'<a href="{alt_url}" hreflang="fr" lang="fr">FR</a><span>NL</span>')
+    # 20/12 : interrupteur FR/NL (il s'écrase quand on appuie, puis bascule) ; sans script, c'est un lien normal
+    lang_sw = (f'<a class="lang-sw" href="{alt_url}" hreflang="{u["other"]}" lang="{u["other"]}" data-lsw aria-label="{"Nederlandse versie" if L == "fr" else "Version française"}"><span class="ls-t" aria-hidden="true"></span><span class="ls-a{" on" if L == "fr" else ""}">FR</span><span class="ls-b{" on" if L == "nl" else ""}">NL</span></a>')
+    hs_ph = "Votre commune ?" if L == "fr" else "Uw gemeente?"
+    hsearch = (f'<div class="hsearch" data-hsearch data-home="{url(L)}"><div class="hs-box">'
+               f'<button type="button" class="hs-ico" aria-label="{"Vérifier ma commune" if L == "fr" else "Mijn gemeente controleren"}" aria-expanded="false"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="7.5"/></svg></button>'
+               f'<span class="hs-handle" aria-hidden="true"></span>'
+               f'<form class="hs-form" role="search"><input type="search" name="q" placeholder="{hs_ph}" aria-label="{hs_ph}" enterkeyhint="go" autocomplete="address-level2"></form>'
+               f'<button type="button" class="hs-x" aria-label="{"Fermer" if L == "fr" else "Sluiten"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
+               f'</div></div>')
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
@@ -446,6 +487,7 @@ def header(L, alt_url, current=""):
   <a class="lang-m" href="{alt_url}" hreflang="{u["other"]}">{"Nederlands" if L=="fr" else "Français"}</a>
  </nav>
  <div class="lang" role="group" aria-label="Langue / Taal">{lang_sw}</div>
+ {hsearch}
  <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
  <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
 </div></div></header>'''
@@ -529,6 +571,7 @@ def hero_home(L):
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
  <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
+ {hero_3d(L)}
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
    <h1 class="sr">{t["h1"]}</h1>
@@ -1031,7 +1074,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
 <script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
@@ -1045,6 +1088,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 {urg_dialog(L)}
 {cookie_bar(L)}
 <script src="/assets/app.js?v={VERSION}" defer></script>
+<script src="/assets/fx.js?v={VERSION}" defer></script>
 </body>
 </html>'''
 
@@ -1139,8 +1183,15 @@ def header(L, alt_url, current=""):
         return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}</span></a>'
     items = (f'<span class="dd-h">{"Débouchage" if L == "fr" else "Ontstopping"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] != "plomberie") +
              f'<span class="dd-h">{"Plomberie" if L == "fr" else "Loodgieterij"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] == "plomberie"))
-    lang_sw = (f'<span>FR</span><a href="{alt_url}" hreflang="nl" lang="nl">NL</a>' if L == "fr"
-               else f'<a href="{alt_url}" hreflang="fr" lang="fr">FR</a><span>NL</span>')
+    # 20/12 : interrupteur FR/NL (il s'écrase quand on appuie, puis bascule) ; sans script, c'est un lien normal
+    lang_sw = (f'<a class="lang-sw" href="{alt_url}" hreflang="{u["other"]}" lang="{u["other"]}" data-lsw aria-label="{"Nederlandse versie" if L == "fr" else "Version française"}"><span class="ls-t" aria-hidden="true"></span><span class="ls-a{" on" if L == "fr" else ""}">FR</span><span class="ls-b{" on" if L == "nl" else ""}">NL</span></a>')
+    hs_ph = "Votre commune ?" if L == "fr" else "Uw gemeente?"
+    hsearch = (f'<div class="hsearch" data-hsearch data-home="{url(L)}"><div class="hs-box">'
+               f'<button type="button" class="hs-ico" aria-label="{"Vérifier ma commune" if L == "fr" else "Mijn gemeente controleren"}" aria-expanded="false"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="7.5"/></svg></button>'
+               f'<span class="hs-handle" aria-hidden="true"></span>'
+               f'<form class="hs-form" role="search"><input type="search" name="q" placeholder="{hs_ph}" aria-label="{hs_ph}" enterkeyhint="go" autocomplete="address-level2"></form>'
+               f'<button type="button" class="hs-x" aria-label="{"Fermer" if L == "fr" else "Sluiten"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
+               f'</div></div>')
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
@@ -1154,6 +1205,7 @@ def header(L, alt_url, current=""):
   <a class="lang-m" href="{alt_url}" hreflang="{u["other"]}">{"Nederlands" if L=="fr" else "Français"}</a>
  </nav>
  <div class="lang" role="group" aria-label="Langue / Taal">{lang_sw}</div>
+ {hsearch}
  <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
  <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
 </div></div></header>'''
@@ -1234,10 +1286,11 @@ def hero_home(L):
     a1, a2 = t["avail"]
     return f'''<section class="hero hero-pipe hero-video hv-v3">
  <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60" srcset="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
+  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=960&q=60" srcset="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
  </div>
  <div class="hp-shade" aria-hidden="true"></div>
  <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
+ {hero_3d(L)}
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
    <h1 class="sr">{t["h1"]}</h1>
@@ -1250,6 +1303,25 @@ def hero_home(L):
  </div>
  {hero_quick(L)}
 </section>'''
+
+def hero_3d(L):
+    """20/12 : décor en relief (ordinateur) : photo de tuyaux en noir et blanc (Unsplash, licence libre, décor
+    seulement), qui s'incline avec la souris, avec des étiquettes à différentes profondeurs."""
+    fr = L == "fr"
+    ph = "photo-1738918941142-00fe2cbe3c0d"
+    src = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*1.2)}&q=70"
+    chips = (("Départ dès votre appel", "Prix annoncé avant le départ", "Garantie 6 mois") if fr
+             else ("Vertrek meteen na je oproep", "Prijs vooraf meegedeeld", "6 maanden garantie"))
+    tag = "7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"
+    return f'''<div class="h3d" aria-hidden="true" data-h3d>
+  <div class="h3d-scene">
+   <div class="h3d-card"><img src="{src(700)}" srcset="{src(500)} 500w, {src(700)} 700w, {src(1000)} 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"><span class="h3d-glare"></span></div>
+   <div class="h3d-chip c1">{ico("check")}<span>{chips[0]}</span></div>
+   <div class="h3d-chip c2">{ico("euro")}<span>{chips[1]}</span></div>
+   <div class="h3d-chip c3">{ico("shield")}<span>{chips[2]}</span></div>
+  </div>
+  <div class="h3d-tag" data-swing><i></i><s></s><b>{tag}</b></div>
+ </div>'''
 
 def hero_quick(L):
     """Bas du héros (ordinateur/tablette) : accès direct au bon service, sans chercher."""
@@ -1512,7 +1584,8 @@ def diagnostic(L, pre=None, photo="pipecam"):
      <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call"] + " · " + PHONE_DISPLAY)}<p class="rq-or">{R["or_wa"]}</p></div>
      <div class="rq-nav rq-nav-end"><button type="button" class="rq-back" data-back>{ico("chevl")}{R["back"]}</button>
       <button type="submit" class="btn rq-send" data-submit><span data-sendlbl>{R["send"]}</span>{ico("arrow")}</button></div>
-     <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p><p class="rq-note rq-sms" data-smsline hidden>{"Pas de WhatsApp ?" if fr else "Geen WhatsApp?"} <a href="sms:+{WHATSAPP}" data-sms>{"Envoyer la même demande par SMS" if fr else "Stuur dezelfde aanvraag per sms"}</a></p><p class="rq-note rq-sent" data-wasent role="status" hidden></p></fieldset>
+     <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p>
+     <p class="rq-holdrow"><button type="button" class="rq-hold" data-hold><span class="rq-hold-f"></span><span class="rq-hold-l" data-holdlbl="{"Maintenir pour tout effacer" if fr else "Ingedrukt houden om alles te wissen"}" data-holdgo="{"Continuez…" if fr else "Blijf drukken…"}" data-holdearly="{"Trop tôt…" if fr else "Te vroeg…"}">{"Maintenir pour tout effacer" if fr else "Ingedrukt houden om alles te wissen"}</span></button></p><p class="rq-note rq-sms" data-smsline hidden>{"Pas de WhatsApp ?" if fr else "Geen WhatsApp?"} <a href="sms:+{WHATSAPP}" data-sms>{"Envoyer la même demande par SMS" if fr else "Stuur dezelfde aanvraag per sms"}</a></p><p class="rq-note rq-sent" data-wasent role="status" hidden></p></fieldset>
 
     <div class="rq-p rq-done" data-p="ok" hidden tabindex="-1">
      <span class="rq-done-ic">{ico("check")}</span><h4 class="rq-q" tabindex="-1">{R["ok_t"]}</h4><p data-okp></p>
@@ -1735,6 +1808,11 @@ def band(L):
 # ---------------------------------------------------------------- fiche Google : avis + carte
 STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>'
 
+# 20/12 : cœur qui se remplit comme un verre (bouton « Laisser un avis »)
+LHEART = ('<svg class="lh" viewBox="0 0 64 60" aria-hidden="true"><defs><clipPath id="lhc"><path d="M32 54C32 54 6 38 6 20C6 11 13 5 21 5C26.5 5 30 8 32 12C34 8 37.5 5 43 5C51 5 58 11 58 20C58 38 32 54 32 54Z"/></clipPath></defs>'
+          '<g clip-path="url(#lhc)"><path class="lh-w2" d=""/><path class="lh-w1" d=""/></g>'
+          '<path d="M32 54C32 54 6 38 6 20C6 11 13 5 21 5C26.5 5 30 8 32 12C34 8 37.5 5 43 5C51 5 58 11 58 20C58 38 32 54 32 54Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>')
+
 def gmb_section(L):
     fr = L == "fr"
     n = GBP_COUNT
@@ -1760,7 +1838,7 @@ def gmb_section(L):
   <p class="gm-lead">{lead}</p>
   <div class="gm-btns">
    <a class="btn btn-dark" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{ico("pin")}<span>{see}</span></a>
-   <a class="btn btn-line" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener"><span class="gm-st1">{STAR}</span><span>{leave}</span></a>
+   <a class="btn btn-line gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
   </div>
  </div>
  <div class="gm-map" data-gmap="{e(src)}" data-gtitle="{e(map_t)}">
@@ -2309,8 +2387,9 @@ def build():
     os.makedirs(os.path.join(OUT, "assets"), exist_ok=True)
     from scenes import scene_css
     with open(os.path.join(OUT, "assets", "styles.css"), "w") as f:   # styles + animations des scènes services
-        f.write(open(os.path.join(ROOT, "assets", "styles.css")).read() + "\n/* ---------- Scènes animées des services (généré par scenes.py) ---------- */\n" + scene_css() + "\n")
+        f.write(mono_css(open(os.path.join(ROOT, "assets", "styles.css")).read() + "\n/* ---------- Scènes animées des services (généré par scenes.py) ---------- */\n" + scene_css()) + "\n" + open(os.path.join(ROOT, "assets", "refonte.css")).read() + "\n")
     shutil.copy(os.path.join(ROOT, "assets", "app.js"), os.path.join(OUT, "assets", "app.js"))
+    shutil.copy(os.path.join(ROOT, "assets", "fx.js"), os.path.join(OUT, "assets", "fx.js"))
     # police hébergée sur le site (pas de Google Fonts : rien n'est envoyé à Google, conforme RGPD)
     os.makedirs(os.path.join(OUT, "assets", "fonts"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "assets", "video"), exist_ok=True)
