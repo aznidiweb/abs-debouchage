@@ -240,3 +240,15 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 /* Décor 3D : deuxième photo posée en avant (profondeur) */
 .h3d-card2{position:absolute;left:-16%;bottom:-6%;width:44%;aspect-ratio:1;border-radius:22px;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 50px -22px rgba(10,17,26,.55);transform:translateZ(110px)}
 .h3d-card2 img{width:100%;height:100%;object-fit:cover;transform:scale(1.1) translate(calc(var(--px,0px)*-1.4),calc(var(--py,0px)*-1.4))}
+/* Téléphone et tablette : les photos du décor apparaissent sous les boutons */
+@media (max-width:1099px){
+ .hero.hero-video.hv-v3{display:flex!important;flex-direction:column}
+ .hero.hv-v3 .hv-inner{order:1}
+ .hero.hv-v3 .h3d{display:block;order:2;position:relative;z-index:2;width:calc(100% - 40px);max-width:520px;margin:0 auto 34px;height:220px;aspect-ratio:auto;perspective:none;transform:none;right:auto;top:auto}
+ .hero.hv-v3 .h3d-scene{transform:none!important}
+ .hero.hv-v3 .h3d-plate{display:none}
+ .hero.hv-v3 .h3d-card{border-radius:22px}
+ .hero.hv-v3 .h3d-card2{left:auto;right:12px;bottom:-18px;width:34%;transform:none;border-width:4px;border-radius:16px}
+ .hero.hv-v3 .h3d-tag{left:14px!important;top:14px!important;transform:none!important}
+ .hero.hv-v3 .h3d-tag i,.hero.hv-v3 .h3d-tag s{display:none}
+}
