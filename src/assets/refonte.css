@@ -105,10 +105,99 @@
 /* ---------- Tous les bouchons : photos en couleur ---------- */
 .tl-photo,.rq-img{position:relative;overflow:hidden}
 
-/* Accueil : fond sombre d'origine, menu en blanc tant qu'on n'a pas défilé */
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) .navbar,
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) a,
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) .brand,
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) .brand *{color:#fff!important}
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) button:not(.lang-sw *):not(.hs-box *){color:#fff!important}
-body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) .head-call,body:has(section.hv-v3) .nav-wrap.on-light:not(.scrolled) .head-call *{color:#fff!important}
+/* =====================================================================
+   20/12 (21h30) : bleu clair « zen » à la place du navy.
+   Fond #e9f2fb / #dcebf8, filets #c4dcf2, bleu de marque #1156c7 pour les boutons,
+   textes en noir (#0a111a) et blanc sur les boutons. Le pied de page reste foncé.
+   ===================================================================== */
+:root{--zen:#dcebf8;--zen-2:#eef5fc;--zen-line:#c4dcf2;--soft:#f3f8fd}
+.section.soft,.soft{background:#f3f8fd}
+
+/* Zones autrefois sombres : accueil, demande, bandeau final */
+section.hero.hero-video.hv-v3,section.hero.sv-hero,.section.dark.diag-sec,main>section.band5,.band5{
+  background:#dcebf8!important;background-image:none!important;color:#0a111a!important;border-color:var(--zen-line)!important}
+@media (min-width:1100px){section.hero.hero-video.hv-v3{background:#e3eff9 radial-gradient(820px 600px at 80% 50%,#f6faff,rgba(227,239,249,0) 70%)!important}}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :is(h1,h2,h3,h4,p,li,span,b,strong,small,label,dt,dd,legend,div):not(.btn):not(.btn *):not([data-req] *):not(.hp-rev):not(.hp-rev *):not(.h3d *):not(.urgc *){color:#0a111a!important;text-shadow:none!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) a:not(.btn):not(.hp-rev):not(.urgc *){color:#0a111a!important}
+:is(.hv-v3,.sv-hero) .hp-title em,:is(.hv-v3,.sv-hero) h1 em{color:#1156c7!important;-webkit-text-fill-color:#1156c7!important;background:none!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) .hero-trust .ico,:is(.hv-v3,.sv-hero) .hp-checks .ico{color:#1156c7!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :focus-visible{outline-color:#1156c7!important}
+.diag-sec .bgimg,.section.dark.diag-sec::after,.section.dark.diag-sec::before,section.hero.hv-v3::after,section.hero.hv-v3::before{display:none!important;background:none!important}
+.diag-sec .dg-i{background:#fff!important;color:#1156c7!important;border-color:var(--zen-line)!important}
+
+/* Photo du haut de page : téléphone et pages de service, voilée de bleu clair */
+.hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{display:block!important;content:""!important;background:linear-gradient(180deg,rgba(220,235,248,.35) 0,rgba(220,235,248,.15) 25%,rgba(220,235,248,.7) 55%,#dcebf8 82%)!important}
+@media (min-width:1100px){.hv-v3 .hv-photo,.hv-v3 .hp-shade{display:none!important}}
+section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(220,235,248,.97) 0%,rgba(220,235,248,.9) 45%,rgba(220,235,248,.5) 100%)!important}
+@media (max-width:900px){section.hero.sv-hero::after{background:linear-gradient(180deg,rgba(220,235,248,.85),rgba(220,235,248,.97))!important}}
+section.hero.sv-hero::before{background:none!important}
+
+/* Boutons sur le bleu clair */
+:is(.hv-v3,.sv-hero,.diag-sec,.band5) .btn-glass{background:#fff!important;border:1px solid var(--zen-line)!important;color:#0a111a!important;backdrop-filter:none!important}
+:is(.hv-v3,.sv-hero,.diag-sec,.band5) .btn-glass *{color:#0a111a!important}
+.band5 .b5-call{background:#1156c7!important;color:#fff!important}.band5 .b5-call *{color:#fff!important}
+.band5 .b5-call .ico{background:rgba(255,255,255,.18)!important;color:#fff!important}
+.hp-rev{background:#fff!important;border:1px solid var(--zen-line)!important;color:#0a111a!important;box-shadow:0 6px 18px -10px rgba(17,86,199,.35)}
+.hp-rev *{color:#0a111a!important}.hp-rev svg{fill:#f5a623!important;color:#f5a623!important}
+
+
+/* Questions fréquentes : la carte réponse en bleu clair */
+.fq.is-split div.fq-panel,.fq div.fq-panel,div.fq-panel{background:#dcebf8!important;background-image:none!important;box-shadow:none!important;border:1px solid var(--zen-line)!important;color:#0a111a!important}
+div.fq-panel *:not(.btn):not(.btn *){color:#0a111a!important}
+div.fq-panel .chip,div.fq-panel [class*=chip]{background:#fff!important;color:#1156c7!important}
+
+/* ---------- Encart urgence du haut de page ---------- */
+.hv-v3 .hero-trust{margin-bottom:18px}
+.urgc{position:relative;max-width:540px;margin:4px 0 18px;padding:20px 20px 16px;border-radius:20px;background:#fff;border:1px solid #f1c9c4;box-shadow:0 22px 44px -26px rgba(17,40,80,.45)}
+.urgc::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:4px;border-radius:0 4px 4px 0;background:#d92d20}
+.urgc-t{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-weight:800;font-size:20px;letter-spacing:-.02em;color:#0a111a}
+.urgc-dot{width:10px;height:10px;border-radius:50%;background:#d92d20;box-shadow:0 0 0 0 rgba(217,45,32,.5);animation:urgp 1.8s ease-out infinite;flex:none}
+@keyframes urgp{0%{box-shadow:0 0 0 0 rgba(217,45,32,.45)}80%,100%{box-shadow:0 0 0 12px rgba(217,45,32,0)}}
+.urgc-s{margin:0 0 14px;font-size:15px;line-height:1.45;color:#3f4b59}
+.urgc-a{display:flex;flex-wrap:wrap;gap:10px}
+.urgc .urgc-call{flex:1 1 230px;justify-content:center;background:#d92d20!important;color:#fff!important;box-shadow:0 12px 26px -12px rgba(217,45,32,.65)!important}
+.urgc .urgc-call:hover{background:#b42318!important}
+.urgc .urgc-call *{color:#fff!important}
+.urgc .urgc-wa{flex:1 1 170px;justify-content:center;background:#fff;color:#0a111a;border:1px solid #cfd6e0;font-weight:700}
+.urgc .urgc-wa .ico{color:#1f9d55}
+.urgc .urgc-wa:hover{border-color:#1f9d55}
+.urgc-f{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;margin:12px 0 0;font-size:13.5px;color:#4a5664}
+.urgc-f a{display:inline-flex;align-items:center;gap:6px;color:#1156c7!important;text-decoration:none}
+.urgc-f a b{color:#1156c7}.urgc-f a .ico{width:15px;height:15px}
+.urgc-f a:hover{text-decoration:underline}
+@media (prefers-reduced-motion:reduce){.urgc-dot{animation:none}}
+@media (max-width:560px){.urgc{padding:16px 14px 14px}.urgc-t{font-size:18px}}
+
+/* ---------- Avis Google en cartes ---------- */
+.rv-sec{background:#fff}
+.rv-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px 22px;margin-bottom:28px}
+.rv-brand svg{width:58px;height:58px;display:block;border-radius:16px;box-shadow:0 10px 24px -12px rgba(17,86,199,.6)}
+.rv-head h2{margin:0 0 6px}
+.rv-head .gm-score{margin:0}
+.rv-head .gm-btns{margin:0}
+.rv-head .gm-stars svg,.rv-st svg{fill:#f5a623!important}
+.rv-row{list-style:none;margin:0;padding:4px 2px 14px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.rv-c{scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:#f3f8fd;border:1px solid #dbe7f4;transition:transform .25s var(--ease),box-shadow .25s}
+.rv-c:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(17,40,80,.4)}
+.rv-top{display:flex;align-items:center;gap:10px}
+.rv-av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#1156c7;color:#fff;font-weight:800;font-size:17px;flex:none}
+.rv-n{display:grid;line-height:1.2;min-width:0}
+.rv-n b{font-size:15px;color:#0a111a}
+.rv-n small{font-size:12.5px;color:#5b6775}
+.rv-logo{margin-left:auto}
+.rv-logo svg{width:26px;height:26px;display:block;border-radius:8px}
+.rv-st{display:flex;gap:2px}.rv-st svg{width:17px;height:17px}
+.rv-t{margin:0;font-size:16px;font-weight:600;color:#0a111a}
+.rv-none{font-weight:500;font-size:14px;color:#5b6775}
+@media (min-width:1100px){.rv-row{grid-auto-flow:row;grid-template-columns:repeat(6,1fr);overflow:visible}}
+@media (max-width:860px){.rv-head{grid-template-columns:auto 1fr}.rv-head .gm-btns{grid-column:1/-1}}
+
+/* ---------- Demande de devis : bloc facultatif replié ---------- */
+.rq-more{margin:14px 0 4px;border:1px dashed #c4d3e3;border-radius:14px;padding:0 14px}
+.rq-more>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:48px;font-weight:700;font-size:14.5px;color:#1156c7}
+.rq-more>summary::-webkit-details-marker{display:none}
+.rq-more>summary small{color:#6b7684;font-weight:500}
+.rq-more>summary .ico{margin-left:auto;width:18px;height:18px;transition:transform .25s}
+.rq-more[open]>summary .ico{transform:rotate(180deg)}
+.rq-more[open]{padding-bottom:14px}
+.diag-sec .diag{box-shadow:0 30px 60px -36px rgba(17,40,80,.5)!important}

@@ -3,6 +3,7 @@
 Générateur du site ABS Débouchage.
 Usage :  python3 src/build.py      → régénère tout le dossier public/
 """
+from urllib.parse import quote
 import re
 import json, os, shutil, html, datetime
 from content import *
@@ -1297,12 +1298,29 @@ def hero_home(L):
    
    <p class="hp-title">{title}</p>
    <p class="hp-lead">{lead}</p>
-   {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+   {hero_trust(L)}{urgent_card(L)}
    {checks_ul}
   </div>
  </div>
- {hero_quick(L)}
 </section>'''
+
+def urgent_card(L):
+    """20/12 : encart urgence de l'accueil : appeler tout de suite, ou envoyer une photo sur WhatsApp."""
+    fr = L == "fr"
+    t = "Urgence ? Ça déborde ?" if fr else "Dringend? Loopt het over?"
+    s = ("Appelez maintenant : on vous donne le prix et l'heure d'arrivée au téléphone." if fr
+         else "Bel nu: je krijgt de prijs en het aankomstuur aan de telefoon.")
+    wa_txt = "Bonjour, j'ai un problème de débouchage. Voici une photo :" if fr else "Hallo, ik heb een verstopping. Hier is een foto:"
+    wa = f"https://wa.me/{WHATSAPP}?text=" + quote(wa_txt)
+    hrs = "Ouvert 7j/7 · 6h–21h" if fr else "Open 7/7 · 6–21 u"
+    q = "Pas urgent ? <b>Demander un devis</b>" if fr else "Niet dringend? <b>Offerte aanvragen</b>"
+    return f'''<div class="urgc" role="group" aria-label="{e(t)}">
+  <p class="urgc-t"><span class="urgc-dot" aria-hidden="true"></span>{e(t)}</p>
+  <p class="urgc-s">{e(s)}</p>
+  <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler" if fr else "Bellen"} · {PHONE_DISPLAY}</span></a>
+   <a class="btn urgc-wa" href="{wa}" data-wa>{ico("wa")}<span>{"Photo sur WhatsApp" if fr else "Foto via WhatsApp"}</span></a></div>
+  <p class="urgc-f"><span>{hrs}</span><a href="#diagnostic">{q}{ico("arrow")}</a></p>
+ </div>'''
 
 def hero_3d(L):
     """20/12 : décor en relief (ordinateur) : photo de tuyaux en noir et blanc (Unsplash, licence libre, décor
@@ -1365,10 +1383,10 @@ GROUPS = [  # (service principal = lien + animation, autres services de la famil
   {"fr": "Refoulement en cave, vidange de fosse, hydrocurage, caméra HD.", "nl": "Terugslag in de kelder, put ledigen, hogedruk, HD-camera."}),
 ]
 
-TILE_PHOTO = {"wc": "photo-1749532125405-70950966b0e5", "evier": "photo-1676210134188-4c05dd172f89",
-              "douche": "photo-1656646523907-97b094c7e63a", "egout": "photo-1779518083245-bb0397ac17f9",
-              "plomberie": "photo-1676210134050-6f12c6898395"}
-TILE_POS = {"wc": "62% 40%", "evier": "40% 55%", "douche": "50% 60%", "egout": "38% 45%", "plomberie": "55% 45%"}
+TILE_PHOTO = {"wc": "photo-1631048500351-8c0b9c19fa7b", "evier": "photo-1629078692818-c5a0443f4ae3",
+              "douche": "photo-1576678433413-202829a1ab98", "egout": "photo-1697497709686-c433fce09de4",
+              "plomberie": "photo-1769376695235-d3253548a5d7"}
+TILE_POS = {"wc": "35% 60%", "evier": "50% 50%", "douche": "50% 40%", "egout": "50% 50%", "plomberie": "50% 50%"}
 
 def tile_photo(key):
     """Vraie photo (Unsplash, licence libre) à la place de l'illustration : plus humain, plus rassurant."""
@@ -1377,7 +1395,7 @@ def tile_photo(key):
             f'sizes="(max-width:760px) 50vw, (max-width:1200px) 25vw, 300px" alt="" width="600" height="450" '
             f'loading="lazy" decoding="async" style="object-position:{TILE_POS[key]}">')
 
-DIAG_PHOTO = dict(TILE_PHOTO, plomberie="photo-1676210134050-6f12c6898395")
+DIAG_PHOTO = dict(TILE_PHOTO)
 
 def diag_thumb(key):
     """Petite vraie photo dans les choix du diagnostic ; « Autre problème » garde une icône."""
@@ -1503,10 +1521,9 @@ def diagnostic(L, pre=None, photo="pipecam"):
     data = {"lang": L, "probs": probs, "ui": ui, "num": WHATSAPP, "tel": PHONE_DISPLAY, "api": "/api/demande",
             "pre": REQ_PRE.get(pre) if pre else None, "cp": req_cp_map(L)}
     uid = f"rq-{L}-{pre or 'x'}"
-    RQ_PH = {"wc": ("photo-1749532125405-70950966b0e5", "62% 40%"), "evier": ("photo-1676210134188-4c05dd172f89", "40% 55%"),
-             "douche": ("photo-1656646523907-97b094c7e63a", "50% 60%"), "canalisation": ("photo-1607472586893-edb57bdc0e39", "50% 50%"),
-             "egout": ("photo-1779518083245-bb0397ac17f9", "38% 45%"), "odeurs": ("photo-1745265796934-c34e78554872", "50% 50%"),
-             "camera": ("photo-1608094920051-d3a31d5db8db", "50% 45%"), "plomberie": ("photo-1676210134050-6f12c6898395", "55% 45%")}
+    RQ_PH = {k: (TILE_PHOTO[k], TILE_POS[k]) for k in ("wc", "evier", "douche", "egout", "plomberie")}
+    RQ_PH.update({"canalisation": ("photo-1607472586893-edb57bdc0e39", "50% 50%"), "odeurs": ("photo-1745265796934-c34e78554872", "50% 50%"),
+                  "camera": ("photo-1608094920051-d3a31d5db8db", "50% 45%")})
     def rq_img(pid, icon):
         if pid not in RQ_PH:
             return f'<span class="rq-img rq-img-ic">{ico(icon)}</span>'
@@ -1554,27 +1571,20 @@ def diagnostic(L, pre=None, photo="pipecam"):
      <div class="rq-urgs">{urg}</div><p class="rq-err" data-err="urgency" role="alert"></p>
      <div class="rq-alert" data-urgbox hidden><p>{R["urg_call"]}</p>{call("rq-alert-call", R["call_now"] + " · " + PHONE_DISPLAY)}
       <details class="rq-tip"><summary>{R["wait"]}{ico("chev")}</summary><p data-tip></p></details></div>
-     <div class="rq-f"><label for="{uid}-desc">{R["desc"]} <small>({R["opt"]})</small></label><textarea id="{uid}-desc" name="desc" rows="3" maxlength="1500" placeholder="{e(R["desc_ph"])}" aria-describedby="{uid}-desc-h"></textarea><p class="rq-fh" id="{uid}-desc-h">{R["desc_hint"]}</p></div>
+     <div class="rq-row">{field("cp", R["cp"], "text", R["cp_ph"], "postal-code", 'inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required')}{field("city", R["city"], "text", R["city_ph"], "address-level2", 'maxlength="80" required')}</div>
+     <details class="rq-more"><summary>{"Ajouter une adresse, un détail ou des photos" if fr else "Adres, details of foto's toevoegen"} <small>({R["opt"]})</small>{ico("chev")}</summary>
+      {field("addr", R["addr"], "text", R["addr_ph"], "street-address", 'maxlength="160"', opt=True, hint=R["addr_hint"])}
+      <div class="rq-f"><label for="{uid}-desc">{R["desc"]} <small>({R["opt"]})</small></label><textarea id="{uid}-desc" name="desc" rows="3" maxlength="1500" placeholder="{e(R["desc_ph"])}" aria-describedby="{uid}-desc-h"></textarea><p class="rq-fh" id="{uid}-desc-h">{R["desc_hint"]}</p></div>
+      <ul class="rq-thumbs" data-thumbs></ul>
+      <label class="rq-add" data-addbtn><input class="rq-file" type="file" accept="image/*" multiple data-file><span>{ico("camera")}<b data-addlbl>{R["add"]}</b><small data-addcount>0 / 4</small></span></label>
+      <p class="rq-err" data-err="photos" role="alert"></p>
+     </details>
      {nav(2)}</fieldset>
 
-    <fieldset class="rq-p" data-p="3" hidden><legend class="rq-q" tabindex="-1">{R["q3"]}</legend><p class="rq-hint">{R["h3"]}</p>
-     <div class="rq-row">{field("cp", R["cp"], "text", R["cp_ph"], "postal-code", 'inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required')}{field("city", R["city"], "text", R["city_ph"], "address-level2", 'maxlength="80" required')}</div>
-     {field("addr", R["addr"], "text", R["addr_ph"], "street-address", 'maxlength="160"', opt=True, hint=R["addr_hint"])}
-     {nav(3)}</fieldset>
-
-    <fieldset class="rq-p" data-p="4" hidden><legend class="rq-q" tabindex="-1">{R["q4"]}</legend><p class="rq-hint">{R["h4"]}</p>
-     <ul class="rq-thumbs" data-thumbs></ul>
-     <label class="rq-add" data-addbtn><input class="rq-file" type="file" accept="image/*" multiple data-file><span>{ico("camera")}<b data-addlbl>{R["add"]}</b><small data-addcount>0 / 4</small></span></label>
-     <p class="rq-err" data-err="photos" role="alert"></p>
-     {nav(4)}</fieldset>
-
-    <fieldset class="rq-p" data-p="5" hidden><legend class="rq-q" tabindex="-1">{R["q5"]}</legend><p class="rq-hint">{R["h5"]}</p>
+    <fieldset class="rq-p" data-p="3" hidden><legend class="rq-q" tabindex="-1">{R["q5"]}</legend><p class="rq-hint">{R["h5"]}</p>
      {field("name", R["name"], "text", R["name_ph"], "name", 'maxlength="80" required')}
      <div class="rq-row">{field("tel", R["tel"], "tel", R["tel_ph"], "tel", 'inputmode="tel" maxlength="25" required')}{field("mail", R["mail"], "email", R["mail_ph"], "email", 'maxlength="120"', opt=True)}</div>
      <div class="rq-f rq-consent"><label class="rq-check"><input type="checkbox" name="consent" value="1" aria-describedby="{uid}-consent-e"><span>{R["consent"]} <a href="{priv}" target="_blank" rel="noopener">{R["privacy"]}</a>.</span></label><p class="rq-err" id="{uid}-consent-e" data-err="consent"></p></div>
-     {nav(5)}</fieldset>
-
-    <fieldset class="rq-p" data-p="6" hidden><legend class="rq-q" tabindex="-1">{R["q6"]}</legend><p class="rq-hint">{R["h6"]}</p>
      <div class="rq-recap" data-recap></div>
      <p class="rq-price">{ico("euro")}<span>{U["price_q"]}</span></p>
      <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call"] + " · " + PHONE_DISPLAY)}<p class="rq-or">{R["or_wa"]}</p></div>
@@ -1809,41 +1819,35 @@ LHEART = ('<svg class="lh" viewBox="0 0 64 60" aria-hidden="true"><defs><clipPat
           '<g clip-path="url(#lhc)"><path class="lh-w2" d=""/><path class="lh-w1" d=""/></g>'
           '<path d="M32 54C32 54 6 38 6 20C6 11 13 5 21 5C26.5 5 30 8 32 12C34 8 37.5 5 43 5C51 5 58 11 58 20C58 38 32 54 32 54Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>')
 
+# 20/12 : avis réels relevés sur la fiche Google le 20/12/2026 (8 avis, 5,0). Seuls deux ont un texte.
+# L'avis de Rayane (agence) n'est pas affiché. Nom affiché : prénom + initiale.
+GBP_REVIEWS = [("Marxan G.", "Service au top"), ("Ibrahim B.", "Excellent"), ("Sara B.", ""),
+               ("Younes B.", ""), ("Rania", ""), ("Sahin E.", "")]
+LOGO_SM = '<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1156c7"/><path d="M24 9.5c5.6 6.6 9.4 11.8 9.4 17a9.4 9.4 0 0 1-18.8 0c0-5.2 3.8-10.4 9.4-17z" fill="#fff"/><path d="M19.6 27.4a4.7 4.7 0 0 0 4.6 4.4" stroke="#1156c7" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'
+
 def gmb_section(L):
     fr = L == "fr"
     n = GBP_COUNT
-    k = "Avis Google" if fr else "Google-reviews"
     h = "Nos clients nous notent sur Google" if fr else "Onze klanten beoordelen ons op Google"
-    lead = ("Chaque avis vient d'un client après son intervention. Lisez-les sur notre fiche, ou laissez le vôtre en 30 secondes."
-            if fr else "Elke review komt van een klant na de interventie. Lees ze op onze fiche, of laat de jouwe achter in 30 seconden.")
     cnt = (f"{n} avis sur Google" if fr else f"{n} reviews op Google")
-    see = "Voir nos avis" if fr else "Bekijk onze reviews"
+    see = "Voir tous nos avis" if fr else "Alle reviews bekijken"
     leave = "Laisser un avis" if fr else "Laat een review achter"
-    map_t = "Notre fiche Google Maps" if fr else "Onze fiche op Google Maps"
-    map_s = ("Intervention partout en Belgique, 7j/7 de 6h à 21h." if fr else "Interventies in heel België, elke dag van 6 tot 21 uur.")
-    map_b = "Afficher la carte" if fr else "Kaart tonen"
-    map_n = ("La carte est chargée depuis Google uniquement si vous cliquez." if fr else "De kaart wordt pas van Google geladen als je klikt.")
-    hl = "fr" if fr else "nl"
-    src = f"https://maps.google.com/maps?cid={GBP_CID}&output=embed&hl={hl}"
     stars = "".join(STAR for _ in range(5))
-    return f'''<section class="section gm-sec" id="avis"><div class="wrap gm reveal">
- <div class="gm-rev">
-  <h2>{h}</h2>
-  <div class="gm-score" aria-label="{GBP_RATING} / 5, {cnt}"><b>{GBP_RATING}</b><span class="gm-stars">{stars}</span><span class="gm-cnt">{cnt}</span></div>
-  <p class="gm-lead">{lead}</p>
+    note = "Note 5 étoiles" if fr else "5 sterren"
+    src_l = "Avis Google" if fr else "Google-review"
+    cards = "".join(f'''<li class="rv-c"><div class="rv-top"><span class="rv-av" aria-hidden="true">{e(nm[0])}</span><span class="rv-n"><b>{e(nm)}</b><small>{src_l}</small></span><span class="rv-logo" aria-hidden="true">{LOGO_SM}</span></div>
+  <span class="rv-st" aria-label="5/5">{stars}</span><p class="rv-t">{("« " + e(tx) + " »") if tx else f'<span class="rv-none">{note}</span>'}</p></li>''' for nm, tx in GBP_REVIEWS)
+    return f'''<section class="section gm-sec rv-sec" id="avis"><div class="wrap">
+ <div class="rv-head gm-rev reveal">
+  <span class="rv-brand" aria-hidden="true">{LOGO_SM}</span>
+  <div><h2>{h}</h2>
+  <div class="gm-score" aria-label="{GBP_RATING} / 5, {cnt}"><b>{GBP_RATING}</b><span class="gm-stars">{stars}</span><span class="gm-cnt">{cnt}</span></div></div>
   <div class="gm-btns">
-   <a class="btn btn-dark" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{ico("pin")}<span>{see}</span></a>
-   <a class="btn btn-line gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
+   <a class="btn btn-line" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{see}{ico("arrow")}</a>
+   <a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
   </div>
  </div>
- <div class="gm-map" data-gmap="{e(src)}" data-gtitle="{e(map_t)}">
-  <div class="gm-ph">
-   <span class="gm-pin" aria-hidden="true">{ico("pin")}</span>
-   <b>{map_t}</b><span>{map_s}</span>
-   <button type="button" class="btn btn-line gm-load">{map_b}</button>
-   <small>{map_n}</small>
-  </div>
- </div>
+ <ul class="rv-row reveal" data-d="1">{cards}</ul>
 </div></section>'''
 
 # ---------------------------------------------------------------- pages
@@ -1901,7 +1905,7 @@ def page_home(L):
 <section class="section soft" id="services"><div class="wrap">
  {sh(t["cards_chip"], t["cards_title"], t["cards_lead"])}
  {cards(L)}
-</div></section>''' + diagnostic(L) + zones_section(L) + gmb_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
+</div></section>''' + gmb_section(L) + diagnostic(L) + zones_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
     schemas = [business_schema(L), faq_schema([qa for _, qs in HOME_FAQ[L] for qa in qs]),
                {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "inLanguage": f"{L}-BE"}]
     return layout(L, "", u["home_title"], u["home_desc"], body, "", schemas)
