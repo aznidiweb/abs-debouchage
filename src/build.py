@@ -1305,21 +1305,16 @@ def hero_home(L):
 </section>'''
 
 def urgent_card(L):
-    """20/12 : encart urgence de l'accueil : appeler tout de suite, ou envoyer une photo sur WhatsApp."""
+    """20/12 : deux boutons simples (appeler / photo WhatsApp) et une ligne d'urgence discrète."""
     fr = L == "fr"
-    t = "Urgence ? Ça déborde ?" if fr else "Dringend? Loopt het over?"
-    s = ("Appelez maintenant : on vous donne le prix et l'heure d'arrivée au téléphone." if fr
-         else "Bel nu: je krijgt de prijs en het aankomstuur aan de telefoon.")
     wa_txt = "Bonjour, j'ai un problème de débouchage. Voici une photo :" if fr else "Hallo, ik heb een verstopping. Hier is een foto:"
     wa = f"https://wa.me/{WHATSAPP}?text=" + quote(wa_txt)
-    hrs = "Ouvert 7j/7 · 6h–21h" if fr else "Open 7/7 · 6–21 u"
-    q = "Pas urgent ? <b>Demander un devis</b>" if fr else "Niet dringend? <b>Offerte aanvragen</b>"
-    return f'''<div class="urgc" role="group" aria-label="{e(t)}">
-  <p class="urgc-t"><span class="urgc-dot" aria-hidden="true"></span>{e(t)}</p>
-  <p class="urgc-s">{e(s)}</p>
-  <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler" if fr else "Bellen"} · {PHONE_DISPLAY}</span></a>
-   <a class="btn urgc-wa" href="{wa}" data-wa>{ico("wa")}<span>{"Photo sur WhatsApp" if fr else "Foto via WhatsApp"}</span></a></div>
-  <p class="urgc-f"><span>{hrs}</span><a href="#diagnostic">{q}{ico("arrow")}</a></p>
+    line = "Ça déborde ? Un technicien part dès votre appel." if fr else "Loopt het over? Een technieker vertrekt meteen na je oproep."
+    q = "Pas urgent ? Demander un devis" if fr else "Niet dringend? Offerte aanvragen"
+    return f'''<div class="urgc">
+  <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler maintenant" if fr else "Nu bellen"}</span></a>
+   <a class="btn btn-lg urgc-wa" href="{wa}" data-wa>{ico("wa")}<span>{"Photo sur WhatsApp" if fr else "Foto via WhatsApp"}</span></a></div>
+  <p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>{e(line)} <a href="#diagnostic">{e(q)}</a></p>
  </div>'''
 
 def hero_3d(L):
@@ -1328,11 +1323,13 @@ def hero_3d(L):
     fr = L == "fr"
     ph = "photo-1769376695235-d3253548a5d7"
     src = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*1.2)}&q=70"
+    src2 = lambda w: f"https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w={w}&h={w}&q=70"
     tag = "7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
   <div class="h3d-scene">
    <div class="h3d-plate"></div>
    <div class="h3d-card"><img src="{src(700)}" srcset="{src(500)} 500w, {src(700)} 700w, {src(1000)} 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"></div>
+   <div class="h3d-card2"><img src="{src2(420)}" srcset="{src2(300)} 300w, {src2(420)} 420w, {src2(640)} 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
   </div>
   <div class="h3d-tag" data-swing><i></i><s></s><b>{tag}</b></div>
  </div>'''
@@ -1553,11 +1550,10 @@ def diagnostic(L, pre=None, photo="pipecam"):
   <div class="diag-aside reveal">
    {sh(t["diag_chip"], R["aside_t"], "")}
    <ul class="dg-get">{"".join(f'<li><span class="dg-i">{ico(ic)}</span><span><b>{e(a)}</b> {e(b)}</span></li>' for ic, a, b in R["aside"])}</ul>
-   <p class="rq-aside-call">{call("", R["call_now"] + " · " + PHONE_DISPLAY)}</p>
   </div>
   <div class="diag rq reveal" data-d="2" data-req='{e(json.dumps(data, ensure_ascii=False), quote=True)}'>
    <div class="rq-head"><div class="rq-title"><h3>{R["box"]}</h3></div>
-    <a class="rq-urgent" href="tel:{PHONE_TEL}" aria-label="{"Urgence ? Appeler le" if fr else "Spoed? Bel"} {PHONE_DISPLAY}">{ico("phone")}<span>{"Urgence ?" if fr else "Spoed?"} <b>{PHONE_DISPLAY}</b></span></a></div>
+</div>
    <div class="rq-prog" aria-hidden="true">{steps_bar}</div>
    <p class="rq-steplbl" aria-live="polite"><span data-steplabel>{R["step"].replace("{n}", "1").replace("{t}", str(len(R["steps"])))}</span> · <b data-stepname>{R["steps"][0]}</b></p>
    <form class="rq-form" novalidate data-form>
@@ -1569,7 +1565,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
     <fieldset class="rq-p" data-p="2" hidden><legend class="rq-q" tabindex="-1">{R["q2"]}</legend><p class="rq-hint">{R["h2"]}</p>
      <div class="rq-sits" data-sitsbox hidden><p class="rq-sl">{R["sits"]}</p><div class="rq-chips" data-sits></div></div>
      <div class="rq-urgs">{urg}</div><p class="rq-err" data-err="urgency" role="alert"></p>
-     <div class="rq-alert" data-urgbox hidden><p>{R["urg_call"]}</p>{call("rq-alert-call", R["call_now"] + " · " + PHONE_DISPLAY)}
+     <div class="rq-alert" data-urgbox hidden><p>{R["urg_call"]}</p>{call("rq-alert-call", R["call_now"])}
       <details class="rq-tip"><summary>{R["wait"]}{ico("chev")}</summary><p data-tip></p></details></div>
      <div class="rq-row">{field("cp", R["cp"], "text", R["cp_ph"], "postal-code", 'inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required')}{field("city", R["city"], "text", R["city_ph"], "address-level2", 'maxlength="80" required')}</div>
      <details class="rq-more"><summary>{"Ajouter une adresse, un détail ou des photos" if fr else "Adres, details of foto's toevoegen"} <small>({R["opt"]})</small>{ico("chev")}</summary>
@@ -1587,7 +1583,7 @@ def diagnostic(L, pre=None, photo="pipecam"):
      <div class="rq-f rq-consent"><label class="rq-check"><input type="checkbox" name="consent" value="1" aria-describedby="{uid}-consent-e"><span>{R["consent"]} <a href="{priv}" target="_blank" rel="noopener">{R["privacy"]}</a>.</span></label><p class="rq-err" id="{uid}-consent-e" data-err="consent"></p></div>
      <div class="rq-recap" data-recap></div>
      <p class="rq-price">{ico("euro")}<span>{U["price_q"]}</span></p>
-     <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call"] + " · " + PHONE_DISPLAY)}<p class="rq-or">{R["or_wa"]}</p></div>
+     <div class="rq-callbox" data-callbox hidden><p class="rq-callbox-t">{R["call_fast"]}</p>{call("rq-call-big", R["call_now"])}<p class="rq-or">{R["or_wa"]}</p></div>
      <div class="rq-nav rq-nav-end"><button type="button" class="rq-back" data-back>{ico("chevl")}{R["back"]}</button>
       <button type="submit" class="btn rq-send" data-submit><span data-sendlbl>{R["send"]}</span>{ico("arrow")}</button></div>
      <p class="rq-note" data-wanote hidden>{R["wa_note"]}</p>
@@ -1596,13 +1592,13 @@ def diagnostic(L, pre=None, photo="pipecam"):
     <div class="rq-p rq-done" data-p="ok" hidden tabindex="-1">
      <span class="rq-done-ic">{ico("check")}</span><h4 class="rq-q" tabindex="-1">{R["ok_t"]}</h4><p data-okp></p>
      <dl class="rq-ref"><div><dt>{R["ok_id"]}</dt><dd data-okid></dd></div><div><dt>{R["ok_at"]}</dt><dd data-okat></dd></div></dl>
-     <div class="rq-alert" data-okurg hidden><p>{R["ok_urgent"]}</p>{call("rq-alert-call", R["call_now"] + " · " + PHONE_DISPLAY)}</div>
+     <div class="rq-alert" data-okurg hidden><p>{R["ok_urgent"]}</p>{call("rq-alert-call", R["call_now"])}</div>
      <details class="rq-tip" data-oktipbox><summary>{R["wait"]}{ico("chev")}</summary><p data-oktip></p></details>
      <button type="button" class="rq-back rq-new" data-new>{R["new"]}</button></div>
 
     <div class="rq-p rq-done rq-ko" data-p="ko" hidden tabindex="-1">
      <span class="rq-done-ic">{ico("alert")}</span><h4 class="rq-q" tabindex="-1">{R["ko_t"]}</h4><p>{R["ko_p"]}</p>
-     <div class="rq-ko-a"><button type="button" class="btn btn-wa" data-kowa>{ico("wa")}<span>{R["send_wa"]}</span></button>{call("", R["call"] + " · " + PHONE_DISPLAY)}</div>
+     <div class="rq-ko-a"><button type="button" class="btn btn-wa" data-kowa>{ico("wa")}<span>{R["send_wa"]}</span></button>{call("", R["call_now"])}</div>
      <button type="button" class="rq-back" data-retry>{ico("chevl")}{R["ko_retry"]}</button></div>
    </form>
    <noscript><div class="diag-noscript"><p style="margin-bottom:12px">{R["noscript"]}</p>{btn_call(L, "btn-lg", PHONE_DISPLAY)}</div></noscript>
@@ -1770,7 +1766,7 @@ def faq_section(L, items, title=None, cls="", groups=None):
     more_t = "Pas trouvé votre réponse ?" if fr else "Je antwoord niet gevonden?"
     more_p = "Posez-la directement à un technicien." if fr else "Vraag het rechtstreeks aan een technieker."
     more = (f'<div class="fq-more"><p><b>{more_t}</b> {more_p}</p><div class="fq-more-a">'
-            f'<a class="fq-link" href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>'
+            f'<a class="fq-link" href="tel:{PHONE_TEL}">{ico("phone")}{"Appeler" if L == "fr" else "Bellen"}</a>'
             f'<a class="fq-link" href="https://wa.me/{WHATSAPP}" target="_blank" rel="noopener">{ico("wa")}WhatsApp</a></div></div>')
     return f'''<section class="section fq-sec {cls}" id="faq"><div class="wrap">
  <div class="fq-head reveal"><h2>{title or u["f_title"]}</h2><p>{lead}</p></div>
