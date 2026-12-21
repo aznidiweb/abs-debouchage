@@ -310,7 +310,7 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 
 /* 21/12 : section avis plus compacte (même contenu, même mise en page) */
 .rv2.section{padding-top:56px;padding-bottom:56px}
-.rv2-g{grid-template-columns:minmax(260px,330px) 1fr;gap:36px;align-items:center}
+@media (min-width:961px){.rv2-g{grid-template-columns:minmax(260px,330px) 1fr;gap:36px;align-items:center}}
 .rv2-sum{position:static}
 .rv2-sum .rv-brand svg{width:40px;height:40px;margin-bottom:12px}
 .rv2-sum h2{margin:0 0 12px;font-size:clamp(26px,2.8vw,34px)}
@@ -323,3 +323,5 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 .rv-q blockquote{font-size:clamp(20px,2vw,25px)}
 .rv2-more{padding:12px 16px;border-radius:16px}
 @media (max-width:960px){.rv2-g{gap:20px}.rv-q:nth-child(2){margin-top:0}.rv2-big>b{font-size:50px}.rv2-sum .gm-btns{gap:10px 16px}}
+
+@media (max-width:960px){.rv2-g{grid-template-columns:1fr!important}.rv2-wall{grid-template-columns:1fr!important}.rv-q figcaption b{white-space:nowrap}}
