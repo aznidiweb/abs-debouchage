@@ -48,7 +48,7 @@
       var r = h3.getBoundingClientRect();
       var nx = clamp((e.clientX - (r.left + r.width / 2)) / (w.innerWidth / 2), -1, 1);
       var ny = clamp((e.clientY - (r.top + r.height / 2)) / (w.innerHeight / 2), -1, 1);
-      RY.t = -16 + nx * 21; RX.t = 7 - ny * 14; PX.t = -nx * 30; PY.t = -ny * 26;
+      RY.t = -16 + nx * 17; RX.t = 7 - ny * 11; PX.t = -nx * 26; PY.t = -ny * 22;
       GX.t = 50 + nx * 45; GY.t = 40 + ny * 40;
       var h = home(); TX.t = h[0] + nx * 70; TY.t = h[1] + ny * 12;
       wake();
