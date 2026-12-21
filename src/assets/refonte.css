@@ -426,3 +426,31 @@ section.hero.hero-video.hv-v3{background:#fff!important}
 .h3d-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(420px 320px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.28),rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
 .h3d-card2{transform:translateZ(150px)}
 @media (prefers-reduced-motion:reduce){.h3d-card::before{display:none}}
+
+/* =====================================================================
+   21/12 (11h) — plus aucun fond teinté pleine largeur : tout est blanc.
+   Rayane : « ça fait comme si j'ai sélectionné une partie du site ».
+   Les sections se séparent par un filet fin, les cartes par un contour.
+   ===================================================================== */
+:root{--zen:#fff;--zen-2:#fff;--soft:#fff;--zen-line:#e6e9ee}
+.section.soft,.soft,section.soft,
+section.hero.sv-hero,section.hero.hero-video.hv-v3,
+.section.dark.diag-sec,section.diag-sec,
+main>section.band5,.band5,section.band.band5{background:#fff!important;background-image:none!important}
+/* filet de séparation entre deux blocs */
+main>section+section{border-top:1px solid #eceff3}
+section.hero.sv-hero{border-bottom:1px solid #eceff3}
+.section.dark.diag-sec,section.diag-sec{border-top:1px solid #eceff3!important;border-bottom:0!important}
+/* encadrés et panneaux : blanc + contour, plus de fond bleu ou gris */
+.tip{background:#fff!important;border:1px solid #e3e7ec!important}
+.tip h3{color:#0a111a}
+.tip p{color:#3f4b59}
+.fq.is-split div.fq-panel,.fq div.fq-panel,div.fq-panel{background:#fff!important;border:1px solid #e3e7ec!important}
+.rv-q,.rv-q:nth-child(2){background:#fff!important}
+.diag-sec .dg-i{border-color:#e3e7ec!important}
+/* pages intérieures : voile blanc (plus de bleu) sur la photo du haut */
+section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.93) 48%,rgba(255,255,255,.75) 100%)!important}
+@media (max-width:900px){section.hero.sv-hero::after{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.98))!important}}
+/* FAQ : la question ouverte n'a plus de fond bleu « surligné » */
+.fq.is-split .fq-i.is-on summary{background:transparent!important;color:#1156c7!important;font-weight:800}
+.fq-more{background:#fff!important;border:1px solid #e3e7ec!important}
