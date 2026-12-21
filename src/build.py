@@ -1313,8 +1313,8 @@ def urgent_card(L):
     q = "Pas urgent ? Demander un devis" if fr else "Niet dringend? Offerte aanvragen"
     return f'''<div class="urgc">
   <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler maintenant" if fr else "Nu bellen"}</span></a>
-   <a class="btn btn-lg urgc-wa" href="{wa}" data-wa>{ico("wa")}<span>{"Photo sur WhatsApp" if fr else "Foto via WhatsApp"}</span></a></div>
-  <p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>{e(line)} <a href="#diagnostic">{e(q)}</a></p>
+   <a class="btn btn-lg urgc-wa urgc-dev" href="#diagnostic">{ico("arrow")}<span>{"Devis express" if fr else "Snelle offerte"}</span></a></div>
+  <p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>{e(line)}</p>
  </div>'''
 
 def hero_3d(L):

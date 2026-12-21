@@ -325,3 +325,4 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 @media (max-width:960px){.rv2-g{gap:20px}.rv-q:nth-child(2){margin-top:0}.rv2-big>b{font-size:50px}.rv2-sum .gm-btns{gap:10px 16px}}
 
 @media (max-width:960px){.rv2-g{grid-template-columns:1fr!important}.rv2-wall{grid-template-columns:1fr!important}.rv-q figcaption b{white-space:nowrap}}
+.urgc .urgc-dev{flex-direction:row-reverse}.urgc .urgc-dev .ico{color:#1156c7}
