@@ -1381,9 +1381,9 @@ GROUPS = [  # (service principal = lien + animation, autres services de la famil
 ]
 
 TILE_PHOTO = {"wc": "photo-1631048500351-8c0b9c19fa7b", "evier": "photo-1629078692818-c5a0443f4ae3",
-              "douche": "photo-1576678433413-202829a1ab98", "egout": "photo-1697497709686-c433fce09de4",
-              "plomberie": "photo-1542855368-ca6ea825bca2"}
-TILE_POS = {"wc": "35% 60%", "evier": "50% 50%", "douche": "50% 40%", "egout": "50% 50%", "plomberie": "50% 50%"}
+              "douche": "photo-1576678433413-202829a1ab98", "egout": "photo-1604762537397-7ef80360533d",
+              "fosse": "photo-1697497709686-c433fce09de4", "plomberie": "photo-1542855368-ca6ea825bca2"}
+TILE_POS = {"wc": "35% 60%", "evier": "50% 50%", "douche": "50% 40%", "egout": "50% 50%", "fosse": "50% 50%", "plomberie": "50% 50%"}
 
 def tile_photo(key):
     """Vraie photo (Unsplash, licence libre) à la place de l'illustration : plus humain, plus rassurant."""
@@ -1408,10 +1408,11 @@ def cards(L, exclude=None):
     TILE = {"wc": (("WC & sanibroyeur", "Wc & sanibroyeur"), ("La cuvette déborde", "De pot loopt over")),
             "evier": (("Évier & lavabo", "Gootsteen & lavabo"), ("L'eau s'écoule mal", "Het water loopt slecht weg")),
             "douche": (("Douche & bain", "Douche & bad"), ("L'eau stagne au fond", "Het water blijft staan")),
-            "egout": (("Égout & fosse septique", "Riool & septische put"), ("Refoulement, fosse pleine", "Terugslag, volle put")),
+            "egout": (("Égout & canalisation", "Riool & leiding"), ("Refoulement en cave", "Terugslag in de kelder")),
+            "fosse": (("Fosse septique", "Septische put"), ("Fosse pleine, vidange", "Volle put, ledigen")),
             "plomberie": (("Plomberie", "Loodgieterij"), ("Fuite, robinet, chauffe-eau", "Lek, kraan, boiler"))}
     k = 0 if L == "fr" else 1
-    keys = [g[0] for g in GROUPS] + ["plomberie"]
+    keys = [g[0] for g in GROUPS] + ["fosse", "plomberie"]
     items = []
     for i, main in enumerate(keys):
         s = svc_by_id(main); t, sym = TILE[main]
@@ -1420,7 +1421,7 @@ def cards(L, exclude=None):
  <span class="tl-body"><span class="tl-t">{e(t[k])}</span><span class="tl-s">{e(sym[k])}</span></span>
  <span class="tl-go" aria-hidden="true">{ico("arrow")}</span>
 </a></li>''')
-    return f'<ul class="svc-grid tl-grid tl-5">{"".join(items)}</ul>'
+    return f'<ul class="svc-grid tl-grid tl-5 tl-6">{"".join(items)}</ul>'
 
 PIPE_FX = ('<div class="spw" aria-hidden="true">'
            '<div class="spw-run"><i class="spw-water"></i></div>'

@@ -176,7 +176,7 @@ async function fillAll(p, { photos = [] } = {}) {
   { const { ctx, p, errs } = await setup(b);
     ok(await p.locator(".hp-quick").count() === 0 && await p.locator(".urgc a[href^='tel:']").count() === 1, "encart urgence à la place de la barre « Qu'est-ce qui bouche ? »");
     ok(await p.locator(".rv-q").count() === 2 && await p.locator(".rv2-more li").count() === 4, "avis : 2 citations + 4 notes");
-    ok(await p.locator(".tl-5 .tl").count() === 5, "5 catégories");
+    ok(await p.locator(".tl-5 .tl").count() === 6, "6 catégories (fosse septique comprise)");
     await p.locator("#faq-4 summary").click(); ok(/locataire/i.test(await p.locator(".fq-panel").innerText()), "FAQ : réponse affichée à côté");
     await p.locator(".zn-ask input").fill("1050"); await p.locator(".zn-ask button[type=submit], .zn-ask button").first().click(); await p.waitForTimeout(400);
     ok(await p.locator(".zn-card").innerText().then((t) => /Ixelles|1050/.test(t)), "vérification de commune sur la carte");
