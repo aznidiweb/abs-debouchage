@@ -423,7 +423,7 @@ TX = {
   "cards_lead": "Choisissez votre problème : on a le bon matériel pour chacun.",
   "card_eta": "Intervention rapide", "all": "Voir tous les services",
   "steps_chip": "Comment ça se passe", "steps_title": "Comment se passe <em>une intervention.</em>",
-  "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le diagnostic express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
+  "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le devis express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
             ("truck", "Intervention", "Le technicien arrive rapidement, avec tout le matériel."), ("check", "Contrôle & facture", "Test d'écoulement, nettoyage, facture remise sur place.")],
   "diag_chip": "Diagnostic express", "diag_title": "Trois questions, et vous savez <em>quoi faire.</em>",
   "band_title": "Un appel suffit. On se déplace.", "band_lead": "On écoute votre problème, on vous donne le prix au téléphone, et un technicien part chez vous.",
@@ -446,7 +446,7 @@ TX = {
   "cards_lead": "Kies je probleem: we hebben voor elk het juiste materiaal.",
   "card_eta": "Snelle interventie", "all": "Alle diensten",
   "steps_chip": "Hoe het werkt", "steps_title": "Zo verloopt <em>een interventie.</em>",
-  "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle diagnose, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
+  "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle offerte, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
             ("truck", "Interventie", "De technieker is er snel, met al het materiaal."), ("check", "Controle & factuur", "Doorlooptest, opkuis, factuur ter plaatse.")],
   "diag_chip": "Snelle diagnose", "diag_title": "Drie vragen, en je weet <em>wat te doen.</em>",
   "band_title": "Eén telefoontje volstaat. Wij komen.", "band_lead": "We luisteren naar je probleem, geven je de prijs aan de telefoon, en een technieker vertrekt naar je toe.",
@@ -1141,7 +1141,7 @@ TX = {
   "cards_lead": "Choisissez votre problème : on a le bon matériel pour chacun.",
   "card_eta": "Intervention rapide", "all": "Voir tous les services",
   "steps_chip": "Comment ça se passe", "steps_title": "Comment se passe <em>une intervention.</em>",
-  "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le diagnostic express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
+  "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le devis express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
             ("truck", "Intervention", "Le technicien arrive rapidement, avec tout le matériel."), ("check", "Contrôle & facture", "Test d'écoulement, nettoyage, facture remise sur place.")],
   "diag_chip": "Diagnostic express", "diag_title": "Trois questions, et vous savez <em>quoi faire.</em>",
   "band_title": "Un appel suffit. On se déplace.", "band_lead": "On écoute votre problème, on vous donne le prix au téléphone, et un technicien part chez vous.",
@@ -1164,7 +1164,7 @@ TX = {
   "cards_lead": "Kies je probleem: we hebben voor elk het juiste materiaal.",
   "card_eta": "Snelle interventie", "all": "Alle diensten",
   "steps_chip": "Hoe het werkt", "steps_title": "Zo verloopt <em>een interventie.</em>",
-  "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle diagnose, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
+  "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle offerte, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
             ("truck", "Interventie", "De technieker is er snel, met al het materiaal."), ("check", "Controle & factuur", "Doorlooptest, opkuis, factuur ter plaatse.")],
   "diag_chip": "Snelle diagnose", "diag_title": "Drie vragen, en je weet <em>wat te doen.</em>",
   "band_title": "Eén telefoontje volstaat. Wij komen.", "band_lead": "We luisteren naar je probleem, geven je de prijs aan de telefoon, en een technieker vertrekt naar je toe.",
@@ -1260,7 +1260,7 @@ def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side="
   {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
   <div class="slide-txt">{txts}</div>
   {extra}
-  {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
+  {hero_trust(L)}{urgent_card(L, sub=True)}
   {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
   <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
  </div>
@@ -1304,8 +1304,9 @@ def hero_home(L):
  </div>
 </section>'''
 
-def urgent_card(L):
-    """20/12 : deux boutons simples (appeler / photo WhatsApp) et une ligne d'urgence discrète."""
+def urgent_card(L, sub=False):
+    """20/12 : deux boutons simples (appeler / devis express) et une ligne d'urgence discrète.
+    21/12 : même bloc en haut de toutes les pages ; sur les pages intérieures, la ligne ouvre les 3 gestes."""
     fr = L == "fr"
     wa_txt = "Bonjour, j'ai un problème de débouchage. Voici une photo :" if fr else "Hallo, ik heb een verstopping. Hier is een foto:"
     wa = f"https://wa.me/{WHATSAPP}?text=" + quote(wa_txt)
@@ -1314,7 +1315,7 @@ def urgent_card(L):
     return f'''<div class="urgc">
   <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler maintenant" if fr else "Nu bellen"}</span></a>
    <a class="btn btn-lg urgc-wa urgc-dev" href="#diagnostic">{ico("arrow")}<span>{"Devis express" if fr else "Snelle offerte"}</span></a></div>
-  <p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>{e(line)}</p>
+  {('<button type="button" class="urgc-f urgc-g" data-urg><span class="urgc-dot" aria-hidden="true"></span><span>' + URG[L]["btn"] + '</span>' + ico("chevr") + '</button>') if sub else ('<p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>' + e(line) + '</p>')}
  </div>'''
 
 def hero_3d(L):
@@ -1788,7 +1789,7 @@ def band(L):
     plate_k = "Appelez directement" if fr else "Bel ons rechtstreeks"
     plate_s = "Tous les jours de 6h à 21h, week-end compris." if fr else "Elke dag van 6 tot 21 uur, ook in het weekend."
     call = "Appeler maintenant" if fr else "Nu bellen"
-    diag = "ou faites le diagnostic express (1 min)" if fr else "of doe de snelle diagnose (1 min)"
+    diag = "ou demandez un devis express (1 min)" if fr else "of vraag een snelle offerte aan (1 min)"
     k = "Toujours bouché ?" if fr else "Nog steeds verstopt?"
     h = "On se déplace partout en Belgique, 7j/7 de 6h à 21h." if fr else "We komen in heel België, elke dag van 6 tot 21 uur."
     sub = "Le prix vous est donné au téléphone, avant de partir." if fr else "Je krijgt de prijs aan de telefoon, voor we vertrekken."
@@ -1840,8 +1841,7 @@ def gmb_section(L):
     more = (f"{len(silent)} autres clients ont mis 5 étoiles" if fr else f"{len(silent)} andere klanten gaven 5 sterren")
     return f'''<section class="section rv2" id="avis"><div class="wrap rv2-g">
  <div class="rv2-sum gm-rev reveal">
-  <span class="rv-brand" aria-hidden="true">{LOGO_SM}</span>
-  <h2>{h}</h2>
+  <div class="rv2-h"><span class="rv-brand" aria-hidden="true">{LOGO_SM}</span><h2>{h}</h2></div>
   <p class="rv2-big"><b>{GBP_RATING}</b><span><span class="rv-st">{star()}</span><small>{n} {"avis Google" if fr else "Google-reviews"}</small></span></p>
   <ul class="rv2-bars" aria-label="{"Répartition des notes" if fr else "Verdeling van de scores"}">{bars}</ul>
   <div class="gm-btns"><a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
@@ -2048,8 +2048,8 @@ def page_contact(L):
     desc = (f"Contactez ABS Débouchage 7j/7, de 6h à 21h : appelez le {PHONE_DISPLAY} ou écrivez sur WhatsApp. Prix annoncé avant l'intervention, Bruxelles et Belgique." if L == "fr"
             else f"Contacteer ABS Débouchage 7/7, van 6 tot 21 uur: bel {PHONE_DISPLAY} of stuur een WhatsApp. Prijs vooraf gekend, in Brussel en heel België.")
     h = "Contactez-nous, <em>7j/7.</em>" if L == "fr" else "Contacteer ons, <em>7/7.</em>"
-    lead = ("Le plus rapide : appelez-nous ou faites le diagnostic express. Un technicien part ensuite chez vous." if L == "fr"
-            else "Het snelst: bel ons of doe de snelle diagnose. Daarna vertrekt een technieker naar je toe.")
+    lead = ("Le plus rapide : appelez-nous ou demandez un devis express. Un technicien part ensuite chez vous." if L == "fr"
+            else "Het snelst: bel ons of vraag een snelle offerte aan. Daarna vertrekt een technieker naar je toe.")
     cards_ = [("phone", u["call"], PHONE_DISPLAY, f"tel:{PHONE_TEL}"), ("wa", "WhatsApp", PHONE_DISPLAY, f"https://wa.me/{WHATSAPP}"),
               ("mail", "E-mail", EMAIL, f"mailto:{EMAIL}"),
               ("clock", "Horaires" if L == "fr" else "Openingsuren", "Tous les jours, 6h–21h" if L == "fr" else "Elke dag, 6–21 uur", None)]
@@ -2139,11 +2139,11 @@ def commune_faq(L, name, d):
                   ("Kunnen wortels mijn riool in %s verstoppen?", "Ja, dat komt vaak voor in tuinen met bomen. Wortels dringen via de voegen binnen en houden afval tegen. We snijden ze weg met een aangepaste kop, daarna toont een camera-inspectie de staat van de leiding."))}[d["t"]][0 if fr else 1]
     if fr:
         return [(f"Intervenez-vous partout à {name} ?", f"Oui, dans tous les quartiers de {name} ({cp}) : {q}."),
-                (f"Combien coûte un débouchage à {name} ?", "Le devis est gratuit et le prix vous est annoncé avant l'intervention. Il dépend de l'endroit du bouchon et du matériel nécessaire. Appelez-nous ou faites le diagnostic express pour une première estimation."),
+                (f"Combien coûte un débouchage à {name} ?", "Le devis est gratuit et le prix vous est annoncé avant l'intervention. Il dépend de l'endroit du bouchon et du matériel nécessaire. Appelez-nous ou demandez un devis express pour une première estimation."),
                 (spec[0] % name, spec[1]),
                 (f"Venez-vous le week-end à {name} ?", "Nous intervenons tous les jours de 6h à 21h, dimanche compris. Pas d'intervention la nuit.")]
     return [(f"Komen jullie overal in {name}?", f"Ja, in alle wijken van {name} ({cp}): {q}."),
-            (f"Hoeveel kost een ontstopping in {name}?", "De offerte is gratis en de prijs wordt je vooraf meegedeeld. Hij hangt af van de plaats van de verstopping en het nodige materiaal. Bel ons of doe de snelle diagnose voor een eerste schatting."),
+            (f"Hoeveel kost een ontstopping in {name}?", "De offerte is gratis en de prijs wordt je vooraf meegedeeld. Hij hangt af van de plaats van de verstopping en het nodige materiaal. Bel ons of vraag een snelle offerte aan voor een eerste schatting."),
             (spec[0] % name, spec[1]),
             (f"Komen jullie in het weekend naar {name}?", "We komen elke dag van 6 tot 21 uur, ook op zondag. Niet 's nachts.")]
 

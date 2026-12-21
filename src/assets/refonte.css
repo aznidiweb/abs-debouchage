@@ -117,8 +117,8 @@
 section.hero.hero-video.hv-v3,section.hero.sv-hero,.section.dark.diag-sec,main>section.band5,.band5{
   background:#dcebf8!important;background-image:none!important;color:#0a111a!important;border-color:var(--zen-line)!important}
 @media (min-width:1100px){section.hero.hero-video.hv-v3{background:#e3eff9 radial-gradient(820px 600px at 80% 50%,#f6faff,rgba(227,239,249,0) 70%)!important}}
-:is(.hv-v3,.sv-hero,.band5,.diag-sec) :is(h1,h2,h3,h4,p,li,span,b,strong,small,label,dt,dd,legend,div):not(.btn):not(.btn *):not([data-req] *):not(.hp-rev):not(.hp-rev *):not(.h3d *):not(.urgc *){color:#0a111a!important;text-shadow:none!important}
-:is(.hv-v3,.sv-hero,.band5,.diag-sec) a:not(.btn):not(.hp-rev):not(.urgc *){color:#0a111a!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) :is(h1,h2,h3,h4,p,li,span,b,strong,small,label,dt,dd,legend,div):not(.btn):not(.btn *):not([data-req] *):not(.hp-rev):not(.hp-rev *):not(.h3d *):not(.urgc *):not(.sc-box *){color:#0a111a!important;text-shadow:none!important}
+:is(.hv-v3,.sv-hero,.band5,.diag-sec) a:not(.btn):not(.hp-rev):not(.urgc *):not(.sc-box *){color:#0a111a!important}
 :is(.hv-v3,.sv-hero) .hp-title em,:is(.hv-v3,.sv-hero) h1 em{color:#1156c7!important;-webkit-text-fill-color:#1156c7!important;background:none!important}
 :is(.hv-v3,.sv-hero,.band5,.diag-sec) .hero-trust .ico,:is(.hv-v3,.sv-hero) .hp-checks .ico{color:#1156c7!important}
 :is(.hv-v3,.sv-hero,.band5,.diag-sec) :focus-visible{outline-color:#1156c7!important}
@@ -326,3 +326,73 @@ section.hero .urgc a.btn.btn-call.urgc-call>.ico{color:#fff!important}
 
 @media (max-width:960px){.rv2-g{grid-template-columns:1fr!important}.rv2-wall{grid-template-columns:1fr!important}.rv-q figcaption b{white-space:nowrap}}
 .urgc .urgc-dev{flex-direction:row-reverse}.urgc .urgc-dev .ico{color:#1156c7}
+
+/* =====================================================================
+   21/12 — passe esthétique : alignements, cohérence entre pages,
+   surfaces du navigateur. Palette inchangée (bleu clair, noir, #1156c7).
+   ===================================================================== */
+
+/* Surfaces du navigateur aux couleurs du site */
+::selection{background:#1156c7;color:#fff}
+html{accent-color:#1156c7;caret-color:#1156c7;scrollbar-color:#9fb6d3 #eef4fa}
+:focus-visible{outline:2px solid #1156c7!important;outline-offset:3px}
+.btn:focus-visible{outline-offset:4px}
+.rv2-big>b,.rv2-bars b,.hp-rev span{font-variant-numeric:tabular-nums}
+
+/* Haut de page (accueil, ordinateur) : note Google posée sur la photo, plus sous l'en-tête */
+@media (min-width:1100px){
+ .hero.hv-v3 .hp-rev{top:auto;bottom:calc(50% - min(470px,36vw)*.6 + 44px);right:calc(max(36px,(100vw - 1240px)/2 + 36px) + 22px);padding:9px 16px;font-size:14px;font-weight:700;z-index:4;box-shadow:0 18px 34px -16px rgba(10,17,26,.45)!important}
+ .hero.hv-v3 .hero-trust{display:grid;grid-template-columns:repeat(2,max-content);gap:10px 26px}
+}
+
+/* Pages intérieures : la note Google s'aligne sur la grille du site */
+.hero.sv-hero .hp-rev{right:max(18px,calc((100vw - 1240px)/2 + 28px))}
+@media (max-width:1060px){.hero.sv-hero .hp-rev{display:none}}
+
+/* Même bloc « Appeler maintenant / Devis express » sur toutes les pages */
+.sv-hero .urgc{margin-top:26px}
+.urgc-g{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:6px 0;min-height:44px;border:0;background:none;font:inherit;font-size:14.5px;font-weight:700;color:#0a111a!important;cursor:pointer;text-align:left}
+.urgc-g span{text-decoration:underline;text-decoration-color:rgba(217,45,32,.45);text-underline-offset:4px;text-decoration-thickness:1.5px}
+.urgc-g:hover span{text-decoration-color:#d92d20}
+.urgc-g .ico{width:16px;height:16px;color:#d92d20}
+@media (max-width:1099px){.sv-hero .urgc-a{justify-content:flex-start}.sv-hero .urgc .urgc-call,.sv-hero .urgc .urgc-wa{flex:1 1 200px}}
+@media (max-width:560px){.urgc-g{font-size:14px}}
+
+/* Avis : logo à côté du titre, citations alignées (plus de décalage) */
+.rv2-h{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.rv2-h .rv-brand svg{margin:0!important;width:44px;height:44px}
+.rv2-h h2{margin:0!important}
+.rv-q:nth-child(2){margin-top:0!important;background:#f3f8fd}
+@media (min-width:961px){.rv2-wall{align-self:center}.rv-q{min-height:150px}}
+
+/* Demande de devis : le texte reste en haut, à côté du formulaire */
+@media (min-width:961px){
+ .diag-wrap{align-items:start!important}
+ .diag-aside{position:sticky;top:120px;padding-top:12px}
+}
+
+/* FAQ : l'icône du bouton Appeler était invisible (bleu sur bleu) */
+.fq-more .fq-link[href^="tel:"] .ico{color:currentColor!important}
+
+/* Contact : l'adresse e-mail ne se coupe plus au milieu */
+.c-card b{overflow-wrap:normal;word-break:normal}
+.c-card[href^="mailto:"] b{font-size:clamp(14px,1.15vw,16px);white-space:nowrap}
+
+/* Pages services : la légende du lecteur d'animation redevient lisible (elle était noire sur fond sombre) */
+.sc-box{border-color:rgba(10,17,26,.08)!important;box-shadow:0 34px 60px -34px rgba(10,17,26,.55)!important}
+
+/* Pages services : la note Google et les 4 garanties restent sur deux lignes nettes */
+@media (min-width:1061px){.hero-split .hero-trust{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 26px}}
+
+/* « En bref » : texte de lecture, plus de boîte bleue */
+.qa{max-width:760px;padding:0;background:none;border:0;border-radius:0}
+.qa h2{font-size:20px;letter-spacing:-.01em;color:#0a111a;margin:0 0 10px}
+.qa p{font-size:17px;line-height:1.7;color:#263241}
+.qa .qa-firm{font-size:15px;color:#0a111a}
+.qa .qa-up{font-size:13px;color:#5b6775}
+@media (max-width:700px){.qa p{font-size:16px}}
+/* Devis express : survol bleu (le vert venait de l'ancien bouton WhatsApp) */
+.urgc .urgc-dev:hover{border-color:#1156c7!important;color:#1156c7}
+/* Zones tactiles d'au moins 44 px */
+.rv2-link{min-height:44px}
+.hp-rev{min-height:44px;box-sizing:border-box}
