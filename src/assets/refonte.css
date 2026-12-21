@@ -419,7 +419,7 @@ section.hero.hero-video.hv-v3{background:#fff!important}
 @media (max-width:1099px){
  .hero.hv-v3 .hv-photo{bottom:auto!important;height:620px!important}
  .hero.hv-v3 .hv-photo img{object-position:42% 40%}
- .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.72) 30%,rgba(255,255,255,.9) 62%,#fff 100%)!important}
+ .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(255,255,255,.5) 0,rgba(255,255,255,.66) 30%,rgba(255,255,255,.88) 62%,#fff 100%)!important}
 }
 
 /* Décor 3D : reflet qui suit la souris (piloté par fx.js) */
