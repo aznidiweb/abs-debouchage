@@ -478,7 +478,7 @@ def header(L, alt_url, current=""):
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<header class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
+<header class="nav-wrap on-light{solid}"><div class="wrap"><div class="navbar">
  <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
  <nav class="nav" id="nav" aria-label="Navigation">
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>
@@ -1196,7 +1196,7 @@ def header(L, alt_url, current=""):
     def cur(k): return ' aria-current="page"' if current == k else ""
     solid = " nav-solid" if current == "solid" else ""
     return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<header class="nav-wrap{solid}"><div class="wrap"><div class="navbar">
+<header class="nav-wrap on-light{solid}"><div class="wrap"><div class="navbar">
  <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
  <nav class="nav" id="nav" aria-label="Navigation">
   <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>

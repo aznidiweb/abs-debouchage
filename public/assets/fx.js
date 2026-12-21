@@ -39,22 +39,28 @@
     var area = h3.closest(".hero") || d.body;
     var RX = new Spring(7, 70, 13), RY = new Spring(-16, 70, 13), PX = new Spring(0, 70, 13), PY = new Spring(0, 70, 13);
     var TX = new Spring(0, 120, 15), TY = new Spring(0, 120, 15), TR = new Spring(0, 55, 4.5);
+    /* 21/12 : reflet qui suit la souris + fond photo en parallaxe (sens inverse) */
+    var GX = new Spring(50, 60, 12), GY = new Spring(40, 60, 12);
+    var bg = area.querySelector(".hv-photo img");
     var home = function () { return [h3.clientWidth * 0.66, -14]; };
     var hp = home(); TX.v = TX.t = hp[0]; TY.v = TY.t = hp[1];
     area.addEventListener("pointermove", function (e) {
       var r = h3.getBoundingClientRect();
       var nx = clamp((e.clientX - (r.left + r.width / 2)) / (w.innerWidth / 2), -1, 1);
       var ny = clamp((e.clientY - (r.top + r.height / 2)) / (w.innerHeight / 2), -1, 1);
-      RY.t = -16 + nx * 13; RX.t = 7 - ny * 9; PX.t = -nx * 16; PY.t = -ny * 16;
+      RY.t = -16 + nx * 21; RX.t = 7 - ny * 14; PX.t = -nx * 30; PY.t = -ny * 26;
+      GX.t = 50 + nx * 45; GY.t = 40 + ny * 40;
       var h = home(); TX.t = h[0] + nx * 70; TY.t = h[1] + ny * 12;
       wake();
     });
     area.addEventListener("pointerleave", function () {
-      RX.t = 7; RY.t = -16; PX.t = PY.t = 0; var h = home(); TX.t = h[0]; TY.t = h[1]; wake();
+      RX.t = 7; RY.t = -16; PX.t = PY.t = 0; GX.t = 50; GY.t = 40; var h = home(); TX.t = h[0]; TY.t = h[1]; wake();
     });
-    var all3 = [RX, RY, PX, PY, TX, TY, TR];
+    var all3 = [RX, RY, PX, PY, TX, TY, GX, GY, TR];
     tickers.push(function (dt) {
-      for (var i = 0; i < 6; i++) all3[i].step(dt);
+      for (var i = 0; i < 8; i++) all3[i].step(dt);
+      scene.style.setProperty("--gx", GX.v.toFixed(1) + "%"); scene.style.setProperty("--gy", GY.v.toFixed(1) + "%");
+      if (bg) bg.style.setProperty("transform", "scale(1.06) translate(" + (PX.v * 0.45).toFixed(1) + "px," + (PY.v * 0.35).toFixed(1) + "px)", "important");
       TR.t = clamp(TX.vel * 0.06, -38, 38); TR.step(dt);
       scene.style.transform = "rotateX(" + RX.v.toFixed(2) + "deg) rotateY(" + RY.v.toFixed(2) + "deg)";
       scene.style.setProperty("--px", PX.v.toFixed(1) + "px"); scene.style.setProperty("--py", PY.v.toFixed(1) + "px");

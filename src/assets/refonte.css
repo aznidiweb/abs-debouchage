@@ -396,3 +396,33 @@ html{accent-color:#1156c7;caret-color:#1156c7;scrollbar-color:#9fb6d3 #eef4fa}
 /* Zones tactiles d'au moins 44 px */
 .rv2-link{min-height:44px}
 .hp-rev{min-height:44px;box-sizing:border-box}
+
+/* =====================================================================
+   21/12 (matin) — fonds : fin du voile bleu.
+   Haut de l'accueil : photo nette sur blanc. Autres zones : gris très clair
+   neutre (#f5f6f8) au lieu du bleu clair, filets #e3e7ec. Le bleu #1156c7
+   reste réservé aux boutons, liens et accents.
+   ===================================================================== */
+:root{--zen:#f5f6f8;--zen-2:#fafbfc;--zen-line:#e3e7ec;--soft:#f7f8fa}
+.section.soft,.soft{background:#f7f8fa}
+section.hero.sv-hero,.section.dark.diag-sec,main>section.band5,.band5{background:#f5f6f8!important}
+section.hero.hero-video.hv-v3{background:#fff!important}
+.section.dark.diag-sec,section.diag-sec{border-top:1px solid #e3e7ec!important;border-bottom:1px solid #e3e7ec!important}
+.diag-sec .rq-box,.diag-sec form,.diag-sec .diag-card{border:1px solid #e3e7ec!important;box-shadow:0 1px 0 rgba(10,17,26,.04),0 30px 60px -36px rgba(10,17,26,.35)!important}
+.fq.is-split div.fq-panel,.fq div.fq-panel,div.fq-panel{background:#f5f6f8!important}
+
+/* Photo du haut : voile blanc seulement derrière le texte, photo nette à droite */
+@media (min-width:1100px){
+ .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.35) 58%,rgba(255,255,255,0) 78%),linear-gradient(180deg,rgba(255,255,255,0) 72%,#fff 100%)!important}
+}
+/* Téléphone : la photo se voit en haut, voile blanc léger derrière le titre, puis blanc */
+@media (max-width:1099px){
+ .hero.hv-v3 .hv-photo{bottom:auto!important;height:620px!important}
+ .hero.hv-v3 .hv-photo img{object-position:42% 40%}
+ .hero.hv-v3 .hv-photo::after,section.hero.hero-video.hv-v3 .hv-media::after{background:linear-gradient(180deg,rgba(255,255,255,.62) 0,rgba(255,255,255,.72) 30%,rgba(255,255,255,.9) 62%,#fff 100%)!important}
+}
+
+/* Décor 3D : reflet qui suit la souris (piloté par fx.js) */
+.h3d-card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;background:radial-gradient(420px 320px at var(--gx,50%) var(--gy,40%),rgba(255,255,255,.28),rgba(255,255,255,0) 62%);mix-blend-mode:soft-light}
+.h3d-card2{transform:translateZ(150px)}
+@media (prefers-reduced-motion:reduce){.h3d-card::before{display:none}}
