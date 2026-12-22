@@ -454,3 +454,11 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 /* FAQ : la question ouverte n'a plus de fond bleu « surligné » */
 .fq.is-split .fq-i.is-on summary{background:transparent!important;color:#1156c7!important;font-weight:800}
 .fq-more{background:#fff!important;border:1px solid #e3e7ec!important}
+
+/* 22/12 : premier écran mobile plus serré sur les pages de service et de ville (pages des annonces) :
+   le contenu commence sous l'en-tête, sans espace vide, et le bouton « Appeler » est visible dès l'arrivée */
+@media (max-width:700px){
+  section.hero.sv-hero{min-height:0!important}
+  section.hero.sv-hero .hero-inner{padding-top:104px!important}
+  section.hero.sv-hero .crumbs{margin-top:0!important;margin-bottom:10px!important}
+}

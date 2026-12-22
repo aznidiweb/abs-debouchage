@@ -1835,14 +1835,14 @@ def gmb_section(L):
     bars = "".join(f'<li><span>{k}</span><i style="--w:{100 if k == 5 else 0}%"></i><b>{n if k == 5 else 0}</b></li>' for k in (5, 4, 3, 2, 1))
     texted = [(nm, tx) for nm, tx in GBP_REVIEWS if tx]
     silent = [nm for nm, tx in GBP_REVIEWS if not tx]
-    quotes = "".join(f'''<figure class="rv-q" style="--i:{k}"><span class="rv-st" aria-label="5/5">{star()}</span><blockquote>{e(tx)}</blockquote>
+    quotes = "".join(f'''<figure class="rv-q" style="--i:{k}"><span class="rv-st" role="img" aria-label="{"5 étoiles sur 5" if fr else "5 sterren op 5"}">{star()}</span><blockquote>{e(tx)}</blockquote>
    <figcaption><span class="rv-av" aria-hidden="true">{e(nm[0])}</span><b>{e(nm)}</b><small>{"sur Google" if fr else "op Google"}</small></figcaption></figure>''' for k, (nm, tx) in enumerate(texted))
     pills = "".join(f'<li title="{e(nm)}"><span class="rv-av" aria-hidden="true">{e(nm[0])}</span>{e(nm)}</li>' for nm in silent)
     more = (f"{len(silent)} autres clients ont mis 5 étoiles" if fr else f"{len(silent)} andere klanten gaven 5 sterren")
     return f'''<section class="section rv2" id="avis"><div class="wrap rv2-g">
  <div class="rv2-sum gm-rev reveal">
   <div class="rv2-h"><span class="rv-brand" aria-hidden="true">{LOGO_SM}</span><h2>{h}</h2></div>
-  <p class="rv2-big"><b>{GBP_RATING}</b><span><span class="rv-st">{star()}</span><small>{n} {"avis Google" if fr else "Google-reviews"}</small></span></p>
+  <p class="rv2-big"><b>{GBP_RATING}</b><span><span class="rv-st" aria-hidden="true">{star()}</span><small>{n} {"avis Google" if fr else "Google-reviews"}</small></span></p>
   <ul class="rv2-bars" aria-label="{"Répartition des notes" if fr else "Verdeling van de scores"}">{bars}</ul>
   <div class="gm-btns"><a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
    <a class="rv2-link" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{see}{ico("arrow")}</a></div>
