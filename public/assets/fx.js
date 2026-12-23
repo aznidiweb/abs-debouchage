@@ -64,7 +64,7 @@
       TR.t = clamp(TX.vel * 0.06, -38, 38); TR.step(dt);
       scene.style.transform = "rotateX(" + RX.v.toFixed(2) + "deg) rotateY(" + RY.v.toFixed(2) + "deg)";
       scene.style.setProperty("--px", PX.v.toFixed(1) + "px"); scene.style.setProperty("--py", PY.v.toFixed(1) + "px");
-            tag.style.transform = "translate(" + TX.v.toFixed(1) + "px," + TY.v.toFixed(1) + "px) translateX(-50%) rotate(" + TR.v.toFixed(2) + "deg)";
+            if (tag) tag.style.transform = "translate(" + TX.v.toFixed(1) + "px," + TY.v.toFixed(1) + "px) translateX(-50%) rotate(" + TR.v.toFixed(2) + "deg)";
       return anyMoving(all3);
     });
     wake();

@@ -462,3 +462,13 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
   section.hero.sv-hero .hero-inner{padding-top:104px!important}
   section.hero.sv-hero .crumbs{margin-top:0!important;margin-bottom:10px!important}
 }
+
+/* 23/12 : promesse « Pas débouché ? Vous ne payez rien. » au-dessus des 4 points ; illustration dans le cadre du haut */
+.hero-promise{display:inline-flex;align-items:center;gap:8px;margin:16px 0 2px;padding:9px 14px 9px 12px;border-radius:12px;background:#e9f0ff;color:#0b3a8f;font-size:16px;line-height:1.25;box-shadow:inset 0 0 0 1px rgba(17,86,199,.18)}
+.hero-promise b{font-weight:800}
+.hero-promise svg{width:18px;height:18px;flex:none;color:#1156c7}
+.h3d-card picture{display:block;width:100%;height:100%}
+@media (max-width:1099px){
+  .h3d-card img{transform:none!important;object-position:50% 45%}
+  .h3d-card2{display:none!important}
+}

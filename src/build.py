@@ -514,9 +514,12 @@ def footer(L):
 # ---------------------------------------------------------------- héros diaporama
 def hero_trust(L):
     # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, déplacement 50 €, garantie 6 mois, Bancontact/cash)
+    # 23/12/2026 : promesse confirmée par Rayane : si ce n'est pas débouché, le client ne paie rien, même pas le déplacement
+    promise = "Pas débouché ? Vous ne payez rien." if L == "fr" else "Niet ontstopt? Je betaalt niets."
     items = (("Départ dès votre appel", "Déplacement 50 €", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
              else ("Vertrek meteen na je oproep", "Verplaatsing € 50", "6 maanden garantie", "Bancontact of cash"))
-    return '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>'
+    return (f'<p class="hero-promise">{ico("check")}<b>{e(promise)}</b></p>'
+            + '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>')
 
 def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side=""):
     """slides : liste de (photo, kicker, titre_html, texte, libellé_barre)"""
@@ -1319,20 +1322,16 @@ def urgent_card(L, sub=False):
  </div>'''
 
 def hero_3d(L):
-    """20/12 : décor en relief (ordinateur) : photo de tuyaux en noir et blanc (Unsplash, licence libre, décor
-    seulement), qui s'incline avec la souris, avec des étiquettes à différentes profondeurs."""
-    fr = L == "fr"
-    ph = "photo-1769376695235-d3253548a5d7"
-    src = lambda w: f"https://images.unsplash.com/{ph}?auto=format&fit=crop&w={w}&h={round(w*1.2)}&q=70"
-    src2 = lambda w: f"https://images.unsplash.com/photo-1521207418485-99c705420785?auto=format&fit=crop&w={w}&h={w}&q=70"
-    tag = "7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"
+    """23/12 : illustration DESSINÉE d'un technicien ABS vu de dos (pas une photo : ABS n'a pas encore de photos réelles),
+    cadrée en 5:6 pour l'ordinateur et en bande large pour tablette et téléphone ; petit cadre = détail du dos.
+    Étiquette « 7j/7 · 6h–21h » retirée du cadre (Rayane, 23/12)."""
+    I = "/assets/img/technicien-abs"
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
   <div class="h3d-scene">
    <div class="h3d-plate"></div>
-   <div class="h3d-card"><img src="{src(700)}" srcset="{src(500)} 500w, {src(700)} 700w, {src(1000)} 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"></div>
-   <div class="h3d-card2"><img src="{src2(420)}" srcset="{src2(300)} 300w, {src2(420)} 420w, {src2(640)} 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
+   <div class="h3d-card"><picture><source media="(max-width:1099px)" srcset="{I}-large-700.webp 700w, {I}-large-1100.webp 1100w" sizes="520px" type="image/webp"><img src="{I}-700.webp" srcset="{I}-500.webp 500w, {I}-700.webp 700w, {I}-1000.webp 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"></picture></div>
+   <div class="h3d-card2"><img src="{I}-dos-420.webp" srcset="{I}-dos-300.webp 300w, {I}-dos-420.webp 420w, {I}-dos-640.webp 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
   </div>
-  <div class="h3d-tag" data-swing><i></i><s></s><b>{tag}</b></div>
  </div>'''
 
 def hero_quick(L):
@@ -2400,6 +2399,10 @@ def build():
     for f in ("plus-jakarta-sans.woff2", "OFL.txt"):
         shutil.copy(os.path.join(ROOT, "assets", "fonts", f), os.path.join(OUT, "assets", "fonts", f))
     shutil.copy(os.path.join(ROOT, "assets", "hero-pipe.js"), os.path.join(OUT, "assets", "hero-pipe.js"))
+    # 23/12 : illustrations dessinées (technicien ABS vu de dos)
+    os.makedirs(os.path.join(OUT, "assets", "img"), exist_ok=True)
+    for f in sorted(os.listdir(os.path.join(ROOT, "assets", "img"))):
+        shutil.copy(os.path.join(ROOT, "assets", "img", f), os.path.join(OUT, "assets", "img", f))
 
     urls = []  # (fr_page, nl_page, priority)
     for L in ("fr", "nl"):
