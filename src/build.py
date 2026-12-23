@@ -1325,12 +1325,12 @@ def hero_3d(L):
     """23/12 : illustration DESSINÉE d'un technicien ABS vu de dos (pas une photo : ABS n'a pas encore de photos réelles),
     cadrée en 5:6 pour l'ordinateur et en bande large pour tablette et téléphone ; petit cadre = détail du dos.
     Étiquette « 7j/7 · 6h–21h » retirée du cadre (Rayane, 23/12)."""
-    I = "/assets/img/technicien-abs"
+    I = "/assets/img/camionnette"; G = "/assets/img/logo-abs-carre"  # nouveau contenu = nouveau nom (cache 1 an)
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
   <div class="h3d-scene">
    <div class="h3d-plate"></div>
    <div class="h3d-card"><picture><source media="(max-width:1099px)" srcset="{I}-large-700.webp 700w, {I}-large-1100.webp 1100w" sizes="520px" type="image/webp"><img src="{I}-700.webp" srcset="{I}-500.webp 500w, {I}-700.webp 700w" sizes="520px" alt="" width="700" height="840" decoding="async"></picture></div>
-   <div class="h3d-card2"><img src="{I}-dos-420.webp" srcset="{I}-dos-300.webp 300w, {I}-dos-420.webp 420w, {I}-dos-640.webp 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
+   <div class="h3d-card2"><img src="{G}-420.webp" srcset="{G}-300.webp 300w, {G}-420.webp 420w, {G}-640.webp 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
   </div>
  </div>'''
 
