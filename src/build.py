@@ -1329,7 +1329,7 @@ def hero_3d(L):
     return f'''<div class="h3d" aria-hidden="true" data-h3d>
   <div class="h3d-scene">
    <div class="h3d-plate"></div>
-   <div class="h3d-card"><picture><source media="(max-width:1099px)" srcset="{I}-large-700.webp 700w, {I}-large-1100.webp 1100w" sizes="520px" type="image/webp"><img src="{I}-700.webp" srcset="{I}-500.webp 500w, {I}-700.webp 700w, {I}-1000.webp 1000w" sizes="520px" alt="" width="700" height="840" decoding="async"></picture></div>
+   <div class="h3d-card"><picture><source media="(max-width:1099px)" srcset="{I}-large-700.webp 700w, {I}-large-1100.webp 1100w" sizes="520px" type="image/webp"><img src="{I}-700.webp" srcset="{I}-500.webp 500w, {I}-700.webp 700w" sizes="520px" alt="" width="700" height="840" decoding="async"></picture></div>
    <div class="h3d-card2"><img src="{I}-dos-420.webp" srcset="{I}-dos-300.webp 300w, {I}-dos-420.webp 420w, {I}-dos-640.webp 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
   </div>
  </div>'''
