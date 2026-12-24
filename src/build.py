@@ -1762,8 +1762,8 @@ def faq_section(L, items, title=None, cls="", groups=None):
             n += 1
             lst += (f'<details class="fq-i" id="faq-{n}"{f' data-g="{e(g)}"' if g else ""}><summary><span class="fq-q">{e(q)}</span>{ico("chev")}</summary>'
                     f'<div class="fq-a"><p>{e(a)}</p></div></details>')
-    lead = ("Les questions qu'on nous pose le plus souvent au téléphone, avec des réponses franches." if fr
-            else "De vragen die we het vaakst aan de telefoon krijgen, met eerlijke antwoorden.")
+    lead = ("Ce qu'on veut savoir avant d'appeler, avec des réponses franches." if fr
+            else "Wat je wilt weten voor je belt, met eerlijke antwoorden.")
     more_t = "Pas trouvé votre réponse ?" if fr else "Je antwoord niet gevonden?"
     more_p = "Posez-la directement à un technicien." if fr else "Vraag het rechtstreeks aan een technieker."
     more = (f'<div class="fq-more"><p><b>{more_t}</b> {more_p}</p><div class="fq-more-a">'

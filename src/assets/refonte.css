@@ -472,3 +472,5 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
   .h3d-card img{transform:none!important;object-position:70% 40%}
   .h3d-card2{display:none!important}
 }
+/* Icône du téléphone dans l'en-tête : l'effet souris (.mag-in) était masqué par « .head-call span{display:none} » dans une petite fenêtre */
+.head-call .mag-in{display:inline-flex!important}

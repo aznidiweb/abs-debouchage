@@ -118,7 +118,7 @@ SERVICES = [
    "causes": ["Lingettes ou papier absorbant coincés dans les lames", "Calcaire accumulé dans la cuve du broyeur", "Membrane ou clapet anti-retour encrassé", "Bouchon dans la petite conduite d'évacuation"],
    "method": [["Mise en sécurité", "Coupure de l'alimentation électrique du broyeur avant toute intervention."], ["Ouverture", "Accès à la cuve et retrait de ce qui bloque les lames."], ["Détartrage", "Nettoyage de la cuve, du clapet et de la conduite d'évacuation."], ["Remise en route", "Test complet du cycle de pompage et de l'étanchéité."]],
    "tip": "En attendant : débranchez le sanibroyeur, n'utilisez plus les appareils qui y sont raccordés (douche, lavabo) et ne versez jamais de déboucheur chimique, il détruit les joints et la membrane.",
-   "faq": [["Un sanibroyeur bouché peut-il être réparé sans le remplacer ?", "Oui, dans la plupart des cas un nettoyage complet et un détartrage suffisent à le remettre en marche."], ["Intervenez-vous sur les WC suspendus Geberit ?", "Oui, nous débouchons les WC suspendus sans casser le mur ni démonter le bâti."], ["Combien coûte l'intervention ?", "Le prix dépend de la panne. Il vous est annoncé gratuitement avant l'intervention, par téléphone ou WhatsApp."]]
+   "faq": [["Un sanibroyeur bouché peut-il être réparé sans le remplacer ?", "Oui, dans la plupart des cas un nettoyage complet et un détartrage suffisent à le remettre en marche."], ["Intervenez-vous sur les WC suspendus Geberit ?", "Oui, nous débouchons les WC suspendus sans casser le mur ni démonter le bâti."], ["Combien coûte l'intervention ?", "Le déplacement est de 50 €. Le prix dépend de la panne : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien."]]
   },
   "nl": {
    "name": "Sanibroyeur & hangtoilet",
@@ -178,7 +178,7 @@ SERVICES = [
    "causes": ["Cheveux accumulés dans la bonde", "Savon et dentifrice qui collent aux parois", "Calcaire dans le siphon", "Petit objet tombé (bouchon, bijou)"],
    "method": [["Bonde", "Démontage et nettoyage de la bonde et du mécanisme clic-clac."], ["Siphon", "Démontage du siphon, nettoyage, remontage étanche."], ["Canalisation", "Passage du furet si le bouchon est plus loin."], ["Test", "Vérification de l'écoulement et de l'étanchéité."]],
    "tip": "En attendant : retirez la bonde clic-clac si vous pouvez et enlevez les cheveux visibles. Évitez la soude caustique.",
-   "faq": [["Combien coûte un débouchage de lavabo ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Pouvez-vous récupérer un bijou tombé dans le lavabo ?", "Souvent oui : il reste généralement coincé dans le siphon. Arrêtez d'utiliser le lavabo et appelez-nous."], ["Vous démontez le meuble ?", "Rarement. Le siphon est accessible sous la vasque dans la plupart des cas."]]
+   "faq": [["Combien coûte un débouchage de lavabo ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention, de l'heure et du jour (soirée, jour férié) : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture."], ["Pouvez-vous récupérer un bijou tombé dans le lavabo ?", "Souvent oui : il reste généralement coincé dans le siphon. Arrêtez d'utiliser le lavabo et appelez-nous."], ["Vous démontez le meuble ?", "Rarement. Le siphon est accessible sous la vasque dans la plupart des cas."]]
   },
   "nl": {
    "name": "Ontstopping lavabo",
@@ -208,7 +208,7 @@ SERVICES = [
    "causes": ["Cheveux et poils mêlés au savon", "Bonde extra-plate trop étroite", "Calcaire dans le siphon", "Pente insuffisante d'une douche à l'italienne"],
    "method": [["Accès", "Ouverture de la bonde ou du caniveau, sans toucher au carrelage."], ["Extraction", "Retrait des cheveux et dépôts dans le siphon."], ["Furet", "Débouchage de la canalisation jusqu'à la colonne."], ["Test", "Douche à plein débit pendant plusieurs minutes."]],
    "tip": "En attendant : n'utilisez plus la douche, ni le lave-linge s'il est raccordé sur la même évacuation.",
-   "faq": [["Combien coûte un débouchage de douche ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Ma douche à l'italienne n'a pas de trappe, vous pouvez la déboucher ?", "Oui, nous passons par le caniveau ou la grille, sans casser le carrelage."], ["Pourquoi ma douche se rebouche-t-elle ?", "Souvent à cause de la pente ou d'un dépôt plus loin dans la canalisation. Une inspection caméra permet de le vérifier."]]
+   "faq": [["Combien coûte un débouchage de douche ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention, de l'heure et du jour (soirée, jour férié) : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture."], ["Ma douche à l'italienne n'a pas de trappe, vous pouvez la déboucher ?", "Oui, nous passons par le caniveau ou la grille, sans casser le carrelage."], ["Pourquoi ma douche se rebouche-t-elle ?", "Souvent à cause de la pente ou d'un dépôt plus loin dans la canalisation. Une inspection caméra permet de le vérifier."]]
   },
   "nl": {
    "name": "Ontstopping douche",
@@ -238,7 +238,7 @@ SERVICES = [
    "causes": ["Cheveux et savon dans le siphon", "Bonde automatique encrassée", "Dépôts de calcaire", "Bouchon dans la canalisation commune avec le lavabo"],
    "method": [["Vidange", "Évacuation de l'eau stagnante si nécessaire."], ["Bonde et trop-plein", "Nettoyage du mécanisme et du siphon."], ["Hydro-propulsion", "Dégagement de la canalisation par jet d'eau sous pression."], ["Test", "Remplissage et vidange complète de la baignoire."]],
    "tip": "En attendant : n'utilisez plus le lave-linge si son évacuation rejoint celle de la baignoire.",
-   "faq": [["Faut-il casser le tablier de la baignoire ?", "Non, nous intervenons par la bonde et le trop-plein dans la très grande majorité des cas."], ["Combien coûte l'intervention ?", "Le prix vous est annoncé gratuitement avant le déplacement."], ["Intervenez-vous le week-end ?", "Oui, tous les jours de 6h à 21h."]]
+   "faq": [["Faut-il casser le tablier de la baignoire ?", "Non, nous intervenons par la bonde et le trop-plein dans la très grande majorité des cas."], ["Combien coûte l'intervention ?", "Le déplacement est de 50 €. Le prix du débouchage vous est annoncé par téléphone ou WhatsApp avant le départ du technicien."], ["Intervenez-vous le week-end ?", "Oui, tous les jours de 6h à 21h."]]
   },
   "nl": {
    "name": "Ontstopping bad",
@@ -260,7 +260,7 @@ SERVICES = [
    "name": "Canalisations & colonnes",
    "card": "Évier et lave-vaisselle qui refoulent : curage complet des conduites.",
    "title": "Débouchage canalisation – Bruxelles & Belgique | ABS Débouchage",
-   "desc": "Canalisation ou colonne bouchée à Bruxelles ou ailleurs en Belgique ? Curage haute pression des conduites de cuisine et colonnes d'immeuble, 7j/7. ☎ 0484 72 47 24",
+   "desc": "Canalisation ou colonne bouchée à Bruxelles ou en Wallonie ? Curage haute pression des conduites et colonnes d'immeuble, 7j/7. ☎ 0484 72 47 24",
    "h1": "Canalisation ou colonne bouchée ? Débouchage 7j/7",
    "lead": "Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
    "intro": "Quand plusieurs appareils refoulent en même temps, le bouchon n'est plus dans un siphon mais dans la canalisation principale ou la colonne de l'immeuble. Nous curons les conduites sur toute leur longueur avec du matériel haute pression, pour les particuliers comme pour les syndics.",
@@ -268,7 +268,7 @@ SERVICES = [
    "causes": ["Accumulation de graisse sur des années", "Colonne d'immeuble encrassée", "Pente insuffisante ou coude mal placé", "Tartre dans les anciennes canalisations en fonte"],
    "method": [["Localisation", "On repère la section bouchée, si besoin avec la caméra."], ["Curage", "Hydrocurage haute pression sur toute la longueur de la conduite."], ["Rinçage", "Évacuation des résidus de graisse et de tartre."], ["Contrôle", "Test de tous les appareils raccordés."]],
    "tip": "En attendant : prévenez vos voisins si vous êtes en immeuble, et limitez l'usage de l'eau dans tout le logement.",
-   "faq": [["Travaillez-vous pour les syndics d'immeubles ?", "Oui, nous intervenons sur les colonnes communes et fournissons un rapport pour le syndic."], ["Combien coûte un curage de canalisation ?", "Le prix dépend de la longueur et de l'accès. Il est annoncé gratuitement avant l'intervention."], ["L'hydrocurage abîme-t-il les vieux tuyaux ?", "Non, la pression est adaptée au matériau : PVC, fonte ou grès."]]
+   "faq": [["Travaillez-vous pour les syndics d'immeubles ?", "Oui, nous intervenons sur les colonnes communes et fournissons un rapport pour le syndic."], ["Combien coûte un curage de canalisation ?", "Le déplacement est de 50 €. Le prix du curage dépend de la longueur et de l'accès : il vous est annoncé par téléphone ou WhatsApp avant le départ, et c'est ce prix qui figure sur la facture."], ["L'hydrocurage abîme-t-il les vieux tuyaux ?", "Non, la pression est adaptée au matériau : PVC, fonte ou grès."]]
   },
   "nl": {
    "name": "Leidingen & kolommen",
@@ -289,16 +289,16 @@ SERVICES = [
   "fr": {
    "name": "Débouchage égout",
    "card": "Refoulement en cave, chambre de visite pleine : hydrocurage haute pression.",
-   "title": "Débouchage égout 7j/7 – Bruxelles & Belgique | ABS Débouchage",
-   "desc": "Égout bouché ou refoulement en cave à Bruxelles ou ailleurs en Belgique ? Débouchage haute pression, intervention 7j/7, facture pour l'assurance. ☎ 0484 72 47 24",
+   "title": "Canalisation ou égout bouché ? Débouchage 7j/7 | ABS Débouchage",
+   "desc": "Canalisation ou égout bouché, eau qui remonte en cave ? Débouchage 7j/7 en Wallonie et à Bruxelles, prix annoncé avant le départ. ☎ 0484 72 47 24",
    "h1": "Égout ou canalisation bouchée ? Débouchage 7j/7",
    "lead": "Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
-   "intro": "Un égout principal bouché menace toute la maison : refoulement d'eaux usées dans la cave, odeurs, risques sanitaires. Nos machines haute pression dégagent racines, calcaire et bouchons massifs, et nous fournissons un rapport pour votre assurance.",
+   "intro": "Une canalisation bouchée ou un égout bouché menace toute la maison : l'eau ne part plus, elle remonte dans la cave et les odeurs s'installent. Nous débouchons les canalisations et les égouts à Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles, à Bruxelles et dans toute la Belgique. Nos machines haute pression dégagent racines, calcaire et bouchons massifs, et nous fournissons un rapport pour votre assurance.",
    "signs": ["Eaux usées qui remontent dans la cave ou le sous-sol", "Chambre de visite (regard) pleine ou qui déborde", "Tous les appareils de la maison s'écoulent mal", "Refoulements lors de fortes pluies"],
    "causes": ["Racines d'arbres entrées dans les joints", "Affaissement ou casse de la conduite", "Accumulation de graisse et de lingettes", "Siphon disconnecteur bouché"],
    "method": [["Ouverture du regard", "Accès à la chambre de visite et au siphon disconnecteur."], ["Hydrocurage haute pression", "Jet haute pression qui coupe les racines et dissout les dépôts."], ["Aspiration", "Pompage des boues et des eaux stagnantes."], ["Inspection", "Contrôle caméra si nécessaire, avec rapport."]],
    "tip": "En attendant : n'utilisez plus d'eau dans la maison (WC, douche, machines) et éloignez enfants et animaux de la cave.",
-   "faq": [["L'assurance rembourse-t-elle un débouchage d'égout ?", "Souvent, en cas de dégât des eaux. Nous fournissons une facture avec n° TVA et un rapport technique."], ["Qu'est-ce qu'une chambre de visite ?", "C'est le regard d'accès à l'égout, souvent dans la cave ou le jardin, qui permet de déboucher la conduite principale."], ["Combien coûte un débouchage d'égout ?", "Le prix dépend de l'accès et de la gravité. Il est annoncé gratuitement avant l'intervention."]]
+   "faq": [["Combien coûte un débouchage de canalisation ou d'égout ?", "Le déplacement est de 50 €. Le prix du débouchage dépend de l'accès et de la gravité du bouchon : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture. L'intervention est garantie 6 mois."], ["Intervenez-vous pour une canalisation bouchée à Charleroi, Namur ou Mons ?", "Oui. Nous intervenons dans toute la Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre. Le technicien part dès votre appel et vous donne son heure d'arrivée."], ["L'assurance rembourse-t-elle un débouchage d'égout ?", "Souvent, en cas de dégât des eaux. Nous fournissons une facture avec n° TVA et un rapport technique."], ["Qu'est-ce qu'une chambre de visite ?", "C'est le regard d'accès à l'égout, souvent dans la cave ou le jardin, qui permet de déboucher la conduite principale."]]
   },
   "nl": {
    "name": "Ontstopping riool",
@@ -320,9 +320,9 @@ SERVICES = [
    "name": "Vidange fosse septique",
    "card": "Fosse septique pleine, odeurs, débordement : vidange par camion.",
    "title": "Vidange fosse septique 7j/7 en Wallonie – Fosse pleine ? | ABS Débouchage",
-   "desc": "Fosse septique pleine ou qui déborde ? Vidangeur agréé : vidange et curage par camion, 7j/7 à Charleroi, Namur, Mons et partout en Wallonie. Prix annoncé avant le départ.",
+   "desc": "Fosse septique pleine ou qui déborde ? Vidange et curage par camion, 7j/7 à Charleroi, Namur, Mons et partout en Wallonie. Prix annoncé avant le départ.",
    "h1": "Fosse septique pleine ? Vidange et curage 7j/7",
-   "lead": "Vidangeur agréé : vidange par camion et curage des canalisations, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
+   "lead": "Vidange par camion et curage des canalisations, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
    "intro": "Une fosse septique pleine fait remonter les eaux usées, sent mauvais et peut abîmer le système d'épuration. Nous vidons les fosses septiques à Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles et partout en Wallonie. Nous venons avec un camion de vidange : aspiration des boues, curage des canalisations d'arrivée et contrôle de l'écoulement. Le prix est annoncé au téléphone avant le départ.",
    "signs": ["Odeurs d'égout autour de la maison ou dans le jardin", "WC et éviers qui s'écoulent lentement partout", "Eau ou boues qui remontent par le regard de la fosse", "Pas de vidange depuis plusieurs années"],
    "causes": ["Fosse pleine : boues et graisses accumulées", "Canalisation d'arrivée bouchée", "Lingettes et graisses envoyées dans les WC", "Préfiltre ou dégraisseur colmaté"],
@@ -358,7 +358,7 @@ SERVICES = [
    "causes": ["Sable, terre et feuilles", "Peluches et résidus de lessive", "Grille absente ou cassée", "Bouchon dans la conduite vers l'égout"],
    "method": [["Ouverture", "Retrait de la grille et du panier."], ["Aspiration", "Pompage des boues et sédiments."], ["Curage", "Débouchage de la conduite jusqu'à l'égout."], ["Désinfection", "Nettoyage et remise en place de la grille."]],
    "tip": "En attendant : n'utilisez plus le lave-linge s'il se vide dans ce siphon.",
-   "faq": [["Combien coûte un débouchage de siphon de sol ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Mon siphon déborde à chaque orage, pourquoi ?", "La conduite vers l'égout est souvent partiellement bouchée. Un curage, voire une inspection caméra, règle le problème."], ["Intervenez-vous pour les commerces ?", "Oui, garages, ateliers et commerces, 7j/7."]]
+   "faq": [["Combien coûte un débouchage de siphon de sol ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention, de l'heure et du jour (soirée, jour férié) : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture."], ["Mon siphon déborde à chaque orage, pourquoi ?", "La conduite vers l'égout est souvent partiellement bouchée. Un curage, voire une inspection caméra, règle le problème."], ["Intervenez-vous pour les commerces ?", "Oui, garages, ateliers et commerces, 7j/7."]]
   },
   "nl": {
    "name": "Vloerputje",
@@ -519,7 +519,7 @@ UI = {
   "z_lead": "Nous intervenons partout en Belgique, 7j/7 : à Bruxelles, en Wallonie et en Flandre.",
   "z_peri": "Périphérie",
   "f_kick": "FAQ", "f_title": "Questions fréquentes",
-  "faq": [["En combien de temps arrivez-vous ?", "Le plus vite possible, tous les jours de 6h à 21h. Au téléphone, on vous donne une estimation de l'heure d'arrivée selon votre commune."], ["Combien coûte un débouchage à Bruxelles ?", "Le prix dépend du type d'intervention, de l'heure et du jour (soirée, week-end). Il vous est annoncé gratuitement par téléphone ou WhatsApp avant l'intervention, et c'est ce prix qui figure sur la facture."], ["Quels sont vos horaires ?", "Tous les jours, de 6h à 21h, week-end compris."], ["Mon assurance peut-elle rembourser ?", "Souvent oui, surtout en cas de dégât des eaux. Nous fournissons une facture officielle avec n° TVA et un rapport technique."], ["Que faire en attendant le technicien ?", "Arrêtez d'utiliser l'eau (chasse, lave-linge, lave-vaisselle), coupez l'arrivée d'eau si ça déborde et évitez les produits chimiques corrosifs."], ["Utilisez-vous des produits chimiques ?", "Non. Nous travaillons mécaniquement (furet, haute pression), sans produits corrosifs pour vos tuyaux ni pour l'environnement."]],
+  "faq": [["En combien de temps arrivez-vous ?", "Le plus vite possible, tous les jours de 6h à 21h. Au téléphone, on vous donne une estimation de l'heure d'arrivée selon votre commune."], ["Combien coûte un débouchage à Bruxelles ?", "Le déplacement est de 50 €. Le prix du débouchage dépend du type d'intervention, de l'heure et du jour (soirée, jour férié) : il vous est annoncé par téléphone ou WhatsApp avant le départ du technicien, et c'est ce prix qui figure sur la facture."], ["Quels sont vos horaires ?", "Tous les jours, de 6h à 21h, week-end compris."], ["Mon assurance peut-elle rembourser ?", "Souvent oui, surtout en cas de dégât des eaux. Nous fournissons une facture officielle avec n° TVA et un rapport technique."], ["Que faire en attendant le technicien ?", "Arrêtez d'utiliser l'eau (chasse, lave-linge, lave-vaisselle), coupez l'arrivée d'eau si ça déborde et évitez les produits chimiques corrosifs."], ["Utilisez-vous des produits chimiques ?", "Non. Nous travaillons mécaniquement (furet, haute pression), sans produits corrosifs pour vos tuyaux ni pour l'environnement."]],
   "fin_title": "Un bouchon ? N'attendez pas que ça déborde.",
   "fin_lead": "Un seul appel : on écoute votre problème, on vous donne le prix et un technicien part chez vous, tous les jours de 6h à 21h.",
   # Pages service
