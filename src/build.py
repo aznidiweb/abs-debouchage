@@ -2349,7 +2349,21 @@ def page_404():
 # Vide quand le site est servi à la racine d'un domaine (absdebouchage.be).
 BASE = os.environ.get("BASE_PATH", "").rstrip("/")
 
+# 25/12/2026 : offre « déplacement offert si on débouche », PRÊTE MAIS PAS CONFIRMÉE par ABS (Houssam).
+# Mettre True seulement après son accord : ABS renonce alors vraiment aux 50 € sur la facture, sans augmenter le prix du débouchage
+# (un service annoncé gratuit ne peut pas être caché dans le prix). Activer pour un essai : OFFRE_DEPLACEMENT=1 python3 src/build.py
+OFFRE_DEPLACEMENT = os.environ.get("OFFRE_DEPLACEMENT") == "1" or False
+OFFRE_TEXTES = [
+    ("Déplacement 50 €, garantie 6 mois", "Déplacement offert si on débouche, garantie 6 mois"),
+    ("Le déplacement est de 50 €.", "Le déplacement est offert si on débouche. Si le technicien est venu et que vous refusez le prix, seul le déplacement de 50 € est dû."),
+    ("Déplacement 50 €", "Déplacement offert si on débouche"),
+    ("Verplaatsing € 50", "Verplaatsing gratis bij ontstopping"),
+]
+
 def write(rel, content):
+    if OFFRE_DEPLACEMENT and isinstance(content, str):
+        for x, y in OFFRE_TEXTES:
+            content = content.replace(x, y)
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if BASE and rel.endswith((".html", ".webmanifest")):
