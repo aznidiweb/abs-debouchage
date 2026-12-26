@@ -379,6 +379,16 @@
     }); });
   })();
 
+  /* ---------- Téléphone : bouton « Appeler maintenant » toujours à portée (26/12, go de Rayane) ----------
+     Caché quand un autre bouton d'appel, le formulaire ou le pied de page est déjà à l'écran. */
+  (function(){
+    var b=d.querySelector(".callb"); if(!b||!("IntersectionObserver" in w)) return;
+    var seen=[], z=[].slice.call(d.querySelectorAll('main a.btn-call, section.hero a.btn-call, #diagnostic, section.band, footer'));
+    function upd(){ var on=!seen.length&&w.scrollY>120; b.classList.toggle("on",on); }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(x){ var i=seen.indexOf(x.target); if(x.isIntersecting){ if(i<0) seen.push(x.target); } else if(i>-1) seen.splice(i,1); }); upd(); },{rootMargin:"-70px 0px 0px 0px"});
+    z.forEach(function(x){ io.observe(x); }); w.addEventListener("scroll",upd,{passive:true});
+  })();
+
   /* ---------- Barre mobile : « Questions » renvoie à la FAQ de l'accueil si la page n'en a pas ---------- */
   d.querySelectorAll("[data-faq-home]").forEach(function(a){ if(!d.getElementById("faq")) a.setAttribute("href", a.getAttribute("data-faq-home")); });
 

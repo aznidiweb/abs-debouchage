@@ -1231,6 +1231,7 @@ def footer(L):
   <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["legal_slug"])}">{u["legal"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
  </div>
 </div></footer>
+<a class="callb" href="tel:{PHONE_TEL}">{ico("phone")}<span>{u["call_now"]}</span></a>
 <nav class="tbar" hidden aria-label="{"Accès rapide" if fr else "Snelle toegang"}">
  <a class="tb-i" href="{url(L, "")}#services">{ico("wrench")}<span>{"Services" if fr else "Diensten"}</span></a>
  <a class="tb-i" href="{url(L, "")}#zones">{ico("pin")}<span>Zones</span></a>

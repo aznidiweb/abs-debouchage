@@ -474,8 +474,8 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 }
 /* Icône du téléphone dans l'en-tête : l'effet souris (.mag-in) était masqué par « .head-call span{display:none} » dans une petite fenêtre */
 .head-call .mag-in{display:inline-flex!important}
-/* Bandeau cookies sur téléphone : tout en bas (la place gardée pour l'ancienne barre du bas n'est plus utile) */
-@media(max-width:959px){.ck-bar{bottom:calc(10px + env(safe-area-inset-bottom))!important}}
+/* Bandeau cookies sur téléphone : juste au-dessus du bouton d'appel, sans bouger */
+@media(max-width:959px){.ck-bar{bottom:calc(76px + env(safe-area-inset-bottom))!important}}
 /* Petits téléphones (360 px, beaucoup de Samsung) : logo sans chevauchement, promesse sur une ligne, bouton d'appel dans le premier écran */
 @media(max-width:375px){
  .navbar .brand-name{font-size:16.5px!important;white-space:nowrap}
@@ -484,3 +484,13 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
  .hero-trust{gap:6px 12px!important;font-size:13px!important;margin-bottom:12px!important}
  .hero-trust li{font-size:13px!important}
 }
+/* Téléphone : un seul bouton d'appel collé en bas (26/12) */
+.callb{display:none}
+@media(max-width:959px){
+ .callb{position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:94;display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:27px;background:#d92d20;color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:0 10px 24px -10px rgba(120,20,12,.6);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+ .callb.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
+ .callb:active{background:#b42318}
+ .callb:focus-visible{outline:3px solid #1156c7;outline-offset:3px}
+ .callb .ico{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.callb,.callb.on{transition:none;transform:none}}
