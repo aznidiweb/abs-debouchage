@@ -474,3 +474,13 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 }
 /* Icône du téléphone dans l'en-tête : l'effet souris (.mag-in) était masqué par « .head-call span{display:none} » dans une petite fenêtre */
 .head-call .mag-in{display:inline-flex!important}
+/* Bandeau cookies sur téléphone : tout en bas (la place gardée pour l'ancienne barre du bas n'est plus utile) */
+@media(max-width:959px){.ck-bar{bottom:calc(10px + env(safe-area-inset-bottom))!important}}
+/* Petits téléphones (360 px, beaucoup de Samsung) : logo sans chevauchement, promesse sur une ligne, bouton d'appel dans le premier écran */
+@media(max-width:375px){
+ .navbar .brand-name{font-size:16.5px!important;white-space:nowrap}
+ .hero-promise{font-size:14.5px!important;margin-bottom:10px!important}
+ .hero-promise b{font-size:14.5px!important}
+ .hero-trust{gap:6px 12px!important;font-size:13px!important;margin-bottom:12px!important}
+ .hero-trust li{font-size:13px!important}
+}

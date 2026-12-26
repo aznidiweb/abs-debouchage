@@ -371,7 +371,8 @@
     var shown=false;
     function show(){ if(shown) return; shown=true; w.removeEventListener("scroll",onS); bar.hidden=false; requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add("show");});}); }
     function onS(){ if(w.scrollY>w.innerHeight*.6) show(); }
-    w.addEventListener("scroll",onS,{passive:true}); setTimeout(show,6000);
+    /* téléphone : jamais au bout de 6 s, le bandeau recouvrait le bouton « Appeler maintenant » (vu dans Clarity le 25/12) */
+    w.addEventListener("scroll",onS,{passive:true}); if(w.innerWidth>959) setTimeout(show,6000);
     bar.querySelectorAll("[data-ck]").forEach(function(btn){ btn.addEventListener("click",function(){
       var v=btn.getAttribute("data-ck"); try{localStorage.setItem(KEY,v);}catch(e){}
       if(v==="1") grant(); hide();
