@@ -259,9 +259,9 @@ SERVICES = [
   "fr": {
    "name": "Canalisations & colonnes",
    "card": "Évier et lave-vaisselle qui refoulent : curage complet des conduites.",
-   "title": "Débouchage canalisation – Bruxelles & Belgique | ABS Débouchage",
-   "desc": "Canalisation ou colonne bouchée à Bruxelles ou en Wallonie ? Curage haute pression des conduites et colonnes d'immeuble, 7j/7. ☎ 0484 72 47 24",
-   "h1": "Canalisation ou colonne bouchée ? Débouchage 7j/7",
+   "title": "Conduite de cuisine ou colonne d'immeuble bouchée | ABS Débouchage",
+   "desc": "Conduite de cuisine ou colonne d'immeuble bouchée à Bruxelles ou en Wallonie ? Curage haute pression, prix annoncé avant le départ, 7j/7. ☎ 0484 72 47 24",
+   "h1": "Conduite de cuisine ou colonne bouchée ? Débouchage 7j/7",
    "lead": "Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
    "intro": "Quand plusieurs appareils refoulent en même temps, le bouchon n'est plus dans un siphon mais dans la canalisation principale ou la colonne de l'immeuble. Nous curons les conduites sur toute leur longueur avec du matériel haute pression, pour les particuliers comme pour les syndics.",
    "signs": ["L'évier et le lave-vaisselle refoulent en même temps", "L'eau remonte chez le voisin du dessous", "Odeur tenace de graisse dans tout le logement", "Plusieurs appareils s'écoulent mal"],
@@ -383,12 +383,12 @@ SERVICES = [
    "desc": "Inspection caméra HD des canalisations à Bruxelles et dans toute la Belgique : racines, fissures et contre-pentes localisées, rapport vidéo pour l'assurance.",
    "h1": "Inspection caméra des canalisations, 7j/7",
    "lead": "Un technicien part dès votre appel, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",
-   "intro": "Bouchons à répétition, odeurs inexpliquées, humidité dans un mur ? Notre caméra rotative haute définition descend dans vos tuyaux, localise le problème au centimètre près et enregistre tout en vidéo. Vous recevez un rapport valable pour l'assurance, le syndic ou le notaire.",
+   "intro": "Bouchons à répétition, odeurs inexpliquées, humidité dans un mur ? Notre caméra rotative haute définition descend dans vos tuyaux, localise le problème au centimètre près et enregistre tout en vidéo. Vous recevez un rapport à transmettre à votre assurance, votre syndic ou votre notaire.",
    "signs": ["Bouchons à répétition au même endroit", "Humidité inexpliquée sur un mur ou un sol", "Odeurs persistantes malgré les débouchages", "Achat ou vente d'un bien immobilier"],
    "causes": ["Racines dans les joints de canalisation", "Tuyau fissuré, cassé ou affaissé", "Contre-pente qui retient l'eau", "Raccordement mal réalisé"],
    "method": [["Introduction", "Caméra HD rotative 360° introduite par un regard ou un siphon."], ["Localisation", "Sonde radio pour repérer le point exact depuis la surface."], ["Enregistrement", "Vidéo complète du parcours de la canalisation."], ["Rapport", "Rapport écrit avec constats et recommandations."]],
    "tip": "Conseil : faites inspecter les canalisations avant d'acheter une maison ancienne, cela évite de mauvaises surprises coûteuses.",
-   "faq": [["À quoi sert une inspection caméra ?", "À voir l'intérieur des tuyaux sans casser, pour trouver la cause exacte d'un problème et éviter des travaux inutiles."], ["Le rapport est-il accepté par les assurances ?", "Oui, le rapport vidéo et écrit sert de preuve pour votre dossier d'assurance ou votre syndic."], ["Combien coûte une inspection caméra ?", "Le prix dépend de la longueur à inspecter. Il est annoncé gratuitement avant le rendez-vous."]]
+   "faq": [["À quoi sert une inspection caméra ?", "À voir l'intérieur des tuyaux sans casser, pour trouver la cause exacte d'un problème et éviter des travaux inutiles."], ["Le rapport est-il accepté par les assurances ?", "Le rapport écrit et la vidéo montrent l'état des tuyaux et la cause du problème : vous pouvez les joindre à votre dossier. C'est votre assureur qui décide, selon votre contrat."], ["Combien coûte une inspection caméra ?", "Le prix dépend de la longueur à inspecter. Il est annoncé gratuitement avant le rendez-vous."]]
   },
   "nl": {
    "name": "Camera-inspectie",
@@ -401,7 +401,7 @@ SERVICES = [
    "causes": ["Wortels in de voegen", "Gescheurde, gebroken of verzakte leiding", "Tegenhelling die water vasthoudt", "Slecht uitgevoerde aansluiting"],
    "method": [["Inbrengen", "Draaibare HD-camera 360° via een put of sifon."], ["Lokaliseren", "Radiosonde om het exacte punt vanaf de oppervlakte te vinden."], ["Opnemen", "Volledige video van het traject van de leiding."], ["Verslag", "Schriftelijk verslag met vaststellingen en aanbevelingen."]],
    "tip": "Tip: laat de leidingen inspecteren voor je een oud huis koopt. Zo vermijd je dure verrassingen.",
-   "faq": [["Waarvoor dient een camera-inspectie?", "Om de binnenkant van de leidingen te zien zonder breekwerk, de exacte oorzaak te vinden en onnodige werken te vermijden."], ["Aanvaarden verzekeraars het verslag?", "Ja, het video- en schriftelijk verslag dient als bewijs voor je verzekeringsdossier of syndicus."], ["Hoeveel kost een camera-inspectie?", "De prijs hangt af van de te inspecteren lengte. Je krijgt hem gratis vooraf."]]
+   "faq": [["Waarvoor dient een camera-inspectie?", "Om de binnenkant van de leidingen te zien zonder breekwerk, de exacte oorzaak te vinden en onnodige werken te vermijden."], ["Aanvaarden verzekeraars het verslag?", "Het schriftelijk verslag en de video tonen de staat van de leidingen en de oorzaak van het probleem: je kunt ze bij je dossier voegen. Je verzekeraar beslist, volgens je contract."], ["Hoeveel kost een camera-inspectie?", "De prijs hangt af van de te inspecteren lengte. Je krijgt hem gratis vooraf."]]
   }
  },
  {
@@ -600,7 +600,7 @@ ABOUT = {
   "lead": "Une entreprise belge spécialisée dans le débouchage d'urgence, l'hydrocurage et l'inspection caméra, pour les particuliers, les syndics, les commerces et les restaurants, à Bruxelles et dans toute la Belgique.",
   "blocks": [["Nos engagements", ["Intervention rapide, tous les jours de 6h à 21h.", "Prix annoncé avant le départ du technicien : c'est ce prix qui figure sur la facture.", "Aucun travail ne commence sans votre accord.", "Intervention propre : la zone est nettoyée avant notre départ."]],
              ["Notre matériel", ["Furets électriques rotatifs professionnels.", "Nettoyeur haute pression professionnel.", "Camion de vidange pour fosses septiques.", "Caméra d'inspection HD rotative 360° avec sonde de localisation.", "Aucun produit chimique corrosif."]],
-             ["Assurance & facturation", ["Facture officielle avec n° TVA BE 0719.885.401.", "Rapport technique et vidéo pour votre dossier d'assurance.", "Documents acceptés par les syndics et notaires."]]]
+             ["Assurance & facturation", ["Facture officielle avec n° TVA BE 0719.885.401.", "Rapport technique et vidéo pour votre dossier d'assurance.", "Facture et rapport à transmettre à votre syndic ou votre notaire."]]]
  },
  "nl": {
   "title": "Over ons & prijzen | ABS Débouchage, België",
@@ -609,7 +609,7 @@ ABOUT = {
   "lead": "Een Belgisch bedrijf gespecialiseerd in spoedontstopping, hogedrukreiniging en camera-inspectie, voor particulieren, syndici, winkels en restaurants, in Vlaanderen, Wallonië en Brussel.",
   "blocks": [["Onze engagementen", ["Snelle interventie, elke dag van 6 tot 21 uur.", "Prijs gekend vóór de technieker vertrekt: die prijs staat op de factuur.", "Er gebeurt niets zonder je akkoord.", "Propere interventie: de werkzone wordt gereinigd voor we vertrekken."]],
              ["Ons materiaal", ["Professionele elektrische veren.", "Professionele hogedrukreiniger.", "Draaibare HD-inspectiecamera 360° met lokalisatiesonde.", "Geen bijtende chemische producten."]],
-             ["Verzekering & facturatie", ["Officiële factuur met btw-nummer BE 0719.885.401.", "Technisch en videoverslag voor je verzekeringsdossier.", "Documenten aanvaard door syndici en notarissen."]]]
+             ["Verzekering & facturatie", ["Officiële factuur met btw-nummer BE 0719.885.401.", "Technisch en videoverslag voor je verzekeringsdossier.", "Factuur en verslag om aan je syndicus of notaris te bezorgen."]]]
  }
 }
 

@@ -76,7 +76,7 @@
   linear-gradient(#e6eef7,#e6eef7) 0 64%/74% 14px no-repeat,
   linear-gradient(#e6eef7,#e6eef7) 0 80%/60% 52px no-repeat;
   -webkit-mask-image:linear-gradient(90deg,transparent calc(var(--x) - 14%),#000 calc(var(--x) + 14%));mask-image:linear-gradient(90deg,transparent calc(var(--x) - 14%),#000 calc(var(--x) + 14%))}
-.rl.rl-on::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:calc(var(--x) - 19%);z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
+.rl.rl-on::after{content:"";position:absolute;top:0;bottom:0;width:38%;left:0;transform:translateX(calc(var(--x) * 2.6316 - 50%));z-index:2;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95),transparent)}
 @media (prefers-reduced-motion:reduce){.rl.rl-on>*,.rl.rl-on::before{-webkit-mask-image:none;mask-image:none}.rl.rl-on::before,.rl.rl-on::after{display:none}}
 
 /* ---------- Cœur liquide (Laisser un avis) ---------- */

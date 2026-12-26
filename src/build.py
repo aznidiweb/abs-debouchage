@@ -1990,6 +1990,7 @@ def page_service(L, s):
 <section class="section soft"><div class="wrap">
  {sh(u["s_kick"], u["sv_other"], u["sv_zone"] + ".")}
  {cards(L, exclude=s["id"])}
+ <p class="sv-communes"><b>{"Tous nos services" if L == "fr" else "Al onze diensten"} :</b> {service_links(L, s["id"])}.</p>
  <p class="sv-communes"><b>{"Wallonie" if L == "fr" else "Vlaanderen"} :</b> {ville_links(L, region=("wal" if L == "fr" else "vl"))}.</p>
  <p class="sv-communes"><b>{"Bruxelles" if L == "fr" else "Brussel"} :</b> {commune_links(L)}.</p>
  <p class="sv-communes"><b>{"Guides pratiques" if L == "fr" else "Praktische gidsen"} :</b> {guide_links(L)}.</p>
@@ -2124,6 +2125,10 @@ def commune_by_fr(n):
 
 def commune_links(L):
     return ", ".join(f'<a href="{url(L, commune_slug(L, c))}">{e(c[0] if L == "fr" else c[1])}</a>' for c in COMMUNES)
+
+def service_links(L, cur=None, sep=" · "):
+    """26/12 : lien vers chaque page de service (lavabo, baignoire, siphon, sanibroyeur, cuisine et caméra n'en recevaient presque aucun)."""
+    return sep.join(f'<a href="{url(L, x["slug"][L])}">{e(x[L]["name"])}</a>' for x in SERVICES if x["id"] != cur)
 
 def guide_links(L, sep=" · "):
     return sep.join(f'<a href="{url(L, g["slug"][L])}">{e(g[L]["nav"])}</a>' for g in GUIDES)
@@ -2269,6 +2274,7 @@ def page_ville(L, v):
  </div>
 </div></section>""" + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
 <section class="section-sm"><div class="wrap">
+ <p class="sv-communes"><b>{"Tous nos services" if L == "fr" else "Al onze diensten"} :</b> {service_links(L)}.</p>
  <p class="sv-communes"><b>{("Wallonie" if fr else "Wallonië") if v[2] == "wal" else ("Flandre" if fr else "Vlaanderen")} :</b> {ville_links(L, v[2], v)}.</p>
  <p class="sv-communes"><b>{"Bruxelles" if fr else "Brussel"} :</b> {commune_links(L)}.</p>
 </div></section>""" + band(L)
@@ -2308,11 +2314,12 @@ def page_guide(L, g):
 </div></section>""" + diagnostic(L, pre=g["svc"]) + f"""
 <section class="section-sm"><div class="wrap">
  <p class="sv-communes"><b>{"Autres guides" if fr else "Andere gidsen"} :</b> {others}.</p>
+ <p class="sv-communes"><b>{"Tous nos services" if L == "fr" else "Al onze diensten"} :</b> {service_links(L)}.</p>
  <p class="sv-communes"><b>{"Bruxelles" if fr else "Brussel"} :</b> {commune_links(L)}.</p>
 </div></section>""" + band(L)
     crumbs = [(u["home"], abs_url(L)), (c["nav"], abs_url(L, g["slug"][L]))]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "inLanguage": "fr-BE" if fr else "nl-BE",
-           "mainEntityOfPage": abs_url(L, g["slug"][L]), "image": photo_url(g["photo"], 1200),
+           "mainEntityOfPage": abs_url(L, g["slug"][L]), "image": photo_url(g["photo"], 1200), "datePublished": "2026-11-17",
            "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"}}
     return layout(L, g["slug"][L], c["title"], c["desc"], body, g["slug"][other], [business_schema(L), art, crumbs_schema(crumbs)])
 
