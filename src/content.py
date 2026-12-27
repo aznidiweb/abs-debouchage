@@ -75,7 +75,7 @@ PERIPHERIE = [("Zaventem", "Zaventem"), ("Vilvorde", "Vilvoorde"), ("Dilbeek", "
 # --------------------------------------------------------------------------
 SERVICES = [
  {
-  "id": "wc", "icon": "toilet", "price": 195, "slug": {"fr": "debouchage-wc", "nl": "ontstopping-wc"},
+  "id": "wc", "icon": "toilet", "price": 197, "slug": {"fr": "debouchage-wc", "nl": "ontstopping-wc"},
   "fr": {
    "name": "Débouchage WC",
    "card": "Cuvette qui déborde ou se vide mal : on débouche sans abîmer la faïence.",
@@ -105,7 +105,7 @@ SERVICES = [
   }
  },
  {
-  "id": "sanibroyeur", "icon": "sanibroyeur", "price": 240, "slug": {"fr": "debouchage-sanibroyeur", "nl": "ontstopping-sanibroyeur"},
+  "id": "sanibroyeur", "icon": "sanibroyeur", "price": 239, "slug": {"fr": "debouchage-sanibroyeur", "nl": "ontstopping-sanibroyeur"},
   "fr": {
    "name": "Sanibroyeur & WC suspendu",
    "card": "Broyeur bloqué ou WC suspendu Geberit : intervention délicate, sans casse.",
@@ -135,7 +135,7 @@ SERVICES = [
   }
  },
  {
-  "id": "evier", "icon": "sink", "price": 195, "slug": {"fr": "debouchage-evier", "nl": "ontstopping-gootsteen"},
+  "id": "evier", "icon": "sink", "price": 197, "slug": {"fr": "debouchage-evier", "nl": "ontstopping-gootsteen"},
   "fr": {
    "name": "Débouchage évier",
    "card": "Graisse et restes de repas : dégraissage complet du siphon et du tuyau.",
@@ -165,7 +165,7 @@ SERVICES = [
   }
  },
  {
-  "id": "lavabo", "icon": "basin", "price": 195, "slug": {"fr": "debouchage-lavabo", "nl": "ontstopping-lavabo"},
+  "id": "lavabo", "icon": "basin", "price": 197, "slug": {"fr": "debouchage-lavabo", "nl": "ontstopping-lavabo"},
   "fr": {
    "name": "Débouchage lavabo",
    "card": "Cheveux, savon, dentifrice : siphon et vidage nettoyés proprement.",
@@ -195,7 +195,7 @@ SERVICES = [
   }
  },
  {
-  "id": "douche", "icon": "shower", "price": 195, "slug": {"fr": "debouchage-douche", "nl": "ontstopping-douche"},
+  "id": "douche", "icon": "shower", "price": 197, "slug": {"fr": "debouchage-douche", "nl": "ontstopping-douche"},
   "fr": {
    "name": "Débouchage douche",
    "card": "Bac ou douche à l'italienne qui déborde : débouché sans casser le carrelage.",
@@ -225,7 +225,7 @@ SERVICES = [
   }
  },
  {
-  "id": "baignoire", "icon": "bath", "price": 195, "slug": {"fr": "debouchage-baignoire", "nl": "ontstopping-bad"},
+  "id": "baignoire", "icon": "bath", "price": 197, "slug": {"fr": "debouchage-baignoire", "nl": "ontstopping-bad"},
   "fr": {
    "name": "Débouchage baignoire",
    "card": "Eau stagnante vidée, évacuation dégagée, sans démonter le tablier.",
@@ -255,7 +255,7 @@ SERVICES = [
   }
  },
  {
-  "id": "cuisine", "icon": "pipes", "price": 280, "slug": {"fr": "debouchage-cuisine", "nl": "ontstopping-keukenafvoer"},
+  "id": "cuisine", "icon": "pipes", "price": 239, "slug": {"fr": "debouchage-cuisine", "nl": "ontstopping-keukenafvoer"},
   "fr": {
    "name": "Canalisations & colonnes",
    "card": "Évier et lave-vaisselle qui refoulent : curage complet des conduites.",
@@ -285,7 +285,7 @@ SERVICES = [
   }
  },
  {
-  "id": "egout", "icon": "manhole", "price": 370, "slug": {"fr": "debouchage-egout", "nl": "ontstopping-riool"},
+  "id": "egout", "icon": "manhole", "price": 239, "slug": {"fr": "debouchage-egout", "nl": "ontstopping-riool"},
   "fr": {
    "name": "Débouchage égout",
    "card": "Refoulement en cave, chambre de visite pleine : hydrocurage haute pression.",
@@ -345,7 +345,7 @@ SERVICES = [
   }
  },
  {
-  "id": "siphon", "icon": "drain", "price": 195, "slug": {"fr": "debouchage-siphon", "nl": "ontstopping-afvoerputje"},
+  "id": "siphon", "icon": "drain", "price": 197, "slug": {"fr": "debouchage-siphon", "nl": "ontstopping-afvoerputje"},
   "fr": {
    "name": "Siphon de sol",
    "card": "Garage, buanderie, cour : curage et aspiration des boues.",
@@ -842,8 +842,10 @@ REQ_UI = {
 }
 
 # Prix « à partir de » masqués tant qu'ABS ne les a pas validés (décision du 6/12/2026).
-# Pour les remettre : SHOW_PRICES = True (ou corriger les montants dans SERVICES).
-SHOW_PRICES = False
+# 27/12/2026 : montants repris de la fiche MFD envoyée par Rayane (HT + TVA 6 %, arrondis à l'euro supérieur).
+# Affichés sur la branche de test « prix » seulement, jusqu'à l'accord d'ABS : SHOW_PRICES=1 python3 src/build.py
+import os as _os
+SHOW_PRICES = _os.environ.get("SHOW_PRICES") == "1"
 if not SHOW_PRICES:
     for _svc in SERVICES:
         _svc["price"] = None

@@ -512,12 +512,16 @@ def footer(L):
 <div class="mbar">{btn_call(L, "", u["call"])}<a class="btn btn-wa" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a></div>'''
 
 # ---------------------------------------------------------------- héros diaporama
+HERO_PRICE = None  # prix « dès » de la page de service en cours
+
 def hero_trust(L):
     # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, déplacement 50 €, garantie 6 mois, Bancontact/cash)
     # 23/12/2026 : promesse confirmée par Rayane : si ce n'est pas débouché, le client ne paie rien, même pas le déplacement
     promise = "Pas débouché ? Vous ne payez rien." if L == "fr" else "Niet ontstopt? Je betaalt niets."
     items = (("Départ dès votre appel", "Déplacement 50 €", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
              else ("Vertrek meteen na je oproep", "Verplaatsing € 50", "6 maanden garantie", "Bancontact of cash"))
+    if HERO_PRICE:
+        items = ((f"Débouchage dès {HERO_PRICE} €" if L == "fr" else f"Ontstopping vanaf € {HERO_PRICE}"),) + items[:3]
     return (f'<p class="hero-promise">{ico("check")}<b>{e(promise)}</b></p>'
             + '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>')
 
@@ -1865,12 +1869,12 @@ def plomberie_strip(L):
 # Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement). À faire valider par ABS.
 TRAVEL_FEE = 50
 PRICE_GRID = {
- "fr": [("Débouchage simple (ventouse pro, pompe)", 195), ("Débouchage au furet électrique", 240),
-        ("Débouchage au nettoyeur haute pression", 280), ("Débouchage haute pression (égout, colonne)", 370),
-        ("Curage de canalisation", 235)],
- "nl": [("Eenvoudige ontstopping (pro-zuignap, pomp)", 195), ("Ontstopping met elektrische veer", 240),
-        ("Ontstopping met hogedrukreiniger", 280), ("Hogedrukontstopping (riool, kolom)", 370),
-        ("Leidingreiniging", 235)],
+ "fr": [("Débouchage à la pompe", 197), ("Débouchage au furet électrique", 239),
+        ("Débouchage au nettoyeur haute pression", 281), ("Débouchage à haute pression (égout, colonne)", 371),
+        ("Curage de canalisation, garantie 6 mois", 292), ("Inspection caméra", 159)],
+ "nl": [("Ontstopping met de pomp", 197), ("Ontstopping met elektrische veer", 239),
+        ("Ontstopping met hogedrukreiniger", 281), ("Hogedrukontstopping (riool, kolom)", 371),
+        ("Leidingreiniging, 6 maanden garantie", 292), ("Camera-inspectie", 159)],
 }
 PRICE_NOTE = {
  "fr": f"Prix indicatifs, TVA 6 % comprise (habitation de plus de 10 ans), hors déplacement ({TRAVEL_FEE} €). Le prix exact dépend de la situation, de l'accès et de l'heure : il vous est annoncé au téléphone avant l'intervention, et c'est ce prix qui figure sur la facture.",
@@ -1893,8 +1897,7 @@ def faq_with_price(L, faq, price):
     """Ajoute le prix « à partir de » au début de la réponse sur le coût."""
     if not price: return faq
     fr = L == "fr"
-    pre = (f"À titre indicatif : à partir de {price} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if fr else
-           f"Ter indicatie: vanaf {price} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). ")
+    pre = (f"À partir de {price} €, TVA 6 % comprise. " if fr else f"Vanaf {price} €, btw 6 % inbegrepen. ")
     out = []
     for q, a in faq:
         if (fr and q.lower().startswith("combien coûte")) or (not fr and q.lower().startswith("hoeveel kost")):
@@ -1908,7 +1911,7 @@ def page_home(L):
 <section class="section soft" id="services"><div class="wrap">
  {sh(t["cards_chip"], t["cards_title"], t["cards_lead"])}
  {cards(L)}
-</div></section>''' + gmb_section(L) + diagnostic(L) + zones_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
+</div></section>''' + (price_grid(L) if any(x["price"] for x in SERVICES) else "") + gmb_section(L) + diagnostic(L) + zones_section(L) + faq_section(L, None, groups=HOME_FAQ[L]) + band(L)
     schemas = [business_schema(L), faq_schema([qa for _, qs in HOME_FAQ[L] for qa in qs]),
                {"@context": "https://schema.org", "@type": "WebSite", "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "inLanguage": f"{L}-BE"}]
     return layout(L, "", u["home_title"], u["home_desc"], body, "", schemas)
@@ -1980,8 +1983,10 @@ def page_service(L, s):
     crumbs = [(u["home"], abs_url(L)), (c["name"], abs_url(L, s["slug"][L]))]
     communes = ", ".join(x[0] if L == "fr" else x[1] for x in COMMUNES)
     slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c.get("lead", c["intro"]), c["name"])]
+    global HERO_PRICE
+    HERO_PRICE = s["price"]
     body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Wallonie, Flandre, Bruxelles" if L == "fr" else "Interventie 7/7 · Vlaanderen, Wallonië, Brussel"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
-''' + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
+''' + (price_grid(L, hl=s["price"]) if s["price"] else "") + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
  <div class="cols2">
   <div class="box reveal"><h2><span class="ic">{ico("alert")}</span>{u["sv_signs"]}</h2><ul class="list">{signs}</ul></div>
   <div class="box reveal" data-d="1"><h2><span class="ic b">{ico("help")}</span>{u["sv_causes"]}</h2><ul class="list b">{causes}</ul></div>
@@ -1996,6 +2001,7 @@ def page_service(L, s):
  <p class="sv-communes"><b>{"Bruxelles" if L == "fr" else "Brussel"} :</b> {commune_links(L)}.</p>
  <p class="sv-communes"><b>{"Guides pratiques" if L == "fr" else "Praktische gidsen"} :</b> {guide_links(L)}.</p>
 </div></section>''' + band(L)
+    HERO_PRICE = None
     if s["id"] == "plomberie":
         # page compacte : on aide d'abord (tuiles + diagnostic), le détail reste lisible par Google dans des volets fermés
         fr = L == "fr"
