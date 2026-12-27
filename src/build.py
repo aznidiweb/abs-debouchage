@@ -1715,10 +1715,14 @@ def faq_html(items):
     return '<div class="faq">' + "".join(f'<details class="reveal"><summary>{e(q)}{ico("chev")}</summary><p>{e(a)}</p></details>' for q, a in items) + '</div>'
 
 # FAQ de l'accueil : les questions qu'on pose vraiment au téléphone, rangées par thème
+# phrase de prix des questions fréquentes (accueil et villes), vide si les prix sont masqués
+_MINP = min((x["price"] for x in SERVICES if x["price"]), default=None)
+FAQ_FROM = {"fr": f"À partir de {_MINP} €, TVA 6 % comprise, plus 50 € de déplacement. " if _MINP else "",
+            "nl": f"Vanaf {_MINP} €, btw 6 % inbegrepen, plus 50 € verplaatsing. " if _MINP else ""}
 HOME_FAQ = {
  "fr": [
   ("Prix et délai", [
-   ("Combien coûte un débouchage ?", "Ça dépend de ce qui bouche et où : un siphon d'évier ne demande pas le même travail qu'une colonne d'immeuble. Décrivez-nous la situation au téléphone ou via le diagnostic : on vous annonce le prix avant de se déplacer, et c'est ce prix-là qui figure sur la facture."),
+   ("Combien coûte un débouchage ?", FAQ_FROM["fr"] + "Ça dépend de ce qui bouche et où : un siphon d'évier ne demande pas le même travail qu'une colonne d'immeuble. Décrivez-nous la situation au téléphone ou via le diagnostic : on vous annonce le prix avant de se déplacer, et c'est ce prix-là qui figure sur la facture."),
    ("Faites-vous aussi de la plomberie ?", "Oui. En plus du débouchage, nous faisons de la plomberie (fuites, robinetterie, sanitaires, chauffe-eau…), 7j/7 et dans les mêmes zones. Toujours sur devis gratuit, annoncé avant les travaux."),
    ("En combien de temps arrivez-vous ?", "Ça dépend de votre commune et de l'heure. Au téléphone, on vous donne une heure d'arrivée estimée, pas une promesse vague."),
   ]),
@@ -1738,7 +1742,7 @@ HOME_FAQ = {
  "nl": [
   ("Prijs en tijd", [
    ("Doen jullie ook loodgieterswerk?", "Ja. Naast ontstopping doen we ook loodgieterswerk (lekken, kranen, sanitair, boilers…), 7/7 en in dezelfde regio. Altijd op gratis offerte, vooraf meegedeeld."),
-   ("Hoeveel kost een ontstopping?", "Dat hangt af van wat verstopt is en waar: een gootsteensifon is ander werk dan een afvoerkolom in een gebouw. Beschrijf de situatie aan de telefoon of via de diagnose: we geven je de prijs voor we vertrekken, en die prijs staat op de factuur."),
+   ("Hoeveel kost een ontstopping?", FAQ_FROM["nl"] + "Dat hangt af van wat verstopt is en waar: een gootsteensifon is ander werk dan een afvoerkolom in een gebouw. Beschrijf de situatie aan de telefoon of via de diagnose: we geven je de prijs voor we vertrekken, en die prijs staat op de factuur."),
    ("Hoe snel zijn jullie ter plaatse?", "Dat hangt af van je gemeente en het uur. Aan de telefoon krijg je een geschat aankomstuur, geen vage belofte."),
   ]),
   ("Wie betaalt?", [
@@ -2150,11 +2154,11 @@ def commune_faq(L, name, d):
                   ("Kunnen wortels mijn riool in %s verstoppen?", "Ja, dat komt vaak voor in tuinen met bomen. Wortels dringen via de voegen binnen en houden afval tegen. We snijden ze weg met een aangepaste kop, daarna toont een camera-inspectie de staat van de leiding."))}[d["t"]][0 if fr else 1]
     if fr:
         return [(f"Intervenez-vous partout à {name} ?", f"Oui, dans tous les quartiers de {name} ({cp}) : {q}."),
-                (f"Combien coûte un débouchage à {name} ?", "Le devis est gratuit et le prix vous est annoncé avant l'intervention. Il dépend de l'endroit du bouchon et du matériel nécessaire. Appelez-nous ou demandez un devis express pour une première estimation."),
+                (f"Combien coûte un débouchage à {name} ?", FAQ_FROM["fr"] + "Le devis est gratuit et le prix vous est annoncé avant l'intervention. Il dépend de l'endroit du bouchon et du matériel nécessaire. Appelez-nous ou demandez un devis express pour une première estimation."),
                 (spec[0] % name, spec[1]),
                 (f"Venez-vous le week-end à {name} ?", "Nous intervenons tous les jours de 6h à 21h, dimanche compris. Pas d'intervention la nuit.")]
     return [(f"Komen jullie overal in {name}?", f"Ja, in alle wijken van {name} ({cp}): {q}."),
-            (f"Hoeveel kost een ontstopping in {name}?", "De offerte is gratis en de prijs wordt je vooraf meegedeeld. Hij hangt af van de plaats van de verstopping en het nodige materiaal. Bel ons of vraag een snelle offerte aan voor een eerste schatting."),
+            (f"Hoeveel kost een ontstopping in {name}?", FAQ_FROM["nl"] + "De offerte is gratis en de prijs wordt je vooraf meegedeeld. Hij hangt af van de plaats van de verstopping en het nodige materiaal. Bel ons of vraag een snelle offerte aan voor een eerste schatting."),
             (spec[0] % name, spec[1]),
             (f"Komen jullie in het weekend naar {name}?", "We komen elke dag van 6 tot 21 uur, ook op zondag. Niet 's nachts.")]
 
@@ -2229,12 +2233,12 @@ def ville_faq(L, v):
     fr = L == "fr"; name = v[0] if fr else v[1]; near = ", ".join(v[6] if fr else v[7])
     if fr:
         return [(f"Venez-vous vraiment à {name} ?", f"Oui. Nous intervenons à {name} et dans les communes voisines ({near}). Au téléphone, on vous donne l'heure d'arrivée estimée avant de partir."),
-                (f"Combien coûte un débouchage à {name} ?", "Le prix dépend de l'endroit du bouchon et du matériel nécessaire. Il vous est annoncé au téléphone, déplacement compris, avant que le technicien parte. C'est ce prix qui figure sur la facture."),
+                (f"Combien coûte un débouchage à {name} ?", FAQ_FROM["fr"] + "Le prix dépend de l'endroit du bouchon et du matériel nécessaire. Le total vous est annoncé au téléphone, déplacement compris, avant que le technicien parte. C'est ce prix qui figure sur la facture."),
                 ("Quels sont vos horaires ?", "Tous les jours, de 6h à 21h, week-end compris."),
                 ("Mon assurance peut-elle rembourser ?", "Souvent, en cas de dégât des eaux. Vous recevez une facture officielle avec numéro de TVA et, si besoin, un rapport technique pour votre dossier."),
                 ("Que faire en attendant le technicien ?", "Arrêtez d'utiliser l'eau (chasse, lave-linge, lave-vaisselle), coupez l'arrivée d'eau si ça déborde et évitez les déboucheurs chimiques, qui abîment les joints.")]
     return [(f"Komen jullie echt naar {name}?", f"Ja. We komen in {name} en de buurgemeenten ({near}). Aan de telefoon krijg je het geschatte aankomstuur voor we vertrekken."),
-            (f"Hoeveel kost een ontstopping in {name}?", "De prijs hangt af van de plaats van de verstopping en het nodige materiaal. Je krijgt hem aan de telefoon, verplaatsing inbegrepen, voor de technieker vertrekt. Die prijs staat op de factuur."),
+            (f"Hoeveel kost een ontstopping in {name}?", FAQ_FROM["nl"] + "De prijs hangt af van de plaats van de verstopping en het nodige materiaal. Je krijgt het totaal aan de telefoon, verplaatsing inbegrepen, voor de technieker vertrekt. Die prijs staat op de factuur."),
             ("Wat zijn jullie uren?", "Elke dag van 6 tot 21 uur, ook in het weekend."),
             ("Betaalt mijn verzekering terug?", "Vaak wel, bij waterschade. Je krijgt een officiële factuur met btw-nummer en, indien nodig, een technisch verslag voor je dossier."),
             ("Wat doe ik in afwachting van de technieker?", "Gebruik geen water meer (spoelbak, wasmachine, vaatwasser), sluit de watertoevoer af als het overloopt en gebruik geen chemische ontstoppers: die beschadigen de dichtingen.")]

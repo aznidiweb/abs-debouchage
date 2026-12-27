@@ -843,9 +843,9 @@ REQ_UI = {
 
 # Prix « à partir de » masqués tant qu'ABS ne les a pas validés (décision du 6/12/2026).
 # 27/12/2026 : montants repris de la fiche MFD envoyée par Rayane (HT + TVA 6 %, arrondis à l'euro supérieur).
-# Affichés sur la branche de test « prix » seulement, jusqu'à l'accord d'ABS : SHOW_PRICES=1 python3 src/build.py
+# En ligne depuis le 27/12/2026 (go de Rayane). Pour les retirer : SHOW_PRICES=0 python3 src/build.py
 import os as _os
-SHOW_PRICES = _os.environ.get("SHOW_PRICES") == "1"
+SHOW_PRICES = _os.environ.get("SHOW_PRICES", "1") != "0"
 if not SHOW_PRICES:
     for _svc in SERVICES:
         _svc["price"] = None
