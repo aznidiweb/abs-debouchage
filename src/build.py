@@ -512,16 +512,13 @@ def footer(L):
 <div class="mbar">{btn_call(L, "", u["call"])}<a class="btn btn-wa" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a></div>'''
 
 # ---------------------------------------------------------------- héros diaporama
-HERO_PRICE = None  # prix « dès » de la page de service en cours
-
 def hero_trust(L):
     # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, déplacement 50 €, garantie 6 mois, Bancontact/cash)
     # 23/12/2026 : promesse confirmée par Rayane : si ce n'est pas débouché, le client ne paie rien, même pas le déplacement
     promise = "Pas débouché ? Vous ne payez rien." if L == "fr" else "Niet ontstopt? Je betaalt niets."
     items = (("Départ dès votre appel", "Déplacement 50 €", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
              else ("Vertrek meteen na je oproep", "Verplaatsing € 50", "6 maanden garantie", "Bancontact of cash"))
-    if HERO_PRICE:
-        items = ((f"Débouchage dès {HERO_PRICE} €" if L == "fr" else f"Ontstopping vanaf € {HERO_PRICE}"),) + items[:3]
+    # 29/12/2026 : plus de prix « dès » ici (go de Rayane) ; les prix restent dans le tableau plus bas
     return (f'<p class="hero-promise">{ico("check")}<b>{e(promise)}</b></p>'
             + '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>')
 
@@ -1321,7 +1318,7 @@ def urgent_card(L, sub=False):
     line = "Ça déborde ? Un technicien part dès votre appel." if fr else "Loopt het over? Een technieker vertrekt meteen na je oproep."
     q = "Pas urgent ? Demander un devis" if fr else "Niet dringend? Offerte aanvragen"
     return f'''<div class="urgc">
-  <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{"Appeler maintenant" if fr else "Nu bellen"}</span></a>
+  <div class="urgc-a"><a class="btn btn-call btn-lg urgc-call" href="tel:{PHONE_TEL}">{ico("phone")}<span class="urgc-l">{"Appeler maintenant" if fr else "Nu bellen"}<small>{PHONE_DISPLAY}{" · 6h–21h" if fr else " · 6–21 u"}</small></span></a>
    <a class="btn btn-lg urgc-wa urgc-dev" href="#diagnostic">{ico("arrow")}<span>{"Devis express" if fr else "Snelle offerte"}</span></a></div>
   {('<button type="button" class="urgc-f urgc-g" data-urg><span class="urgc-dot" aria-hidden="true"></span><span>' + URG[L]["btn"] + '</span>' + ico("chevr") + '</button>') if sub else ('<p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>' + e(line) + '</p>')}
  </div>'''
@@ -1987,8 +1984,6 @@ def page_service(L, s):
     crumbs = [(u["home"], abs_url(L)), (c["name"], abs_url(L, s["slug"][L]))]
     communes = ", ".join(x[0] if L == "fr" else x[1] for x in COMMUNES)
     slide = [(SVC_PHOTO[s["id"]], ("Intervention 7j/7" if L == "fr" else "Interventie 7/7"), e(c["h1"]), c.get("lead", c["intro"]), c["name"])]
-    global HERO_PRICE
-    HERO_PRICE = s["price"]
     body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["name"], None)], extra=price, h1=("Intervention 7j/7 · Wallonie, Flandre, Bruxelles" if L == "fr" else "Interventie 7/7 · Vlaanderen, Wallonië, Brussel"), cls="sv-hero", big_h1=True, side=(plomberie_side(L) if s["id"] == "plomberie" else scene(L, s["id"], ico("pause"), ico("play")))) + f'''
 ''' + (price_grid(L, hl=s["price"]) if s["price"] else "") + quick_answer(L, s) + f'''<section class="section"><div class="wrap">
  <div class="cols2">
@@ -2005,7 +2000,6 @@ def page_service(L, s):
  <p class="sv-communes"><b>{"Bruxelles" if L == "fr" else "Brussel"} :</b> {commune_links(L)}.</p>
  <p class="sv-communes"><b>{"Guides pratiques" if L == "fr" else "Praktische gidsen"} :</b> {guide_links(L)}.</p>
 </div></section>''' + band(L)
-    HERO_PRICE = None
     if s["id"] == "plomberie":
         # page compacte : on aide d'abord (tuiles + diagnostic), le détail reste lisible par Google dans des volets fermés
         fr = L == "fr"
