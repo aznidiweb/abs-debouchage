@@ -494,3 +494,9 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
  .callb .ico{width:20px;height:20px}
 }
 @media(prefers-reduced-motion:reduce){.callb,.callb.on{transition:none;transform:none}}
+/* 29/12/2026 : écrans de 320 à 340 px (petits téléphones, affichage agrandi) : le nom ne passe plus sous le bouton d'appel */
+@media(max-width:345px){
+ .navbar .brand-name{font-size:14px!important;letter-spacing:-.02em}
+ .navbar .brand{gap:6px!important;min-width:0}
+ .navbar .brand svg,.navbar .brand img{flex:none}
+}
