@@ -2213,7 +2213,7 @@ def page_commune(L, c):
 
 
 # ---------------------------------------------------------------- pages villes (Wallonie, Flandre) : atterrissage des annonces
-from villes import VILLES
+from villes import VILLES, LOCALITES
 
 def ville_slug(L, v):
     return ("debouchage-" + slugify(v[0])) if L == "fr" else ("ontstopping-" + slugify(v[1]))
@@ -2236,6 +2236,32 @@ def ville_faq(L, v):
             ("Wat zijn jullie uren?", "Elke dag van 6 tot 21 uur, ook in het weekend."),
             ("Betaalt mijn verzekering terug?", "Vaak wel, bij waterschade. Je krijgt een officiële factuur met btw-nummer en, indien nodig, een technisch verslag voor je dossier."),
             ("Wat doe ik in afwachting van de technieker?", "Gebruik geen water meer (spoelbak, wasmachine, vaatwasser), sluit de watertoevoer af als het overloopt en gebruik geen chemische ontstoppers: die beschadigen de dichtingen.")]
+
+def ville_local(L, v):
+    """30/12/2026 : bloc propre à la ville : ses localités et la question « chez vous ou dans la rue ? »."""
+    d = LOCALITES.get(v[0])
+    if not d: return ""
+    locs, oaa, t_fr, t_nl = d; fr = L == "fr"; name = v[0] if fr else v[1]
+    lis = "".join(f'<li>{e(name if n == v[0] else n)} <span>{cp}</span></li>' for n, cp in locs)
+    if fr:
+        h1, p1 = f"Les localités de {name} où on intervient", t_fr
+        h2 = f"Égout bouché à {name} : chez vous ou dans la rue ?"
+        li = ["<b>Un seul endroit est bouché</b> (WC, évier, douche) : le bouchon est presque toujours dans vos tuyaux. Appelez-nous.",
+              "<b>Tout refoule en même temps</b>, surtout quand il pleut : le problème peut venir de l'égout de la rue. Demandez aux voisins s'ils ont la même chose.",
+              f"<b>Qui s'occupe de quoi ?</b> En général, les tuyaux de votre maison sont à votre charge et l'égout de la rue dépend de la Ville. À {e(name)}, l'épuration des eaux usées est gérée par {oaa}."]
+        end = "Vous ne savez pas d'où ça vient ? Décrivez-nous ce que vous voyez au téléphone, on vous dit si on peut vous aider."
+    else:
+        h1, p1 = f"De deelgemeenten van {name} waar we komen", t_nl
+        h2 = f"Riool verstopt in {name}: bij jou of in de straat?"
+        li = ["<b>Eén plaats is verstopt</b> (wc, gootsteen, douche): de verstopping zit bijna altijd in je eigen leidingen. Bel ons.",
+              "<b>Alles komt tegelijk terug</b>, vooral als het regent: het probleem kan in de straatriool zitten. Vraag de buren of zij hetzelfde hebben.",
+              f"<b>Wie doet wat?</b> Meestal zijn de leidingen van je huis voor jouw rekening en hangt de straatriool af van de stad. In {e(name)} beheert {oaa} de zuivering van het afvalwater."]
+        end = "Weet je niet waar het vandaan komt? Beschrijf aan de telefoon wat je ziet, dan zeggen we of we kunnen helpen."
+    return f''' <div class="cols2 vl-local">
+  <div class="box reveal"><h2><span class="ic b">{ico("pin")}</span>{e(h1)}</h2><p class="lc-p">{e(p1)}</p><ul class="vl-locs">{lis}</ul></div>
+  <div class="box reveal" data-d="1"><h2><span class="ic">{ico("help")}</span>{e(h2)}</h2><ul class="vl-who">{"".join(f"<li>{x}</li>" for x in li)}</ul><p class="lc-p">{e(end)}</p></div>
+ </div>
+'''
 
 def page_ville(L, v):
     u = UI[L]; fr = L == "fr"; other = u["other"]
@@ -2277,7 +2303,7 @@ def page_ville(L, v):
    <a class="btn btn-call btn-lg lp-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{u["call"]} · {PHONE_DISPLAY}</span></a></div>
   <div class="box reveal" data-d="1"><h2><span class="ic">{ico("euro")}</span>{("Comment ça se passe" if fr else "Hoe het werkt")}</h2><ul class="list lp-how">{how_li}</ul></div>
  </div>
-</div></section>""" + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
+{ville_local(L, v)}</div></section>""" + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
 <section class="section-sm"><div class="wrap">
  <p class="sv-communes"><b>{"Tous nos services" if L == "fr" else "Al onze diensten"} :</b> {service_links(L)}.</p>
  <p class="sv-communes"><b>{("Wallonie" if fr else "Wallonië") if v[2] == "wal" else ("Flandre" if fr else "Vlaanderen")} :</b> {ville_links(L, v[2], v)}.</p>

@@ -504,3 +504,10 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 /* 29/12 : le numéro et les heures sous « Appeler maintenant » (haut des pages) */
 .urgc .urgc-l{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}
 .urgc .urgc-l small{font-size:14px;font-weight:600;letter-spacing:0;margin-top:3px;opacity:.95}
+
+/* 30/12 : bloc local des pages de ville */
+.vl-local{margin-top:20px}
+.vl-locs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vl-locs li{padding:6px 11px;border:1px solid #dbe3ee;border-radius:999px;font-size:14px;color:#0a111a;background:#fff}
+.vl-locs span{color:#56657a}
+.vl-who{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:12px;font-size:15.5px;line-height:1.55}
