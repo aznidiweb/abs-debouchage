@@ -607,7 +607,7 @@ ABOUT = {
   "lead": PRESENTATION["fr"],
   "blocks": [["Une entreprise familiale", ["Saïd, le père, et Houssam, son fils, travaillent ensemble.", "ABS Débouchage a été créé en novembre 2026.", "Formés au métier du débouchage.", "Une camionnette équipée, avec tout le matériel."]],
              ["Nos engagements", ["Intervention rapide, tous les jours de 6h à 21h.", "Prix annoncé avant le départ du technicien : c'est ce prix qui figure sur la facture.", "Aucun travail ne commence sans votre accord.", "Intervention propre : la zone est nettoyée avant notre départ."]],
-             ["Notre matériel", ["Furets électriques rotatifs professionnels.", "Nettoyeur haute pression professionnel.", "Camion de vidange pour fosses septiques.", "Caméra d'inspection HD rotative 360° avec sonde de localisation.", "Aucun produit chimique corrosif."]],
+             ["Notre matériel", ["Furets électriques rotatifs professionnels.", "Nettoyeur haute pression professionnel.", "Caméra d'inspection HD rotative 360° avec sonde de localisation.", "Aucun produit chimique corrosif."]],
              ["Assurance & facturation", ["Facture officielle avec n° TVA BE 0719.885.401.", "Rapport technique et vidéo pour votre dossier d'assurance.", "Facture et rapport à transmettre à votre syndic ou votre notaire."]]]
  },
  "nl": {

@@ -362,7 +362,7 @@
     function conv(label){ if(!label||!w.gtag) return; var k="abs-conv-"+label;
       try{ if(sent[label]||sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(e){ if(sent[label]) return; }
       sent[label]=1; w.gtag("event","conversion",{send_to:cfg.id+"/"+label}); }
-    /* repères dans Clarity (sans donnée personnelle) : permet de filtrer les visites avec clic ou demande */
+    /* repères Clarity (sans donnée personnelle) : permet de filtrer les visites avec clic ou demande */
     function mark(n){ if(w.clarity) try{ w.clarity("event",n); }catch(e){} }
     w.addEventListener("abs:wa",function(){ conv(cfg.wa); mark("clic_whatsapp"); });
     w.addEventListener("abs:step",function(ev){ mark("devis_etape_"+ev.detail); });

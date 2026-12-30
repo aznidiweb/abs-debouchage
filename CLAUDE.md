@@ -31,6 +31,7 @@ SHOW_PRICES=0 python3 src/build.py            # construit sans aucun prix
 3. `git push origin refonte:main`, puis vérifier que « Cloudflare Pages » est au vert et ouvrir le vrai site.
 - La page peut montrer l'ancienne version pendant une ou deux minutes.
 - `/assets/*` est en cache un an : une image modifiée doit changer de nom.
+- `app.js`, `fx.js` et `styles.css` : cache de 10 minutes seulement. Avec un an, Cloudflare pouvait garder l'ancien script sous la nouvelle adresse juste après une mise en ligne (vu le 30/12/2026). Après chaque publication, vérifier que le vrai `app.js` en ligne contient le changement.
 
 ## Règles de contenu
 - Ne rien inventer : ni prix, ni avis, ni chiffre, ni photo de chantier. Une photo de banque d'images n'est jamais présentée comme un travail d'ABS.

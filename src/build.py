@@ -2094,6 +2094,18 @@ def build():
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/assets/app.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
+/assets/fx.js
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
+/assets/styles.css
+  ! Cache-Control
+  Cache-Control: public, max-age=600, must-revalidate
+
 /api/*
   ! Cache-Control
   Cache-Control: no-store
