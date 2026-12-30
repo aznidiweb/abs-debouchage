@@ -593,13 +593,20 @@ UI = {
  }
 }
 
+# 30/12 : présentation officielle validée par Rayane, à reprendre mot pour mot partout (fiche Google, Facebook, annuaires)
+PRESENTATION = {
+ "fr": "ABS Débouchage est une entreprise belge basée à Bruxelles. Elle débouche WC, éviers, douches, canalisations et égouts à Bruxelles, en Wallonie et en Flandre, 7j/7, de 6h à 21h. Le prix est annoncé au téléphone, avant le départ. Déplacement 50 €, garantie 6 mois.",
+ "nl": "ABS Débouchage is een Belgisch bedrijf uit Brussel. We ontstoppen wc's, gootstenen, douches, leidingen en riolen in Brussel, Wallonië en Vlaanderen, 7/7, van 6 tot 21 uur. Je krijgt de prijs aan de telefoon, vóór het vertrek. Verplaatsing € 50, 6 maanden garantie.",
+}
+
 ABOUT = {
  "fr": {
   "title": "À propos & tarifs | ABS Débouchage, Belgique",
   "desc": "ABS Débouchage, entreprise belge de débouchage d'urgence à Bruxelles : nos engagements, notre matériel et nos tarifs transparents. TVA BE 0719.885.401.",
   "h1": "À propos d'ABS Débouchage",
-  "lead": "Une entreprise belge spécialisée dans le débouchage d'urgence, l'hydrocurage et l'inspection caméra, pour les particuliers, les syndics, les commerces et les restaurants, à Bruxelles et dans toute la Belgique.",
-  "blocks": [["Nos engagements", ["Intervention rapide, tous les jours de 6h à 21h.", "Prix annoncé avant le départ du technicien : c'est ce prix qui figure sur la facture.", "Aucun travail ne commence sans votre accord.", "Intervention propre : la zone est nettoyée avant notre départ."]],
+  "lead": PRESENTATION["fr"],
+  "blocks": [["Une entreprise familiale", ["Un père et son fils, qui travaillent ensemble.", "Une camionnette équipée, avec tout le matériel de débouchage.", "Basée à Bruxelles, active dans toute la Belgique."]],
+             ["Nos engagements", ["Intervention rapide, tous les jours de 6h à 21h.", "Prix annoncé avant le départ du technicien : c'est ce prix qui figure sur la facture.", "Aucun travail ne commence sans votre accord.", "Intervention propre : la zone est nettoyée avant notre départ."]],
              ["Notre matériel", ["Furets électriques rotatifs professionnels.", "Nettoyeur haute pression professionnel.", "Camion de vidange pour fosses septiques.", "Caméra d'inspection HD rotative 360° avec sonde de localisation.", "Aucun produit chimique corrosif."]],
              ["Assurance & facturation", ["Facture officielle avec n° TVA BE 0719.885.401.", "Rapport technique et vidéo pour votre dossier d'assurance.", "Facture et rapport à transmettre à votre syndic ou votre notaire."]]]
  },
@@ -607,8 +614,9 @@ ABOUT = {
   "title": "Over ons & prijzen | ABS Débouchage, België",
   "desc": "ABS, Belgisch bedrijf voor spoedontstopping in Brussel: onze engagementen, ons materiaal en onze transparante prijzen. Btw BE 0719.885.401.",
   "h1": "Over ABS",
-  "lead": "Een Belgisch bedrijf gespecialiseerd in spoedontstopping, hogedrukreiniging en camera-inspectie, voor particulieren, syndici, winkels en restaurants, in Vlaanderen, Wallonië en Brussel.",
-  "blocks": [["Onze engagementen", ["Snelle interventie, elke dag van 6 tot 21 uur.", "Prijs gekend vóór de technieker vertrekt: die prijs staat op de factuur.", "Er gebeurt niets zonder je akkoord.", "Propere interventie: de werkzone wordt gereinigd voor we vertrekken."]],
+  "lead": PRESENTATION["nl"],
+  "blocks": [["Een familiebedrijf", ["Een vader en zijn zoon, die samenwerken.", "Een uitgeruste bestelwagen, met al het materiaal om te ontstoppen.", "Gevestigd in Brussel, actief in heel België."]],
+             ["Onze engagementen", ["Snelle interventie, elke dag van 6 tot 21 uur.", "Prijs gekend vóór de technieker vertrekt: die prijs staat op de factuur.", "Er gebeurt niets zonder je akkoord.", "Propere interventie: de werkzone wordt gereinigd voor we vertrekken."]],
              ["Ons materiaal", ["Professionele elektrische veren.", "Professionele hogedrukreiniger.", "Draaibare HD-inspectiecamera 360° met lokalisatiesonde.", "Geen bijtende chemische producten."]],
              ["Verzekering & facturatie", ["Officiële factuur met btw-nummer BE 0719.885.401.", "Technisch en videoverslag voor je verzekeringsdossier.", "Factuur en verslag om aan je syndicus of notaris te bezorgen."]]]
  }

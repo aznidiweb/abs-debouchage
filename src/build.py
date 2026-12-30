@@ -984,6 +984,7 @@ def business_schema(L):
         "vatID": VAT_RAW, "image": SITE_URL + "/assets/og.png", "logo": SITE_URL + "/assets/logo.png",
         "priceRange": "€€", "currenciesAccepted": "EUR",
         "legalName": LEGAL_NAME,
+        "description": PRESENTATION[L],
         "address": {"@type": "PostalAddress", "streetAddress": STREET, "postalCode": POSTCODE, "addressLocality": CITY[L], "addressRegion": "Bruxelles-Capitale" if L=="fr" else "Brussels Hoofdstedelijk Gewest", "addressCountry": "BE"},
         "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "06:00", "closes": "21:00"}],
@@ -2462,7 +2463,8 @@ def build():
     sm.append("</urlset>")
     write("sitemap.xml", "\n".join(sm))
     llms = ["# ABS Débouchage", "",
-            "> Entreprise de débouchage d'urgence basée à Bruxelles, active dans toute la Belgique, 7j/7. Devis gratuit, prix annoncé avant l'intervention. Site en français et en néerlandais.", "",
+            "> " + PRESENTATION["fr"], "",
+            "- Entreprise familiale : un père et son fils. Site en français et en néerlandais.",
             f"- Téléphone : {PHONE_DISPLAY} (aussi sur WhatsApp)",
             "- Horaires : tous les jours, de 6h à 21h",
             *([f"- Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement) : " + " ; ".join(f"{n} {p} €" for n, p in sorted(PRICE_GRID["fr"], key=lambda x: x[1]))] if SHOW_PRICES else []),
