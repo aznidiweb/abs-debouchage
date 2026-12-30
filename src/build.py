@@ -1079,7 +1079,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{f'<link rel="preload" as="image" media="(min-width:1100px)" imagesrcset="{hero_ph_set((520, 760, 1040), 1.158)}" imagesizes="min(520px,38vw)" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
 <script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
@@ -1290,13 +1290,8 @@ def hero_home(L):
     checks = "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"])
     checks_ul = f'<ul class="hp-checks">{checks}</ul>' if checks else ""
     a1, a2 = t["avail"]
-    return f'''<section class="hero hero-pipe hero-video hv-v3">
- <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><img class="hp-photo" src="https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=960&q=60" srcset="https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=480&q=60 480w, https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=720&q=60 720w, https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=960&q=60 960w, https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=1280&q=60 1280w, https://images.unsplash.com/photo-1631048499052-e6d9f305d2c0?auto=format&fit=crop&w=1920&q=60 1920w" sizes="100vw" alt="" width="2400" height="1800" fetchpriority="high"></picture>
- </div>
- <div class="hp-shade" aria-hidden="true"></div>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
- {hero_3d(L)}
+    return f'''<section class="hero hero-pipe hero-video hv-v3 hs">
+ {hero_photo(L)}
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
    <h1 class="sr">{t["h1"]}</h1>
@@ -1323,18 +1318,15 @@ def urgent_card(L, sub=False):
   {('<button type="button" class="urgc-f urgc-g" data-urg><span class="urgc-dot" aria-hidden="true"></span><span>' + URG[L]["btn"] + '</span>' + ico("chevr") + '</button>') if sub else ('<p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>' + e(line) + '</p>')}
  </div>'''
 
-def hero_3d(L):
-    """23/12 : illustration DESSINÉE d'un technicien ABS vu de dos (pas une photo : ABS n'a pas encore de photos réelles),
-    cadrée en 5:6 pour l'ordinateur et en bande large pour tablette et téléphone ; petit cadre = détail du dos.
-    Étiquette « 7j/7 · 6h–21h » retirée du cadre (Rayane, 23/12)."""
-    I = "/assets/img/camionnette"; G = "/assets/img/logo-abs-carre"  # nouveau contenu = nouveau nom (cache 1 an)
-    return f'''<div class="h3d" aria-hidden="true" data-h3d>
-  <div class="h3d-scene">
-   <div class="h3d-plate"></div>
-   <div class="h3d-card"><picture><source media="(max-width:1099px)" srcset="{I}-large-700.webp 700w, {I}-large-1100.webp 1100w" sizes="520px" type="image/webp"><img src="{I}-700.webp" srcset="{I}-500.webp 500w, {I}-700.webp 700w" sizes="520px" alt="" width="700" height="840" decoding="async"></picture></div>
-   <div class="h3d-card2"><img src="{G}-420.webp" srcset="{G}-300.webp 300w, {G}-420.webp 420w, {G}-640.webp 640w" sizes="220px" alt="" width="420" height="420" decoding="async"></div>
-  </div>
- </div>'''
+HERO_PH = "https://images.unsplash.com/photo-1775359924006-557dba8c862b?auto=format&fit=crop"
+def hero_ph(w, h): return f"{HERO_PH}&crop=focalpoint&fp-x=.46&fp-y=.55&w={w}&h={h}&q=65"
+def hero_ph_set(sizes, r): return ", ".join(f"{hero_ph(w, round(w*r))} {w}w" for w in sizes)
+
+def hero_photo(L):
+    """30/12 (Rayane : « l'image qui fait IA, ça me gave, mets un truc simple ») : une vraie photo d'évier propre
+    (Franco Debartolo, Unsplash, décor), cadre droit, sans relief, sans carte logo. À remplacer par une photo d'ABS dès qu'il y en a une."""
+    alt = "Évier propre dans une cuisine claire" if L == "fr" else "Schone gootsteen in een lichte keuken"
+    return f'''<figure class="hs-ph"><picture><source media="(max-width:1099px)" srcset="{hero_ph_set((480, 720, 1040), .56)}" sizes="(max-width:560px) calc(100vw - 36px), 520px"><img src="{hero_ph(760, 880)}" srcset="{hero_ph_set((520, 760, 1040), 1.158)}" sizes="min(520px,38vw)" alt="{alt}" width="760" height="880" decoding="async"></picture><a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a></figure>'''
 
 def hero_quick(L):
     """Bas du héros (ordinateur/tablette) : accès direct au bon service, sans chercher."""
@@ -2491,6 +2483,9 @@ def build():
     llms = ["# ABS Débouchage", "",
             "> Entreprise de débouchage d'urgence basée à Bruxelles, active dans toute la Belgique, 7j/7. Devis gratuit, prix annoncé avant l'intervention. Site en français et en néerlandais.", "",
             f"- Téléphone : {PHONE_DISPLAY} (aussi sur WhatsApp)",
+            "- Horaires : tous les jours, de 6h à 21h",
+            *([f"- Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement) : " + " ; ".join(f"{n} {p} €" for n, p in sorted(PRICE_GRID["fr"], key=lambda x: x[1]))] if SHOW_PRICES else []),
+            f"- Déplacement : {TRAVEL_FEE} €. Garantie 6 mois. Paiement par Bancontact ou cash. Pas débouché, pas payé.",
             "- Zone : toute la Belgique (Bruxelles, Wallonie, Flandre), base à Bruxelles",
             "- Méthodes : furet électrique, hydrocurage haute pression, inspection caméra HD avec rapport vidéo ; pas de produits chimiques corrosifs.", "",
             "## Services (FR)"] + [f"- [{s['fr']['name']}]({abs_url('fr', s['slug']['fr'])}): {s['fr']['card']}" for s in SERVICES] + ["",
