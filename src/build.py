@@ -1837,14 +1837,14 @@ def gmb_section(L):
     pills = "".join(f'<li title="{e(nm)}"><span class="rv-av" aria-hidden="true">{e(nm[0])}</span>{e(nm)}</li>' for nm in silent)
     more = (f"{len(silent)} autres clients ont mis 5 étoiles" if fr else f"{len(silent)} andere klanten gaven 5 sterren")
     return f'''<section class="section rv2" id="avis"><div class="wrap rv2-g">
- <div class="rv2-sum gm-rev reveal">
+ <div class="rv2-sum gm-rev">
   <div class="rv2-h"><span class="rv-brand" aria-hidden="true">{LOGO_SM}</span><h2>{h}</h2></div>
   <p class="rv2-big"><b>{GBP_RATING}</b><span><span class="rv-st" aria-hidden="true">{star()}</span><small>{n} {"avis Google" if fr else "Google-reviews"}</small></span></p>
   <ul class="rv2-bars" aria-label="{"Répartition des notes" if fr else "Verdeling van de scores"}">{bars}</ul>
   <div class="gm-btns"><a class="btn btn-call gm-like" href="{GBP_REVIEW_URL}" target="_blank" rel="noopener" data-lheart>{LHEART}<span>{leave}</span></a>
    <a class="rv2-link" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{see}{ico("arrow")}</a></div>
  </div>
- <div class="rv2-wall reveal" data-d="1">
+ <div class="rv2-wall">
   {quotes}
   <div class="rv2-more"><p>{more}</p><ul>{pills}</ul></div>
  </div>

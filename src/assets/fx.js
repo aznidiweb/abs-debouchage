@@ -175,24 +175,7 @@
   /* ======================================================================
      5. Avis Google : la lumière du chargement fait apparaître le contenu
      ====================================================================== */
-  var rev = d.querySelector(".gm-rev");
-  if (rev && "IntersectionObserver" in w && !reduce) {
-    rev.classList.add("rl");
-    var played = false;
-    var io = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting || played) return; played = true; io.disconnect();
-      rev.classList.add("rl-on"); rev.style.setProperty("--x", "-30%"); rev.style.setProperty("--b", "-30%");
-      var t0 = performance.now(), ease = function (p) { return p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; };
-      (function step(now) {
-        var t = (now - t0) / 1000, p1 = clamp(t / 0.8, 0, 1), p2 = clamp((t - 0.8) / 1.0, 0, 1);
-        var b = t < 0.8 ? -30 + 160 * ease(p1) : -30 + 160 * ease(p2);
-        rev.style.setProperty("--b", b + "%"); rev.style.setProperty("--x", (t < 0.8 ? -30 : b) + "%");
-        if (t < 1.8) requestAnimationFrame(step); else rev.classList.remove("rl-on");
-      })(t0);
-      setTimeout(function () { rev.classList.remove("rl-on"); }, 3000);
-    }, { threshold: 0.35 });
-    io.observe(rev);
-  }
+  /* 30/12 : effet retiré (Rayane : « le truc d'avis bug pour s'afficher ») : il cachait la note pendant 2 à 3 secondes */
 
   /* ======================================================================
      6. Cœur liquide sur « Laisser un avis » : il se remplit comme un verre
