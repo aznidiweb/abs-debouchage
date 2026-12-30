@@ -852,12 +852,14 @@ def hero_home(L):
     if L == "fr":
         title = "Ça bloque&nbsp;? <em>On fait sauter le bouchon.</em>"
         lead = "Un technicien chez vous, <b>7j/7</b>, de 6h à 21h.<br>Vous connaissez <b>le prix avant</b> qu'on commence."
+        zone = "Débouchage et plomberie à Bruxelles, en Wallonie et en Flandre"
         pipe = {"states": ["Bouchon détecté", "Furet électrique en action", "Haute pression", "Débouché · ça s’écoule"], "watch": "Voir le débouchage", "pause": "Mettre l’animation en pause", "play": "Relancer l’animation", "sewer": "Égout →"}
         aria = "Animation : une canalisation bouchée est débouchée par un furet électrique et la haute pression, puis l’eau s’écoule vers l’égout."
         lab, rep = "Vue en coupe", "Rejouer"
     else:
         title = "Zit het vast? <em>Wij krijgen het weer vrij.</em>"
         lead = "Een technieker bij je, <b>7/7</b>, van 6 tot 21 uur.<br>Je kent <b>de prijs vooraf</b>, voor we beginnen."
+        zone = "Ontstopping en loodgieterij in Brussel, Vlaanderen en Wallonië"
         pipe = {"states": ["Verstopping gevonden", "Elektrische veer aan het werk", "Hogedruk", "Ontstopt · het loopt weer"], "watch": "Bekijk de ontstopping", "pause": "Animatie pauzeren", "play": "Animatie afspelen", "sewer": "Riool →"}
         aria = "Animatie: een verstopte leiding wordt ontstopt met een elektrische veer en hogedruk, daarna loopt het water weg."
         lab, rep = "Doorsnede", "Opnieuw"
@@ -868,9 +870,8 @@ def hero_home(L):
  {hero_photo(L)}
  <div class="wrap hero-inner hv-inner">
   <div class="hp-copy">
-   <h1 class="sr">{t["h1"]}</h1>
-   
    <p class="hp-title">{title}</p>
+   <h1 class="hp-zone">{zone}</h1>
    <p class="hp-lead">{lead}</p>
    {hero_trust(L)}{urgent_card(L)}
    {checks_ul}
@@ -1289,7 +1290,7 @@ FAQ_FROM = {"fr": f"À partir de {_MINP} €, TVA 6 % comprise, déplacement off
 HOME_FAQ = {
  "fr": [
   ("Prix et délai", [
-   ("Combien coûte un débouchage ?", FAQ_FROM["fr"] + "Ça dépend de ce qui bouche et où : un siphon d'évier ne demande pas le même travail qu'une colonne d'immeuble. Décrivez-nous la situation au téléphone ou via le diagnostic : on vous annonce le prix avant de se déplacer, et c'est ce prix-là qui figure sur la facture."),
+   ("Combien coûte un débouchage ?", FAQ_FROM["fr"] + "Ça dépend de ce qui bouche et où : un siphon d'évier ne demande pas le même travail qu'une colonne d'immeuble. Décrivez-nous la situation au téléphone ou via le devis express : on vous annonce le prix avant de se déplacer, et c'est ce prix-là qui figure sur la facture."),
    ("Faites-vous aussi de la plomberie ?", "Oui. En plus du débouchage, nous faisons de la plomberie (fuites, robinetterie, sanitaires, chauffe-eau…), 7j/7 et dans les mêmes zones. Toujours sur devis gratuit, annoncé avant les travaux."),
    ("En combien de temps arrivez-vous ?", "Ça dépend de votre commune et de l'heure. Au téléphone, on vous donne une heure d'arrivée estimée, pas une promesse vague."),
   ]),
@@ -1309,7 +1310,7 @@ HOME_FAQ = {
  "nl": [
   ("Prijs en tijd", [
    ("Doen jullie ook loodgieterswerk?", "Ja. Naast ontstopping doen we ook loodgieterswerk (lekken, kranen, sanitair, boilers…), 7/7 en in dezelfde regio. Altijd op gratis offerte, vooraf meegedeeld."),
-   ("Hoeveel kost een ontstopping?", FAQ_FROM["nl"] + "Dat hangt af van wat verstopt is en waar: een gootsteensifon is ander werk dan een afvoerkolom in een gebouw. Beschrijf de situatie aan de telefoon of via de diagnose: we geven je de prijs voor we vertrekken, en die prijs staat op de factuur."),
+   ("Hoeveel kost een ontstopping?", FAQ_FROM["nl"] + "Dat hangt af van wat verstopt is en waar: een gootsteensifon is ander werk dan een afvoerkolom in een gebouw. Beschrijf de situatie aan de telefoon of via de snelle offerte: we geven je de prijs voor we vertrekken, en die prijs staat op de factuur."),
    ("Hoe snel zijn jullie ter plaatse?", "Dat hangt af van je gemeente en het uur. Aan de telefoon krijg je een geschat aankomstuur, geen vage belofte."),
   ]),
   ("Wie betaalt?", [
@@ -1715,10 +1716,12 @@ def commune_faq(L, name, d):
         return [(f"Intervenez-vous partout à {name} ?", f"Oui, dans tous les quartiers de {name} ({cp}) : {q}."),
                 (f"Combien coûte un débouchage à {name} ?", FAQ_FROM["fr"] + "Le devis est gratuit et le prix vous est annoncé avant l'intervention. Il dépend de l'endroit du bouchon et du matériel nécessaire. Appelez-nous ou demandez un devis express pour une première estimation."),
                 (spec[0] % name, spec[1]),
+                (f"Égout public ou tuyau privé à {name} : qui s'en occupe ?", "À Bruxelles, le réseau d'égouts des 19 communes est géré par VIVAQUA. En général, les tuyaux de votre maison sont à votre charge. Si plusieurs voisins ont le même problème en même temps, prévenez VIVAQUA. Si vous êtes le seul touché, le bouchon est le plus souvent chez vous : appelez-nous."),
                 (f"Venez-vous le week-end à {name} ?", "Nous intervenons tous les jours de 6h à 21h, dimanche compris. Pas d'intervention la nuit.")]
     return [(f"Komen jullie overal in {name}?", f"Ja, in alle wijken van {name} ({cp}): {q}."),
             (f"Hoeveel kost een ontstopping in {name}?", FAQ_FROM["nl"] + "De offerte is gratis en de prijs wordt je vooraf meegedeeld. Hij hangt af van de plaats van de verstopping en het nodige materiaal. Bel ons of vraag een snelle offerte aan voor een eerste schatting."),
             (spec[0] % name, spec[1]),
+            (f"Openbare riool of eigen leiding in {name}: wie doet wat?", "In Brussel beheert VIVAQUA het rioolnet van de 19 gemeenten. Meestal zijn de leidingen van je huis voor jouw rekening. Hebben meerdere buren tegelijk hetzelfde probleem, verwittig dan VIVAQUA. Ben jij de enige, dan zit de verstopping meestal bij jou: bel ons."),
             (f"Komen jullie in het weekend naar {name}?", "We komen elke dag van 6 tot 21 uur, ook op zondag. Niet 's nachts.")]
 
 def commune_meta(L, c):
@@ -1792,45 +1795,50 @@ def ville_faq(L, v):
     fr = L == "fr"; name = v[0] if fr else v[1]; near = ", ".join(v[6] if fr else v[7])
     if fr:
         return [(f"Venez-vous vraiment à {name} ?", f"Oui. Nous intervenons à {name} et dans les communes voisines ({near}). Au téléphone, on vous donne l'heure d'arrivée estimée avant de partir."),
-                (f"Combien coûte un débouchage à {name} ?", FAQ_FROM["fr"] + "Le prix dépend de l'endroit du bouchon et du matériel nécessaire. Le total vous est annoncé au téléphone, déplacement compris, avant que le technicien parte. C'est ce prix qui figure sur la facture."),
+                (f"Combien coûte un débouchage à {name} ?", FAQ_FROM["fr"] + "Le prix dépend de l'endroit du bouchon et du matériel nécessaire. Le total vous est annoncé au téléphone avant que le technicien parte. C'est ce prix qui figure sur la facture."),
                 ("Quels sont vos horaires ?", "Tous les jours, de 6h à 21h, week-end compris."),
                 ("Mon assurance peut-elle rembourser ?", "Souvent, en cas de dégât des eaux. Vous recevez une facture officielle avec numéro de TVA et, si besoin, un rapport technique pour votre dossier."),
                 ("Que faire en attendant le technicien ?", "Arrêtez d'utiliser l'eau (chasse, lave-linge, lave-vaisselle), coupez l'arrivée d'eau si ça déborde et évitez les déboucheurs chimiques, qui abîment les joints.")]
     return [(f"Komen jullie echt naar {name}?", f"Ja. We komen in {name} en de buurgemeenten ({near}). Aan de telefoon krijg je het geschatte aankomstuur voor we vertrekken."),
-            (f"Hoeveel kost een ontstopping in {name}?", FAQ_FROM["nl"] + "De prijs hangt af van de plaats van de verstopping en het nodige materiaal. Je krijgt het totaal aan de telefoon, verplaatsing inbegrepen, voor de technieker vertrekt. Die prijs staat op de factuur."),
+            (f"Hoeveel kost een ontstopping in {name}?", FAQ_FROM["nl"] + "De prijs hangt af van de plaats van de verstopping en het nodige materiaal. Je krijgt het totaal aan de telefoon voor de technieker vertrekt. Die prijs staat op de factuur."),
             ("Wat zijn jullie uren?", "Elke dag van 6 tot 21 uur, ook in het weekend."),
-            ("Betaalt mijn verzekering terug?", "Vaak wel, bij waterschade. Je krijgt een officiële factuur met btw-nummer en, indien nodig, een technisch verslag voor je dossier."),
+            ("Betaalt mijn verzekering de ontstopping terug?", "Vaak wel, bij waterschade. Je krijgt een officiële factuur met btw-nummer en, indien nodig, een technisch verslag voor je dossier."),
             ("Wat doe ik in afwachting van de technieker?", "Gebruik geen water meer (spoelbak, wasmachine, vaatwasser), sluit de watertoevoer af als het overloopt en gebruik geen chemische ontstoppers: die beschadigen de dichtingen.")]
 
 def ville_local(L, v):
     """30/12/2026 : bloc propre à la ville : ses localités et la question « chez vous ou dans la rue ? »."""
     d = LOCALITES.get(v[0])
     if not d: return ""
-    locs, oaa, t_fr, t_nl = d; fr = L == "fr"; name = v[0] if fr else v[1]
-    lis = "".join(f'<li>{e(name if n == v[0] else n)} <span>{cp}</span></li>' for n, cp in locs)
+    locs, oaa, t_fr, t_nl = d; oaa_nl = oaa.replace("l'", ""); fr = L == "fr"; name = v[0] if fr else v[1]
+    lis = "".join(f'<li>{e(name if n == v[0] else n)} <span>{cp}</span></li>' for n, cp in locs) if len(locs) > 1 else ""
     if fr:
         h1, p1 = f"Les localités de {name} où on intervient", t_fr
         h2 = f"Égout bouché à {name} : chez vous ou dans la rue ?"
         li = ["<b>Un seul endroit est bouché</b> (WC, évier, douche) : le bouchon est presque toujours dans vos tuyaux. Appelez-nous.",
               "<b>Tout refoule en même temps</b>, surtout quand il pleut : le problème peut venir de l'égout de la rue. Demandez aux voisins s'ils ont la même chose.",
-              f"<b>Qui s'occupe de quoi ?</b> En général, les tuyaux de votre maison sont à votre charge et l'égout de la rue dépend de la Ville. À {e(name)}, l'épuration des eaux usées est gérée par {oaa}."]
+              f"<b>Qui s'occupe de quoi ?</b> En général, les tuyaux de votre maison sont à votre charge. "
+              + (f"L'égout de la rue dépend de la Ville. À {e(name)}, l'épuration des eaux usées est gérée par {oaa}." if v[2] == "wal" else "L'égout de la rue dépend de la commune ou du gestionnaire d'égouts qu'elle a choisi ; Aquafin s'occupe de l'épuration.")]
+        if v[2] == "vl": li.insert(2, "<b>Vous avez une chambre de contrôle</b> près du trottoir ? Regardez dedans : si elle est pleine, le bouchon est plutôt plus loin, vers la rue. Si elle est vide, il est chez vous.")
         end = "Vous ne savez pas d'où ça vient ? Décrivez-nous ce que vous voyez au téléphone, on vous dit si on peut vous aider."
     else:
         h1, p1 = f"De deelgemeenten van {name} waar we komen", t_nl
         h2 = f"Riool verstopt in {name}: bij jou of in de straat?"
         li = ["<b>Eén plaats is verstopt</b> (wc, gootsteen, douche): de verstopping zit bijna altijd in je eigen leidingen. Bel ons.",
               "<b>Alles komt tegelijk terug</b>, vooral als het regent: het probleem kan in de straatriool zitten. Vraag de buren of zij hetzelfde hebben.",
-              f"<b>Wie doet wat?</b> Meestal zijn de leidingen van je huis voor jouw rekening en hangt de straatriool af van de stad. In {e(name)} beheert {oaa} de zuivering van het afvalwater."]
+              f"<b>Wie doet wat?</b> Meestal zijn de leidingen van je huis voor jouw rekening. "
+              + (f"De straatriool hangt af van de stad. In {e(name)} beheert {oaa_nl} de zuivering van het afvalwater." if v[2] == "wal" else "De straatriool is voor de gemeente of de rioolbeheerder die ze aanstelde; Aquafin zuivert het afvalwater.")]
+        if v[2] == "vl": li.insert(2, "<b>Heb je een toezichtputje</b> bij de stoep? Kijk erin: staat het vol, dan zit de verstopping eerder verderop, richting de straat. Is het leeg, dan zit ze bij jou.")
         end = "Weet je niet waar het vandaan komt? Beschrijf aan de telefoon wat je ziet, dan zeggen we of we kunnen helpen."
     return f''' <div class="cols2 vl-local">
-  <div class="box reveal"><h2><span class="ic b">{ico("pin")}</span>{e(h1)}</h2><p class="lc-p">{e(p1)}</p><ul class="vl-locs">{lis}</ul></div>
+  <div class="box reveal"><h2><span class="ic b">{ico("pin")}</span>{e(h1)}</h2><p class="lc-p">{e(p1)}</p>{'<ul class="vl-locs">' + lis + '</ul>' if lis else ""}</div>
   <div class="box reveal" data-d="1"><h2><span class="ic">{ico("help")}</span>{e(h2)}</h2><ul class="vl-who">{"".join(f"<li>{x}</li>" for x in li)}</ul><p class="lc-p">{e(end)}</p></div>
  </div>
 '''
 
 def page_ville(L, v):
     u = UI[L]; fr = L == "fr"; other = u["other"]
-    name = v[0] if fr else v[1]; prov = v[3] if fr else v[4]; cps = ", ".join(v[5]); near = v[6] if fr else v[7]
+    name = v[0] if fr else v[1]; prov = v[3] if fr else v[4]; near = v[6] if fr else v[7]
+    cps = ", ".join(sorted(set(v[5] + [cp for _, cp in LOCALITES.get(v[0], ([],))[0]])))
     slug = ville_slug(L, v)
     if fr:
         title = f"Débouchage {name} 7j/7 – Déboucheur {v[5][0]} | ABS Débouchage"
@@ -1850,9 +1858,9 @@ def page_ville(L, v):
     slide = [("sewer" if v[2] == "wal" else "pipes", name, h1, lead, name)]
     faq = ville_faq(L, v)
     zone_t = (f"À {e(name)} et autour" if fr else f"In {e(name)} en omgeving")
-    zone_p = (f"Nous intervenons à {name} ({cps}) et dans les communes proches : {', '.join(near)}. Au téléphone, vous connaissez l'heure d'arrivée estimée et le prix complet, déplacement compris, avant que le technicien parte. Vous décidez ensuite."
+    zone_p = (f"Nous intervenons à {name} ({cps}) et dans les communes proches : {', '.join(near)}. Au téléphone, vous connaissez l'heure d'arrivée estimée et le prix complet, avant que le technicien parte. Vous décidez ensuite."
               if fr else
-              f"We komen in {name} ({cps}) en de gemeenten in de buurt: {', '.join(near)}. Aan de telefoon ken je het geschatte aankomstuur en de volledige prijs, verplaatsing inbegrepen, voor de technieker vertrekt. Daarna beslis jij.")
+              f"We komen in {name} ({cps}) en de gemeenten in de buurt: {', '.join(near)}. Aan de telefoon ken je het geschatte aankomstuur en de volledige prijs, voor de technieker vertrekt. Daarna beslis jij.")
     how = TX[L]["steps"]
     how_li = "".join(f'<li>{ico(ic)}<span><b>{e(a)}</b> {e(b)}</span></li>' for ic, a, b in how)
     body = hero(L, slide, crumbs=[(u["home"], url(L)), (name, None)], h1=label, cls="sv-hero", big_h1=True, extra=checks) + f"""

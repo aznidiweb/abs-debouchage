@@ -185,6 +185,28 @@ async function fillAll(p, { photos = [] } = {}) {
     ok(errs.length === 0, "aucune erreur JavaScript sur l'accueil");
     await ctx.close(); }
 
+  console.log("Audit 30/12 : urgence, mesure et étape restaurée");
+  { const { ctx, p } = await setup(b, { ready: true, mobile: true });
+    await p.evaluate(() => { window.__g = []; window.gtag = function () { window.__g.push([].slice.call(arguments)); }; window.__cl = []; window.clarity = function () { window.__cl.push([].slice.call(arguments)); }; });
+    await fillAll(p); await p.locator('[data-req] [data-edit="2"]').first().click(); await p.waitForTimeout(300);
+    await p.locator('[data-req] label.rq-urg:has(input[value=urgent])').click(); await next(p);
+    ok(await p.locator('[data-req] [data-callbox] a[href^="tel:"]').isVisible(), "urgent + envoi direct actif → bouton d'appel toujours visible");
+    ok(!(await p.locator('[data-req] [data-callbox] .rq-or').isVisible()), "… sans la phrase WhatsApp");
+    await p.evaluate(() => { const a = document.querySelector('[data-req] [data-callbox] a[href^="tel:"]'); a.addEventListener("click", (e) => e.preventDefault()); a.click(); a.click(); a.click(); });
+    const g = await p.evaluate(() => window.__g.filter((x) => x[1] === "conversion").length); ok(g === 1, "3 touchers sur le numéro = 1 seule conversion (" + g + ")");
+    ok(await p.evaluate(() => window.__cl.some((x) => x[1] === "clic_appel")), "repère Clarity « clic_appel » envoyé");
+    await p.reload({ waitUntil: "domcontentloaded" }); await p.waitForTimeout(900);
+    ok((await p.locator("[data-req] [data-sendlbl]").textContent()).trim() === "Envoyer ma demande", "page rechargée à l'étape 3 → bouton d'envoi direct (pas WhatsApp)");
+    await p.locator('[data-req] [name=tel]').focus(); await p.locator('[data-req] [name=tel]').fill("0470 12 34 5"); await p.locator('[data-req] [name=tel]').blur(); await p.waitForTimeout(300);
+    ok(await p.locator('[data-err=tel].show').isVisible(), "GSM à 9 chiffres refusé avec un message clair");
+    await ctx.close(); }
+  { const { ctx, p } = await setup(b, { ready: false, mobile: true });
+    await fillAll(p); await p.locator('[data-req] [data-edit="2"]').first().click(); await p.waitForTimeout(300);
+    await p.locator('[data-req] label.rq-urg:has(input[value=urgent])').click(); await next(p);
+    await p.locator("[data-req] [data-submit]").click(); await p.waitForTimeout(600);
+    ok(p.__wa.length === 1 && decodeURIComponent(p.__wa[0]).includes("🔴 URGENT"), "WhatsApp : « URGENT » en première ligne");
+    await ctx.close(); }
+
   await b.close();
   console.log(fails ? `\n${fails} échec(s)` : "\nTout est vert.");
   process.exit(fails ? 1 : 0);

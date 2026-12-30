@@ -17,7 +17,7 @@ Ce dépôt est PUBLIC. N'y écrire aucun mot de passe, aucune clé, aucun chiffr
 ## Commandes
 ```
 python3 src/build.py                          # construit public/
-node tests/api.test.mjs                       # attendu : 13 pass, 0 fail
+node tests/api.test.mjs                       # attendu : 14 pass, 0 fail
 python3 -m http.server 8765 -d public         # serveur local pour les tests
 node tests/form.e2e.cjs                       # attendu : « Tout est vert » (demande Playwright)
 SHOW_PRICES=0 python3 src/build.py            # construit sans aucun prix

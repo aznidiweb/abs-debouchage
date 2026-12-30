@@ -553,3 +553,16 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
  .footer.fc .fc-legal{font-size:13px}
  a.more{display:inline-flex;align-items:center;min-height:40px}
 }
+
+/* 30/12/2026 (audit) : accueil, métier et zone visibles sous le titre (c'est le H1) */
+.hero .hp-zone{margin:8px 0 0!important;font-size:clamp(16.5px,4.4vw,21px)!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.01em!important;text-wrap:balance}
+/* textes trop petits sur téléphone et liens trop fins sous le doigt */
+@media (max-width:760px){
+ .rq-card .rq-l{font-size:13px!important}
+ .rq-card .rq-from{font-size:12.5px}
+ .nav-wrap .brand-sub{font-size:12.5px!important}
+ .footer.fc .fc-legal{font-size:13px}
+ a.more{display:inline-flex;align-items:center;min-height:40px}
+}
+@media (max-width:340px){.hero .hp-zone{margin-top:5px!important;font-size:15.5px!important;line-height:1.25!important}.hero.hv-v3 .hp-lead{margin:6px 0!important}}
+.urgc .urgc-call .urgc-l small{color:#fff!important;opacity:1!important}
