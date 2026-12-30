@@ -532,3 +532,6 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 /* 30/12 : page À propos à 4 blocs = 2 x 2 ; texte d'introduction un peu plus petit à 320 px */
 @media (min-width:900px){.blocks:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr!important}}
 @media (max-width:340px){.hero .slide-txt p{font-size:15px!important;line-height:1.35!important}}
+
+/* 30/12 : liens vers les villes dans « En bref » */
+.qa p a{color:#1156c7!important;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

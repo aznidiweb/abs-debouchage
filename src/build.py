@@ -308,7 +308,7 @@ def cookie_bar(L):
     fr = L == "fr"
     txt = ("Nous comptons les appels venus de nos annonces Google. Avec votre accord, un cookie de mesure est utilisé. Rien d'autre."
            if fr else "We tellen de oproepen via onze Google-advertenties. Met je akkoord gebruiken we daarvoor een meetcookie. Niets meer.")
-    more = "En savoir plus" if fr else "Meer info"
+    more = "Politique de confidentialité" if fr else "Privacybeleid"
     yes, no = ("Accepter", "Refuser") if fr else ("Akkoord", "Weigeren")
     cfg = json.dumps({"id": GADS_ID, "call": GADS_CALL, "wa": GADS_WA, "form": GADS_FORM, "phone": GADS_PHONE, "num": PHONE_DISPLAY}, ensure_ascii=False)
     return (f'<script>window.ABS_ADS={cfg}</script>'
@@ -1380,11 +1380,15 @@ TILE_PHOTO = {"wc": "photo-1631048500351-8c0b9c19fa7b", "evier": "photo-16290786
               "fosse": "photo-1697497709686-c433fce09de4", "plomberie": "photo-1542855368-ca6ea825bca2"}
 TILE_POS = {"wc": "35% 60%", "evier": "50% 50%", "douche": "50% 40%", "egout": "50% 50%", "fosse": "50% 50%", "plomberie": "50% 50%"}
 
-def tile_photo(key):
+TILE_ALT = {"wc": ("WC suspendu dans une salle de bain", "Hangtoilet in een badkamer"), "evier": ("Évier de cuisine et son robinet", "Gootsteen met kraan in een keuken"),
+            "douche": ("Pommeau de douche allumé", "Lopende douchekop"), "egout": ("Grille d'égout dans une rue", "Rioolrooster in een straat"),
+            "fosse": ("Plaque ronde d'un regard au sol", "Rond putdeksel in de grond"), "plomberie": ("Robinet de lavabo", "Kraan van een wastafel")}
+
+def tile_photo(key, L="fr"):
     """Vraie photo (Unsplash, licence libre) à la place de l'illustration : plus humain, plus rassurant."""
     u = lambda w: f"https://images.unsplash.com/{TILE_PHOTO[key]}?auto=format&fit=crop&w={w}&h={round(w*.75)}&q=70"
     return (f'<img src="{u(600)}" srcset="{u(400)} 400w, {u(600)} 600w, {u(900)} 900w" '
-            f'sizes="(max-width:760px) 50vw, (max-width:1200px) 25vw, 300px" alt="" width="600" height="450" '
+            f'sizes="(max-width:760px) 50vw, (max-width:1200px) 25vw, 300px" alt="{e(TILE_ALT[key][0 if L == 'fr' else 1])}" width="600" height="450" '
             f'loading="lazy" decoding="async" style="object-position:{TILE_POS[key]}">')
 
 DIAG_PHOTO = dict(TILE_PHOTO)
@@ -1412,7 +1416,7 @@ def cards(L, exclude=None):
     for i, main in enumerate(keys):
         s = svc_by_id(main); t, sym = TILE[main]
         items.append(f'''<li class="reveal" data-d="{i}"><a class="tl" href="{url(L, s["slug"][L])}">
- <span class="tl-art tl-photo" aria-hidden="true">{tile_photo(main)}</span>
+ <span class="tl-art tl-photo" aria-hidden="true">{tile_photo(main, L)}</span>
  <span class="tl-body"><span class="tl-t">{e(t[k])}</span><span class="tl-s">{e(sym[k])}</span></span>
  <span class="tl-go" aria-hidden="true">{ico("arrow")}</span>
 </a></li>''')
@@ -1921,26 +1925,36 @@ def plomberie_side(L):
     li = "".join(f'<li>{ico(i)}<span>{e(t)}</span></li>' for i, t in items)
     return f'''<div class="pl-side"><p class="pl-side-t">{"Ce qu'on fait" if fr else "Wat we doen"}</p><ul>{li}</ul><p class="pl-side-s">{"7j/7 · 6h–21h" if fr else "7/7 · 6–21 u"}</p></div>'''
 
+def link_villes(html_txt, L, seen):
+    """30/12 : le premier nom de ville du texte devient un lien vers sa page (une seule fois par bloc)."""
+    for v in sorted(VILLES, key=lambda x: -len(x[0 if L == "fr" else 1])):
+        n = v[0] if L == "fr" else v[1]
+        if n in seen: continue
+        out, k = re.subn(r"(?<![\w>-])" + re.escape(e(n)) + r"(?![\w<-])", f'<a href="{url(L, ville_slug(L, v))}">{e(n)}</a>', html_txt, count=1)
+        if k: html_txt = out; seen.add(n)
+    return html_txt
+
 def quick_answer(L, s):
     """Réponse directe en tête de page de service (citable par Google et les IA)."""
     fr = L == "fr"; c = s[L]; n = c["name"]
     if fr:
-        zone = "en Wallonie, à Bruxelles et en Flandre" if c.get("lead") else "en Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre"
+        zone = "en Wallonie, à Bruxelles et en Flandre" if c.get("lead") and "Charleroi" in c["intro"] else "en Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre"
         t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, {zone}, tous les jours de 6h à 21h, week-end compris. "
              + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if s["price"] else "Le prix dépend de la situation. ")
              + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : on vous donne le prix et l'heure d'arrivée avant le départ du technicien, et on vient au plus vite.")
         h = "En bref"
     else:
-        t = (f"{BRAND} komt voor: {n[0].lower() + n[1:]}, in Brussel, Vlaanderen en Wallonië, elke dag van 6 tot 21 uur, ook in het weekend. "
+        t = (f"{BRAND} komt voor: {n[0].lower() + n[1:]}, in Brussel, Vlaanderen (Antwerpen, Gent, Brugge, Leuven, Mechelen, Hasselt, Kortrijk…) en Wallonië, elke dag van 6 tot 21 uur, ook in het weekend. "
              + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). " if s["price"] else "De prijs hangt af van de situatie. ")
              + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de prijs en het aankomstuur voor de technieker vertrekt, en we komen zo snel mogelijk.")
         h = "In het kort"
     upd = "Page mise à jour en décembre 2026." if fr else "Pagina bijgewerkt in december 2026."
     # 17/12 : quand le haut de page a une phrase courte (« lead »), le texte complet passe ici
-    intro = f'<p>{e(c["intro"])}</p>' if c.get("lead") else ""
+    seen = set()
+    intro = f'<p>{link_villes(e(c["intro"]), L, seen)}</p>' if c.get("lead") else ""
     firm = (f"Entreprise belge enregistrée : {LEGAL_NAME}, TVA {VAT}. Facture avec TVA, paiement par Bancontact ou en cash, intervention garantie 6 mois."
             if fr else f"Ingeschreven Belgisch bedrijf: {LEGAL_NAME}, btw {VAT}. Factuur met btw, betalen met Bancontact of cash, 6 maanden garantie op de interventie.")
-    return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2>{intro}<p>{e(t)}</p><p class="qa-firm">{e(firm)}</p><p class="qa-up">{upd}</p></div></div></section>'
+    return f'<section class="section-sm qa-sec"><div class="wrap"><div class="qa reveal"><h2>{h}</h2>{intro}<p>{link_villes(e(t), L, seen)}</p><p class="qa-firm">{e(firm)}</p><p class="qa-up">{upd}</p></div></div></section>'
 
 def page_service(L, s):
     u = UI[L]; c = s[L]; other = u["other"]
