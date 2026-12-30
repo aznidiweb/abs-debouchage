@@ -82,6 +82,10 @@ test("Téléphones belges et internationaux acceptés, e-mail facultatif", () =>
   for (const t of ["0470 12 34 56", "02/123.45.67", "+32 470 12 34 56", "0032470123456", "+33 6 12 34 56 78"]) assert.deepEqual(validate(form({ tel: t })).errors, [], t);
   assert.deepEqual(validate(form({ mail: "" })).errors, []);
 });
+test("Numéros incomplets refusés, écriture +32 (0) acceptée", () => {
+  for (const t of ["0470 12 34 5", "+32 470 12 34 5", "+32 470 12 34 567", "0484 72 47 2"]) assert.ok(validate(form({ tel: t })).errors.includes("tel"), t);
+  for (const t of ["+32 (0)470 12 34 56", "04 221 12 34", "+32 4 221 12 34", "065 12 34 56", "06 12 34 56 78"]) assert.deepEqual(validate(form({ tel: t })).errors, [], t);
+});
 test("Région déduite du code postal", () => {
   assert.equal(region("1000"), "Bruxelles"); assert.equal(region("1300"), "Wallonie"); assert.equal(region("4000"), "Wallonie");
   assert.equal(region("2000"), "Flandre"); assert.equal(region("9000"), "Flandre"); assert.equal(region("1500"), "Flandre");

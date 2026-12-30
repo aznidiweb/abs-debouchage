@@ -113,63 +113,6 @@ def btn_call(L, cls="btn-lg", label=None):
 def btn_wa(L, cls="btn-lg", href="#devis", label=None):
     return f'<a class="btn btn-wa {cls}" href="{href}">{ico("wa")}<span>{label or UI[L]["wa_quote"]}</span></a>'
 
-def header(L, alt_url, current=""):
-    u = UI[L]
-    items = "".join(
-        f'<a href="{url(L, s["slug"][L])}"><span class="tile tile-blue">{ico(s["icon"])}</span><span>{e(s[L]["name"])}</span></a>'
-        for s in SERVICES)
-    # 20/12 : interrupteur FR/NL (il s'écrase quand on appuie, puis bascule) ; sans script, c'est un lien normal
-    lang_sw = (f'<a class="lang-sw" href="{alt_url}" hreflang="{u["other"]}" lang="{u["other"]}" data-lsw aria-label="{"Nederlandse versie" if L == "fr" else "Version française"}"><span class="ls-t" aria-hidden="true"></span><span class="ls-a{" on" if L == "fr" else ""}">FR</span><span class="ls-b{" on" if L == "nl" else ""}">NL</span></a>')
-    hs_ph = "Votre commune ?" if L == "fr" else "Uw gemeente?"
-    hsearch = (f'<div class="hsearch" data-hsearch data-home="{url(L)}"><div class="hs-box">'
-               f'<button type="button" class="hs-ico" aria-label="{"Vérifier ma commune" if L == "fr" else "Mijn gemeente controleren"}" aria-expanded="false"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="7.5"/></svg></button>'
-               f'<span class="hs-handle" aria-hidden="true"></span>'
-               f'<form class="hs-form" role="search"><input type="search" name="q" placeholder="{hs_ph}" aria-label="{hs_ph}" enterkeyhint="go" autocomplete="address-level2"></form>'
-               f'<button type="button" class="hs-x" aria-label="{"Fermer" if L == "fr" else "Sluiten"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
-               f'</div></div>')
-    def cur(k): return ' aria-current="page"' if current == k else ""
-    return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<div class="topbar"><div class="wrap">
- <div class="live"><span class="pulse" aria-hidden="true"></span><span class="hide-sm">{e(u["top"])}</span><span class="show-sm">{"7j/7 · 6h–21h" if L=="fr" else "7/7 · 6–21 uur"}</span><b class="hide-sm">· {PHONE_DISPLAY}</b></div>
- <nav class="lang" aria-label="Langue / Taal">{lang_sw}</nav>
-</div></div>
-<header class="header"><div class="wrap">
- <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS Débouchage</span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
- <nav class="nav" id="nav" aria-label="Navigation">
-  <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>
-  <a href="{url(L)}#zones">{u["nav_zones"]}</a>
-  <a href="{url(L, u["about_slug"])}"{cur("about")}>{u["nav_about"]}</a>
-  <a href="{url(L, u["contact_slug"])}"{cur("contact")}>{u["nav_contact"]}</a>
-  <a class="lang-m" href="{alt_url}" hreflang="{u["other"]}">{"Nederlands" if L=="fr" else "Français"}</a>
- </nav>
- <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
- <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
-</div></header>'''
-
-def footer(L):
-    u = UI[L]
-    svc_links = "".join(f'<li><a href="{url(L, s["slug"][L])}">{e(s[L]["name"])}</a></li>' for s in SERVICES[:6])
-    svc_links2 = "".join(f'<li><a href="{url(L, s["slug"][L])}">{e(s[L]["name"])}</a></li>' for s in SERVICES[6:])
-    return f'''<footer class="footer"><div class="wrap">
- <div class="footer-grid">
-  <div>
-   <a class="brand" href="{url(L)}">{LOGO}<span><span class="brand-name">ABS Débouchage</span><span class="brand-sub">{e(u["brand_sub"])}</span></span></a>
-   <p>{e(u["foot_about"])}</p>
-   <a class="phone" href="tel:{PHONE_TEL}">{ico("phone")}{PHONE_DISPLAY}</a>
-  </div>
-  <div><h2 class="fh">{u["foot_services"]}</h2><ul>{svc_links}</ul></div>
-  <div><h4>&nbsp;</h4><ul>{svc_links2}<li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li></ul></div>
-  <div><h2 class="fh">{u["foot_info"]}</h2><ul>
-   <li>{u["foot_hours"]}</li>
-   <li>{LEGAL_NAME}</li>
-   <li>{STREET}, {POSTCODE} {CITY[L]}</li>
-   <li>{u["vat"]} : {VAT}</li>
-   <li>{u["insured"]}</li>
-  </ul></div>
- </div>
- <div class="legal"><span>© {datetime.date.today().year} {BRAND} · {u["rights"]} · {TX[L]["photo_credit"]}</span><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></div>
-</div></footer>
-<div class="mbar">{btn_call(L, "", u["call"])}{btn_wa(L, "", "#devis", "WhatsApp")}</div>'''
 
 def quote_form(L, preselect=None, compact=False):
     u = UI[L]
@@ -198,35 +141,6 @@ def quote_form(L, preselect=None, compact=False):
  <p class="note">{u["note"]}</p>
 </form>'''
 
-def faq_html(items):
-    return '<div class="faq">' + "".join(
-        f'<details class="reveal"><summary>{e(q)}{ico("plus")}</summary><p>{e(a)}</p></details>' for q, a in items) + '</div>'
-
-def faq_schema(items):
-    return {"@context": "https://schema.org", "@type": "FAQPage",
-            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
-
-def business_schema(L):
-    return {
-        "@context": "https://schema.org", "@type": ["LocalBusiness", "Plumber", "EmergencyService"], "@id": SITE_URL + "/#business",
-        "name": BRAND, "alternateName": ["AbsDebouchage", "ABS Debouchage", "absdebouchage.be"], "url": SITE_URL + "/", "telephone": PHONE_TEL, "email": EMAIL, "sameAs": [u_ for k_, n_, u_ in SOCIAL if u_] + [GBP_MAPS_URL], "hasMap": GBP_MAPS_URL,
-        "vatID": VAT_RAW, "image": SITE_URL + "/assets/og.png", "logo": SITE_URL + "/assets/logo.png",
-        "priceRange": "€€", "currenciesAccepted": "EUR",
-        "legalName": LEGAL_NAME,
-        "address": {"@type": "PostalAddress", "streetAddress": STREET, "postalCode": POSTCODE, "addressLocality": CITY[L], "addressRegion": "Bruxelles-Capitale" if L=="fr" else "Brussels Hoofdstedelijk Gewest", "addressCountry": "BE"},
-        "openingHoursSpecification": [{"@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "06:00", "closes": "21:00"}],
-        "areaServed": [{"@type": "Country", "name": "Belgique" if L=="fr" else "België"}] + [{"@type": "City", "name": c[0] if L == "fr" else c[1]} for c in COMMUNES] + [{"@type": "AdministrativeArea", "name": n[0] if L == "fr" else n[1]} for n in (("Bruxelles-Capitale", "Brussels Hoofdstedelijk Gewest"), ("Wallonie", "Wallonië"), ("Flandre", "Vlaanderen"))],
-        "knowsLanguage": ["fr", "nl"],
-        "slogan": "Débouchage 7j/7 de 6h à 21h à Bruxelles, en Wallonie et en Flandre" if L == "fr" else "Ontstopping 7/7 van 6 tot 21 uur in Brussel, Vlaanderen en Wallonië",
-        "knowsAbout": [s[L]["name"] for s in SERVICES],
-        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Services" if L == "fr" else "Diensten",
-            "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": s[L]["name"], "url": abs_url(L, s["slug"][L])}} for s in SERVICES]},
-    }
-
-def crumbs_schema(items):
-    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
-            "itemListElement": [{"@type": "ListItem", "position": i+1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
 
 URG = {
  "fr": {"btn": "Ça déborde ? Les 3 gestes à faire maintenant", "title": "Ça déborde ? Faites ces 3 gestes",
@@ -248,20 +162,6 @@ URG_ART = {
  "nochem": '<svg viewBox="0 0 48 48" aria-hidden="true"><g class="ua-bottle"><rect x="17" y="6" width="14" height="6" rx="2" fill="#64748b"/><path d="M15 14h18v26a4 4 0 0 1-4 4H19a4 4 0 0 1-4-4z" fill="#a3e635"/><rect x="18" y="24" width="12" height="9" rx="2" fill="#fff" opacity=".85"/></g><circle cx="35" cy="35" r="10" fill="#b91c1c"/><path d="M31 31l8 8M39 31l-8 8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
 }
 
-def urg_btn(L):
-    return f'<button type="button" class="urg-btn" data-urg>{ico("alert")}<span>{URG[L]["btn"]}</span>{ico("chevr")}</button>'
-
-def urg_dialog(L):
-    T = URG[L]
-    steps = "".join(f'<li style="--i:{i}"><span class="urg-art">{URG_ART[k]}</span><span class="urg-n">{i+1}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>'
-                    for i, (k, a, b) in enumerate(T["steps"]))
-    return f'''<dialog class="urg" id="urgence" aria-labelledby="urg-t">
- <button type="button" class="urg-x" data-urg-close aria-label="{T["close"]}">{ico("plus")}</button>
- <span class="urg-k">{ico("alert")}{"Urgence" if L=="fr" else "Noodgeval"}</span>
- <h2 id="urg-t">{T["title"]}</h2><p class="urg-lead">{T["lead"]}</p>
- <ol class="urg-steps">{steps}</ol>
- <div class="urg-cta">{btn_call(L, "btn-lg btn-block", T["call"] + " · " + PHONE_DISPLAY)}</div>
-</dialog>'''
 
 def gads_phone():
     """Appels depuis le site : pour un visiteur venu d'une annonce, Google remplace le numéro affiché
@@ -317,65 +217,6 @@ def cookie_bar(L):
             f'<div class="ck-btns"><button type="button" class="btn ck-no" data-ck="0">{no}</button>'
             f'<button type="button" class="btn ck-ok" data-ck="1">{yes}</button></div></div>')
 
-def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex=False):
-    other = UI[L]["other"]
-    canon = abs_url(L, page)
-    alt = abs_url(other, alt_page)
-    fr_url = canon if L == "fr" else alt
-    nl_url = canon if L == "nl" else alt
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
-    robots = '<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'
-    hl = "" if noindex else (f'<link rel="alternate" hreflang="fr-BE" href="{fr_url}">\n<link rel="alternate" hreflang="nl-BE" href="{nl_url}">\n'
-                             f'<link rel="alternate" hreflang="x-default" href="{fr_url}">')
-    if 'id="diagnostic"' not in body:
-        body = body.replace('href="#diagnostic"', f'href="{url(L, "")}#diagnostic"')
-    foot = footer(L)
-    if 'id="diagnostic"' not in body:
-        foot = foot.replace('href="#diagnostic"', f'href="{url(L, "")}#diagnostic"')
-    return f'''<!doctype html>
-<html lang="{L}-BE">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
-{robots}
-<link rel="canonical" href="{canon}">
-{hl}
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{BRAND}">
-<meta property="og:locale" content="{"fr_BE" if L=="fr" else "nl_BE"}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(desc)}">
-<meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE_URL}/assets/og{"" if L=="fr" else "-nl"}.png?v=4">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{"ABS Débouchage, débouchage et plomberie 7j/7 de 6h à 21h, partout en Belgique · 0484 72 47 24" if L=="fr" else "ABS Débouchage, ontstopping en loodgieterij 7/7 van 6 tot 21 uur, in heel België · 0484 72 47 24"}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1726">
-<meta name="format-detection" content="telephone=no">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{'<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=480&amp;q=60 480w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=720&amp;q=60 720w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=960&amp;q=60 960w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1280&amp;q=60 1280w, https://images.unsplash.com/photo-1738918941142-00fe2cbe3c0d?auto=format&amp;fit=crop&amp;w=1920&amp;q=60 1920w" imagesizes="100vw" fetchpriority="high">' if page == "" else ""}
-<link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
-<script>document.documentElement.classList.add("js")</script>{gads_head()}
-{ld}
-</head>
-<body>
-{header(L, url(other, alt_page), current)}
-<main id="main">
-{body}
-</main>
-{foot}
-{urg_dialog(L)}
-{cookie_bar(L)}
-<script src="/assets/app.js?v={VERSION}" defer></script>
-<script src="/assets/fx.js?v={VERSION}" defer></script>
-</body>
-</html>'''
-
-
 
 # ================================================================ STYLE « SOLARIS » ADAPTÉ À ABS
 LOGO = '''<svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1156c7"/><path d="M24 9.5c5.6 6.6 9.4 11.8 9.4 17a9.4 9.4 0 0 1-18.8 0c0-5.2 3.8-10.4 9.4-17z" fill="#fff"/><path d="M19.6 27.4a4.7 4.7 0 0 0 4.6 4.4" stroke="#1156c7" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>'''
@@ -397,13 +238,6 @@ PHOTOS = {
 SVC_PHOTO = {"wc": "wc", "sanibroyeur": "wallwork", "evier": "sink", "lavabo": "siphon", "douche": "bathroom",
              "baignoire": "bath", "cuisine": "pipes", "egout": "sewer", "fosse": "sewer", "siphon": "floordrain", "camera": "pipecam", "plomberie": "pipes"}
 
-def photo_url(key, w=960, h=None):
-    return f"https://images.unsplash.com/{PHOTOS[key][0]}?auto=format&fit=crop&w={w}{f'&h={h}' if h else ''}&q=62"
-
-def img(key, L, eager=False, sizes="(max-width: 960px) 100vw, 600px", widths=(480, 800, 1200, 1600)):
-    src = ", ".join(f"{photo_url(key, w)} {w}w" for w in widths)
-    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    return f'<img src="{photo_url(key, 1200)}" srcset="{src}" sizes="{sizes}" alt="{e(PHOTOS[key][1][L])}" width="1200" height="800" {load} decoding="async">'
 
 TX = {
  "fr": {
@@ -454,62 +288,6 @@ TX = {
  },
 }
 
-def chip(t):
-    return f'<span class="chip"><i></i>{t}</span>'
-
-def sh(c, title, lead=None, center=False):
-    return f'<div class="sh{" center" if center else ""} reveal"><h2>{title}</h2>{f"<p>{lead}</p>" if lead else ""}</div>'
-
-def header(L, alt_url, current=""):
-    u = UI[L]
-    def _it(s):
-        return f'<a href="{url(L, s["slug"][L])}">{ico(s["icon"])}<span>{e(s[L]["name"])}</span></a>'
-    items = (f'<span class="dd-h">{"Débouchage" if L == "fr" else "Ontstopping"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] != "plomberie") +
-             f'<span class="dd-h">{"Plomberie" if L == "fr" else "Loodgieterij"}</span>' + "".join(_it(s) for s in SERVICES if s["id"] == "plomberie"))
-    # 20/12 : interrupteur FR/NL (il s'écrase quand on appuie, puis bascule) ; sans script, c'est un lien normal
-    lang_sw = (f'<a class="lang-sw" href="{alt_url}" hreflang="{u["other"]}" lang="{u["other"]}" data-lsw aria-label="{"Nederlandse versie" if L == "fr" else "Version française"}"><span class="ls-t" aria-hidden="true"></span><span class="ls-a{" on" if L == "fr" else ""}">FR</span><span class="ls-b{" on" if L == "nl" else ""}">NL</span></a>')
-    hs_ph = "Votre commune ?" if L == "fr" else "Uw gemeente?"
-    hsearch = (f'<div class="hsearch" data-hsearch data-home="{url(L)}"><div class="hs-box">'
-               f'<button type="button" class="hs-ico" aria-label="{"Vérifier ma commune" if L == "fr" else "Mijn gemeente controleren"}" aria-expanded="false"><svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="20" cy="20" r="7.5"/></svg></button>'
-               f'<span class="hs-handle" aria-hidden="true"></span>'
-               f'<form class="hs-form" role="search"><input type="search" name="q" placeholder="{hs_ph}" aria-label="{hs_ph}" enterkeyhint="go" autocomplete="address-level2"></form>'
-               f'<button type="button" class="hs-x" aria-label="{"Fermer" if L == "fr" else "Sluiten"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>'
-               f'</div></div>')
-    def cur(k): return ' aria-current="page"' if current == k else ""
-    solid = " nav-solid" if current == "solid" else ""
-    return f'''<a class="skip" href="#main">{"Aller au contenu" if L=="fr" else "Naar de inhoud"}</a>
-<header class="nav-wrap on-light{solid}"><div class="wrap"><div class="navbar">
- <a class="brand" href="{url(L)}" aria-label="{BRAND} – {u["home"]}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{"&amp; Plomberie · 7j/7" if L=="fr" else "&amp; Loodgieterij · 7/7"}</span></span></a>
- <nav class="nav" id="nav" aria-label="Navigation">
-  <div class="dd"><button type="button" aria-expanded="false" aria-haspopup="true">{u["nav_services"]} {ico("chev")}</button><div class="dd-menu">{items}</div></div>
-  <a class="hide-md" href="{url(L)}#zones">{u["nav_zones"]}</a>
-  <a class="hide-md" href="{url(L, u["about_slug"])}"{cur("about")}>{u["nav_about"]}</a>
-  <a href="{url(L, u["contact_slug"])}"{cur("contact")}>{u["nav_contact"]}</a>
-  <a class="lang-m" href="{alt_url}" hreflang="{u["other"]}">{"Nederlands" if L=="fr" else "Français"}</a>
- </nav>
- <div class="lang" role="group" aria-label="Langue / Taal">{lang_sw}</div>
- {hsearch}
- <a class="btn btn-call head-call" href="tel:{PHONE_TEL}" aria-label="{u["call"]} {PHONE_DISPLAY}">{ico("phone")}<span>{PHONE_DISPLAY}</span></a>
- <button class="burger" type="button" aria-label="{u["menu"]}" aria-controls="nav" aria-expanded="false">{ico("menu")}</button>
-</div></div></header>'''
-
-def footer(L):
-    """Pied de page compact : tous les liens restent présents (référencement), sur moins de place."""
-    u = UI[L]; fr = L == "fr"
-    svc = "".join(f'<li><a href="{url(L, s["slug"][L])}">{e(s[L]["name"])}</a></li>' for s in SERVICES)
-    return f'''<footer class="footer fc"><div class="wrap">
- <div class="fc-top">
-  <a class="brand" href="{url(L)}">{LOGO}<span><span class="brand-name">ABS <b>Débouchage</b></span><span class="brand-sub">{e(u["brand_sub"])}</span></span></a>
-  <p class="fc-contact fc-c2">{u["foot_hours"]} · <a href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
-  <p class="fc-social"><a class="fc-gbp" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {"Avis Google" if fr else "Google-reviews"}</span></a>{"".join(f'<a href="{u_}" target="_blank" rel="noopener" aria-label="{n_} ABS Débouchage">{ico(k_)}</a>' for k_, n_, u_ in SOCIAL if u_)}</p>
- </div>
- <nav class="fc-svc" aria-label="{u["foot_services"]}"><details class="fc-dt" open><summary><h2 class="fh">{u["foot_services"]}</h2>{ico("chev")}</summary><ul>{svc}</ul></details></nav>
- <div class="fc-bottom">
-  <p class="fc-legal">© {datetime.date.today().year} {BRAND} · {LEGAL_NAME} · {STREET}, {POSTCODE} {CITY[L]} · {u["vat"]} {VAT}</p>
-  <ul class="fc-links"><li><a href="{url(L, u["about_slug"])}">{u["nav_about"]}</a></li><li><a href="{url(L, u["contact_slug"])}">{u["nav_contact"]}</a></li><li><a href="{url(L, u["legal_slug"])}">{u["legal"]}</a></li><li><a href="{url(L, u["privacy_slug"])}">{u["privacy"]}</a></li></ul>
- </div>
-</div></footer>
-<div class="mbar">{btn_call(L, "", u["call"])}<a class="btn btn-wa" href="#diagnostic">{ico("wa")}<span>{"Diagnostic" if fr else "Diagnose"}</span></a></div>'''
 
 # ---------------------------------------------------------------- héros diaporama
 def hero_trust(L):
@@ -523,93 +301,8 @@ def hero_trust(L):
     return (f'<p class="hero-promise">{ico("check")}<b>{e(promise)}</b></p>'
             + '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>')
 
-def hero(L, slides, crumbs=None, extra="", h1=None, cls="", big_h1=False, side=""):
-    """slides : liste de (photo, kicker, titre_html, texte, libellé_barre)"""
-    u = UI[L]; t = TX[L]
-    imgs = "".join(f'<div class="slide{" on" if i==0 else ""}">{img(p, L, eager=(i==0), sizes="100vw", widths=(800, 1280, 1920, 2400))}</div>' for i, (p, *_ ) in enumerate(slides))
-    if big_h1:
-        txts = "".join(f'<div class="on"><h1 class="t">{ti}</h1><p>{e(tx)}</p></div>' for (_, k, ti, tx, _l) in slides)
-    else:
-        txts = "".join(f'<div class="{"on" if i==0 else ""}"><span class="k">{k}</span><span class="t">{ti}</span><p>{e(tx)}</p></div>' for i, (_, k, ti, tx, _l) in enumerate(slides))
-    prog = ""
-    if len(slides) > 1:
-        prog = '<ol class="prog">' + "".join(f'<li><button type="button"{" class=on" if i==0 else ""} aria-label="{e(lb)}"><span class="bar"><i></i></span>{e(lb)}</button></li>' for i, (*_, lb) in enumerate(slides)) + '</ol>'
-    cr = ""
-    if crumbs:
-        cr = '<ol class="crumbs">' + "".join((f'<li><a href="{h}">{e(n)}</a></li>' if h else f'<li aria-current="page">{e(n)}</li>') for n, h in crumbs) + '</ol>'
-    a1, a2 = t["avail"]
-    return f'''<section class="hero {cls}"{" data-slider" if len(slides)>1 else ""}>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
- <div class="slides">{imgs}</div>
- <div class="wrap hero-inner">
-  {'<div class="hero-split"><div class="hero-main">' if side else ""}{cr}
-  {"" if big_h1 else f'<h1 class="hlabel"><span class="pulse"></span>{h1 or t["h1"]}</h1>'}
-  <div class="slide-txt">{txts}</div>
-  {extra}
-  {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
-  {('</div><div class="hero-side">' + side + '</div></div>') if side else ""}
-  <div class="hero-foot">{('<div class="prog-wrap">' + prog + '<button type="button" class="pause" aria-pressed="false" aria-label="' + ("Mettre le diaporama en pause" if L=="fr" else "Diavoorstelling pauzeren") + '">' + ico("pause") + '</button></div>') if prog else "<span></span>"}</div>
- </div>
-</section>'''
-
-
-def hero_home(L):
-    """Héros de l'accueil : accroche + canalisation animée qui se débouche."""
-    u = UI[L]; t = TX[L]
-    if L == "fr":
-        title = "Ça bloque&nbsp;? <em>On fait sauter le bouchon.</em>"
-        lead = "Un technicien chez vous, <b>7j/7</b>, de 6h à 21h.<br>Vous connaissez <b>le prix avant</b> qu'on commence."
-        pipe = {"states": ["Bouchon détecté", "Furet électrique en action", "Haute pression", "Débouché · ça s’écoule"], "watch": "Voir le débouchage", "pause": "Mettre l’animation en pause", "play": "Relancer l’animation", "sewer": "Égout →"}
-        aria = "Animation : une canalisation bouchée est débouchée par un furet électrique et la haute pression, puis l’eau s’écoule vers l’égout."
-        lab, rep = "Vue en coupe", "Rejouer"
-    else:
-        title = "Zit het vast? <em>Wij krijgen het weer vrij.</em>"
-        lead = "Een technieker bij je, <b>7/7</b>, van 6 tot 21 uur.<br>Je kent <b>de prijs vooraf</b>, voor we beginnen."
-        pipe = {"states": ["Verstopping gevonden", "Elektrische veer aan het werk", "Hogedruk", "Ontstopt · het loopt weer"], "watch": "Bekijk de ontstopping", "pause": "Animatie pauzeren", "play": "Animatie afspelen", "sewer": "Riool →"}
-        aria = "Animatie: een verstopte leiding wordt ontstopt met een elektrische veer en hogedruk, daarna loopt het water weg."
-        lab, rep = "Doorsnede", "Opnieuw"
-    checks = "".join(f'<li>{ico("check")}{e(c)}</li>' for c in u["chk"])
-    checks_ul = f'<ul class="hp-checks">{checks}</ul>' if checks else ""
-    a1, a2 = t["avail"]
-    return f'''<section class="hero hero-pipe hero-video">
- <div class="hv-media hv-photo" aria-hidden="true">
-  <picture><source type="image/avif" srcset="/assets/video/hero-v2-480.avif 480w, /assets/video/hero-v2-800.avif 800w, /assets/video/hero-v2-941.avif 941w, /assets/video/hero-v2-1400.avif 1400w" sizes="(max-width:960px) 100vw, min(52vw, 760px)"><source type="image/webp" srcset="/assets/video/hero-v2-480.webp 480w, /assets/video/hero-v2-800.webp 800w, /assets/video/hero-v2-941.webp 941w, /assets/video/hero-v2-1400.webp 1400w" sizes="(max-width:960px) 100vw, min(52vw, 760px)"><img class="hp-photo" src="/assets/video/hero-v2.jpg" alt="" width="941" height="1672" fetchpriority="high" decoding="async"></picture>
- </div>
- <div class="hp-shade" aria-hidden="true"></div>
- <a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a>
- {hero_3d(L)}
- <div class="wrap hero-inner hv-inner">
-  <div class="hp-copy">
-   <h1 class="sr">{t["h1"]}</h1>
-   
-   <p class="hp-title">{title}</p>
-   <p class="hp-lead">{lead}</p>
-   {hero_trust(L)}<div class="cta-row">{btn_call(L, "btn-lg", u["call"] + " · " + PHONE_DISPLAY)}<a class="btn btn-glass btn-lg" href="#diagnostic">{DIAG_UI[L]["label"]}{ico("arrow")}</a></div>{urg_btn(L)}
-   {checks_ul}
-  </div>
- </div>
-</section>'''
 
 # ---------------------------------------------------------------- blocs
-def intro_section(L, photo="valves"):
-    t = TX[L]
-    feats = "".join(f'<li><span class="ic">{ico(i)}</span><div><h3>{e(a)}</h3><p>{e(b)}</p></div></li>' for i, a, b in t["feat"])
-    stats = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in t["stats"])
-    h1, h2, h3 = t["hq"]
-    return f'''<section class="section intro-sec"><div class="wrap intro">
- <div class="reveal">
-  {sh(t["intro_chip"], t["intro_title"], t["intro_lead"])}
-  <ul class="feat">{feats}</ul>
-  {btn_call(L, "btn-lg", UI[L]["call_now"])}
- </div>
- <div class="hq reveal" data-d="2">
-  <div class="hq-ph">{house_svg(L)}</div>
-  <div class="hq-body">
-   <div class="hq-top"><div><small>{h1}</small><b>{h2}</b></div><span class="badge-ok"><span class="pulse"></span>{h3}</span></div>
-   <div class="stats">{stats}</div>
-  </div>
- </div>
-</div></section>'''
 
 GROUPS = [  # (service principal = lien + animation, autres services de la famille)
  ("wc", ["sanibroyeur"], {"fr": "WC & sanibroyeur", "nl": "Wc & sanibroyeur"},
@@ -622,18 +315,6 @@ GROUPS = [  # (service principal = lien + animation, autres services de la famil
   {"fr": "Refoulement en cave, vidange de fosse, hydrocurage, caméra HD.", "nl": "Terugslag in de kelder, put ledigen, hogedruk, HD-camera."}),
 ]
 
-def cards(L, exclude=None):
-    """4 familles de services (moins de choix) ; chaque famille mène à sa page principale."""
-    items = []
-    for i, (main, others, title, desc) in enumerate(GROUPS):
-        s = svc_by_id(main)
-        links = " · ".join(f'<span>{e(svc_by_id(o)[L]["name"])}</span>' for o in others)
-        items.append(f'''<li class="reveal" data-d="{i%2}"><a class="sv sv-land" href="{url(L, s["slug"][L])}">
- <span class="sv-anim sc-mini" data-mini>{scene_mini(L, main, f"g{i}")}<span class="sv-ic" aria-hidden="true">{ico(s["icon"])}</span></span>
- <span class="sv-body"><span class="sv-t">{e(title[L])}</span><span class="sv-d">{e(desc[L])}</span><span class="sv-m">7/7</span></span>
- <span class="sv-go" aria-hidden="true">{ico("arrow")}</span>
-</a></li>''')
-    return f'<ul class="svc-grid land g-4">{"".join(items)}</ul>'
 
 PIPE_FX = ('<div class="spw" aria-hidden="true">'
            '<div class="spw-run"><i class="spw-water"></i></div>'
@@ -646,9 +327,6 @@ PIPE_FX = ('<div class="spw" aria-hidden="true">'
            '<i class="spw-fall"></i><i class="spw-drop d1"></i><i class="spw-drop d2"></i>'
            '<span class="spw-drain"><i class="r1"></i><i class="r2"></i></span></div>')
 
-def steps_html(items):
-    """Liste d'étapes reliées par un tuyau ; l'eau finit dans une grille d'égout."""
-    return f'<div class="steps-wrap">{PIPE_FX}<ol class="steps">{items}</ol></div>'
 
 TOOLS = {
  "fr": {"kick": "Notre matériel", "title": "Le bon outil <em>pour chaque bouchon.</em>",
@@ -677,66 +355,6 @@ TOOL_ART = {
 <circle cx="146" cy="20" r="5" fill="#ef4444" class="ta-rec"/></svg>''',
 }
 
-def tools_section(L):
-    T = TOOLS[L]
-    cards = "".join(f'''<li class="tool reveal" data-d="{i}"><div class="tool-art">{TOOL_ART[k]}</div><span class="tool-tag">{e(tag)}</span><h3>{e(n)}</h3><p>{e(d)}</p></li>'''
-                    for i, (k, n, tag, d) in enumerate(T["items"]))
-    return f'''<section class="section tools-sec" id="materiel"><div class="wrap">
- {sh(T["kick"], T["title"], T["lead"])}
- <ul class="tools">{cards}</ul>
-</div></section>'''
-
-def steps_section(L, cls="soft"):
-    t = TX[L]
-    st = "".join(f'<li class="reveal" data-d="{i}"><span class="num">{ico(ic)}</span><h3>{e(a)}</h3><p>{e(b)}</p></li>' for i, (ic, a, b) in enumerate(t["steps"]))
-    return f'<section class="section {cls}"><div class="wrap">{sh(t["steps_chip"], t["steps_title"], center=True)}{steps_html(st)}</div></section>'
-
-def diagnostic(L, pre=None, photo="pipecam"):
-    U = DIAG_UI[L]; u = UI[L]; t = TX[L]
-    svc = {}
-    for s in SERVICES:
-        tip = s[L]["tip"]
-        for pfx in ("En attendant le technicien : ", "In afwachting van de technieker: ", "En attendant : ", "In afwachting: "):
-            if tip.startswith(pfx): tip = tip[len(pfx):]
-        svc[s["id"]] = {"name": s[L]["name"], "price": s["price"], "tip": tip[0].upper() + tip[1:],
-                        "sits": [[a, (b if L == "fr" else c)] for a, b, c in DIAG[s["id"]]]}
-    svc["autre"] = {"name": U["other"], "price": None, "tip": None, "sits": [[a, (b if L == "fr" else c)] for a, b, c in DIAG["autre"]]}
-    ui = {k: U[k] for k in ("step", "sev", "price", "price_q", "wait", "wait_generic", "wa")}
-    ui.update({"from": u["from"], "chev": ico("chevr"), "icons": {"urgent": ico("alert"), "today": ico("clock"), "plan": ico("check")}})
-    data = {"svc": svc, "ui": ui, "num": WHATSAPP, "pre": pre}
-    order = ["wc", "evier", "douche", "egout", "plomberie", "autre"]
-    short = {"wc": ("WC", "Wc"), "evier": ("Évier, lavabo, cuisine", "Gootsteen, lavabo, keuken"), "douche": ("Douche, bain", "Douche, bad"), "egout": ("Égout, cave", "Riool, kelder"), "plomberie": ("Plomberie, fuite", "Loodgieter, lek")}
-    opts = "".join(f'<button type="button" class="d-opt" data-svc="{i}" aria-pressed="false">{ico(svc_by_id(i)["icon"] if i != "autre" else "help")}<span>{e(short[i][0 if L == "fr" else 1] if i in short else svc[i]["name"])}{f'<small class="d-from">{u["from"]} {svc[i]["price"]} €</small>' if svc[i].get("price") else ""}</span></button>' for i in order)
-    uid = f"dg-{L}-{pre or 'x'}"
-    pros = "".join(f'<li>{ico("check")}{e(p)}</li>' for p in U["pros"])
-    return f'''<section class="section dark diag-sec on-dark" id="diagnostic">
- <div class="bgimg" aria-hidden="true">{img(photo, L, sizes="100vw", widths=(800, 1600))}</div>
- <div class="diag-rain" aria-hidden="true"><i style="left:4%;--h:18px;--d:2.6s;--l:0s"></i><i style="left:11%;--h:26px;--d:3.4s;--l:1.2s"></i><i style="left:19%;--h:14px;--d:2.2s;--l:0.4s"></i><i style="left:27%;--h:22px;--d:3.0s;--l:2.0s"></i><i style="left:36%;--h:16px;--d:2.5s;--l:0.9s"></i><i style="left:44%;--h:28px;--d:3.6s;--l:2.6s"></i><i style="left:52%;--h:18px;--d:2.8s;--l:0.2s"></i><i style="left:61%;--h:24px;--d:3.2s;--l:1.6s"></i><i style="left:69%;--h:14px;--d:2.3s;--l:2.9s"></i><i style="left:77%;--h:20px;--d:2.9s;--l:0.7s"></i><i style="left:85%;--h:26px;--d:3.5s;--l:2.2s"></i><i style="left:93%;--h:16px;--d:2.4s;--l:1.1s"></i><i style="left:48%;--h:12px;--d:2.0s;--l:3.1s"></i><i style="left:15%;--h:12px;--d:2.1s;--l:3.4s"></i></div>
- <div class="wrap diag-wrap">
-  <div class="diag-aside reveal">
-   {sh(t["diag_chip"], t["diag_title"], ("Gratuit, sans engagement, en moins d'une minute. Vous recevez :" if L == "fr" else "Gratis, vrijblijvend, in minder dan een minuut. Je krijgt:"))}
-   <ul class="dg-get">{"".join(f'<li><span class="dg-i">{ico(ic)}</span><span><b>{e(a)}</b> {e(b)}</span></li>' for ic, a, b in ((("gauge", "Le niveau d'urgence", "de votre situation"), ("euro", "Le prix de départ", "avant tout déplacement"), ("shield", "Les bons gestes", "à faire en attendant")) if L == "fr" else (("gauge", "Het dringendheidsniveau", "van je situatie"), ("euro", "De startprijs", "voor we vertrekken"), ("shield", "De juiste reflexen", "in afwachting"))))}</ul>
-   <p class="dg-start" aria-hidden="true"><span>{"Commencez ici" if L == "fr" else "Begin hier"}</span><svg class="dg-arrow" viewBox="0 0 60 24"><path d="M2 12h50M42 3l10 9-10 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
-  </div>
-  <div class="diag reveal" data-d="2" data-diag='{e(json.dumps(data, ensure_ascii=False), quote=True)}'>
-   <div class="diag-head"><div><h3>{U["box"]}</h3></div><div class="diag-steps" aria-live="polite"><span data-steplabel>{U["step"].replace("{n}", "1")}</span><span class="diag-bar" aria-hidden="true"><i class="on"></i><i></i><i></i></span></div></div>
-   <div class="diag-body">
-    <div class="diag-panel" data-p="1"><p class="diag-q" tabindex="-1">{U["q1"]}</p><p class="diag-hint">{U["h1"]}</p><div class="diag-grid">{opts}</div></div>
-    <div class="diag-panel" data-p="2" hidden><p class="diag-q" tabindex="-1">{U["q2"]}</p><p class="diag-hint">{U["h2"]}</p><div class="d-list" data-sits></div>
-     <div class="diag-nav"><button type="button" class="d-back" data-back="1">{ico("chevl")}{U["back"]}</button></div></div>
-    <div class="diag-panel" data-p="3" hidden><p class="diag-q" tabindex="-1" style="margin-bottom:14px">{U["q3"]}</p><div data-result></div>
-     <div class="fields">
-      <div class="field"><label for="{uid}-w">{U["where"]}</label><input id="{uid}-w" name="where" type="text" autocomplete="address-level2" placeholder="{e(U["where_ph"])}" aria-describedby="{uid}-err"><p class="err" id="{uid}-err" role="alert">{U["err"]}</p></div>
-      <div class="field"><label for="{uid}-n">{U["name"]} <small>{U["opt"]}</small></label><input id="{uid}-n" name="name" type="text" autocomplete="given-name"></div>
-     </div>
-     <div class="res-actions"><button type="button" class="btn btn-wa btn-lg" data-send>{ico("wa")}<span>{U["send"]}</span></button><a class="btn btn-call btn-lg" href="tel:{PHONE_TEL}">{ico("phone")}<span>{U["call"]}</span></a></div>
-     <p class="diag-note">{U["note"]}</p><p class="diag-sent" role="status">{U["sent"]}</p>
-     <div class="diag-nav"><button type="button" class="d-back" data-back="2">{ico("chevl")}{U["back"]}</button></div></div>
-   </div>
-   <div class="diag-noscript"><p style="margin-bottom:12px">{U["noscript"]}</p>{btn_call(L, "btn-lg", PHONE_DISPLAY)}</div>
-  </div>
- </div>
-</section>'''
 
 PRICE_TX = {
  "fr": {"kick": "Tarifs transparents", "title": "Comment on fixe <em>votre prix</em>",
@@ -786,28 +404,6 @@ ENG_TX = {
         "r1": "Meegedeelde prijs = gefactureerde prijs", "r2": "Verrassing: € 0,00", "r_aria": "De meegedeelde prijs is de gefactureerde prijs: geen verrassingen"},
 }
 
-def prices_section(L, cls=""):
-    T = PRICE_TX[L]
-    facts = "".join(f'<li class="reveal" data-d="{i}"><span class="pf-ic pf-{ic}">{PF_ICONS[ic]}</span><div><h4>{e(a)}</h4><p>{e(b)}</p></div></li>'
-                    for i, (ic, a, b) in enumerate(T["factors"]))
-    E = ENG_TX[L]
-    eng = "".join(f'''<li style="--i:{i}"><span class="pe-ic" aria-hidden="true">{ico(ic)}</span><div><b>{e(t)}</b><small>{e(d)}</small></div></li>'''
-                  for i, (ic, t, d) in enumerate(E["items"]))
-    ring = E["ring"]
-    seal = (f'''<svg class="pe-seal" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="pe-ring" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>'''
-            f'''<circle cx="60" cy="60" r="57" fill="none" stroke="url(#pe-g)" stroke-width="2"/><linearGradient id="pe-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5488f7"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>'''
-            f'''<g class="pe-ringtxt"><text><textPath href="#pe-ring" startOffset="0" textLength="286" lengthAdjust="spacingAndGlyphs">{e(ring)}</textPath></text></g>'''
-            f'''<circle cx="60" cy="60" r="31" fill="#0c1620" stroke="rgba(255,255,255,.12)"/><path d="M60 42l14 5v10c0 9-6 16-14 19-8-3-14-10-14-19V47z" fill="none" stroke="#5488f7" stroke-width="3" stroke-linejoin="round"/><path d="M53.5 59.5l4.5 4.5 8.5-9" fill="none" stroke="#4ade80" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>''')
-    fr = L == "fr"
-    kick, title, lead = (("Le résultat", "Avant / <em>après</em>", "Un écoulement rétabli, des tuyaux propres, et un rapport pour votre assurance.") if fr else
-                         ("Het resultaat", "Voor / <em>na</em>", "Een vrije afvoer, propere leidingen en een verslag voor je verzekering."))
-    return f'''<section class="section {cls}" id="resultat"><div class="wrap pricing">
- <div class="pr-left">
-  {sh(kick, title, lead)}
-  {btn_call(L, "btn-lg", UI[L]["call_now"])}
- </div>
- {compare_html(L, ico, T["cta"], PHONE_TEL, PHONE_DISPLAY, T["or"])}
-</div></section>'''
 
 PERI_CP = {"Zaventem": "1930", "Vilvorde": "1800", "Dilbeek": "1700", "Drogenbos": "1620", "Kraainem": "1950",
            "Wezembeek-Oppem": "1970", "Machelen": "1830", "Grimbergen": "1850"}
@@ -816,26 +412,6 @@ PROV_CP = {"bxl": [(1000, 1299)], "bw": [(1300, 1499)], "vb": [(1500, 1999), (30
            "li": [(3500, 3999)], "lg": [(4000, 4999)], "na": [(5000, 5999)], "ha": [(6000, 6599), (7000, 7999)],
            "lu": [(6600, 6999)], "wv": [(8000, 8999)], "ov": [(9000, 9999)]}
 
-def zone_map(L):
-    """Carte des provinces belges (toute la Belgique), dessinée dans la page."""
-    from map_be import MAP_BE
-    fr = L == "fr"
-    paths = "".join(f'<path class="zm-bxl{" zm-home" if pid == "bxl" else ""}" d="{d}" data-z="{pid}" data-n="{e(nfr if fr else nnl)}" data-cp="{cp}" data-x="{x}" data-y="{y}" style="--i:{i}"/>'
-                    for i, (pid, nfr, nnl, cp, d, (x, y)) in enumerate(MAP_BE["prov"]))
-    from map_be import RIVERS, BXL
-    hx, hy = BXL
-    RLAB = {"Meuse": (372, 300), "Escaut": (226, 112)}
-    lbl = "Carte de la zone d'intervention : toute la Belgique, Bruxelles, Wallonie et Flandre" if fr else "Kaart van het werkgebied: heel België, Brussel, Vlaanderen en Wallonië"
-    return f'''<div class="zm-stage flat be"><svg class="zm-svg" viewBox="0 0 {MAP_BE["w"]} {MAP_BE["h"]}" role="img" aria-label="{e(lbl)}" preserveAspectRatio="xMidYMid meet">
-<defs><clipPath id="be-clip">{"".join(f'<path d="{d}"/>' for pid, a, b2, cp, d, c in MAP_BE["prov"])}</clipPath></defs>
-<g class="zm-shapes" aria-hidden="true">{paths}</g>
-<g class="zm-rivers" clip-path="url(#be-clip)" aria-hidden="true">{"".join(f'<path class="rv rv{k}" d="{d}"/><path class="rv-f rv{k}" d="{d}" style="animation-delay:-{i*0.7:.1f}s"/>' for i, (n, d, k) in enumerate(RIVERS))}</g>
-<g class="zm-rlab" aria-hidden="true"><text x="{RLAB["Meuse"][0]}" y="{RLAB["Meuse"][1]}">{"Meuse" if fr else "Maas"}</text><text x="{RLAB["Escaut"][0]}" y="{RLAB["Escaut"][1]}">{"Escaut" if fr else "Schelde"}</text></g>
-<g class="zm-cap" aria-hidden="true" transform="translate({BXL[0]} {BXL[1]})"><path class="zc-star" d="M0-9l2.6 5.6 6.1.7-4.5 4.2 1.2 6.1L0 4.6l-5.4 3 1.2-6.1-4.5-4.2 6.1-.7z"/><text class="zc-t" x="12" y="-8">{"Bruxelles-Capitale" if fr else "Brussel-Hoofdstad"}</text></g>
-<g class="zm-base" aria-hidden="true"><circle class="zb-r" cx="{hx}" cy="{hy}" r="8"/><circle class="zb-r r2" cx="{hx}" cy="{hy}" r="8"/><circle class="zb-d" cx="{hx}" cy="{hy}" r="5"/></g>
-<g class="zm-pipe" aria-hidden="true"><path class="zm-pipe-c" pathLength="100"/><path class="zm-pipe-w"/></g>
-<g class="zm-pin" aria-hidden="true" transform="translate({hx} {hy})"><ellipse class="zm-rip" rx="20" ry="7"/><ellipse class="zm-rip r2" rx="20" ry="7"/><g class="zm-drop"><g transform="scale(1.4)"><path d="M0 -2C-7 -11-10 -17-10 -22a10 10 0 0 1 20 0c0 5-3 11-10 20z"/><path class="zm-shine" d="M-4.5 -24a5 5 0 0 1 3-4"/></g></g><text class="zm-lbl" y="-56" text-anchor="middle"></text></g>
-</svg></div>'''
 
 # Carte réaliste : tuiles OpenStreetMap (pas de cookie), calées sur la Belgique au moment du build
 PROV_GEO = [  # id, nom FR, nom NL, chef-lieu (lat, lon)
@@ -970,9 +546,6 @@ def zones_section(L, cls="soft"):
  </div>
 </div></section>'''
 
-def faq_html(items):
-    return '<div class="faq">' + "".join(
-        f'<details class="reveal"><summary>{e(q)}{ico("plus")}</summary><p>{e(a)}</p></details>' for q, a in items) + '</div>'
 
 def faq_schema(items):
     return {"@context": "https://schema.org", "@type": "FAQPage",
@@ -1098,7 +671,6 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <script src="/assets/fx.js?v={VERSION}" defer></script>
 </body>
 </html>'''
-
 
 
 # ================================================================ STYLE « SOLARIS » ADAPTÉ À ABS

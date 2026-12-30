@@ -50,8 +50,13 @@ export async function onRequestGet({ env }) {
 
 /* ------------------------------------------------------------------ validation */
 const clean = (v, max) => String(v ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "").trim().slice(0, max);
-const telNorm = (v) => String(v || "").replace(/[\s.\-/()]/g, "");
-const telOk = (v) => /^(\+|00)[1-9][0-9]{7,14}$/.test(telNorm(v)) || /^0[1-9][0-9]{7,8}$/.test(telNorm(v));
+// Mêmes règles que src/assets/app.js : un GSM belge a toujours 10 chiffres.
+const telNorm = (v) => String(v || "").replace(/[\s.\-/()]/g, "").replace(/^(\+|00)320/, "$132");
+const telOk = (v) => {
+  let t = telNorm(v); const b = /^(?:\+|00)32(.*)$/.exec(t); if (b) t = "0" + b[1];
+  if (/^04[5-9]/.test(t)) return /^04[5-9][0-9]{7}$/.test(t);
+  return b ? /^0[1-9][0-9]{7}$/.test(t) : /^(\+|00)[1-9][0-9]{7,14}$/.test(t) || /^0[1-9][0-9]{7,8}$/.test(t);
+};
 const mailOk = (v) => !v || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 export function region(cp) {
   const n = parseInt(cp, 10);

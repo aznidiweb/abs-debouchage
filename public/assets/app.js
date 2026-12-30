@@ -356,15 +356,25 @@
     /* la balise et le consentement par défaut sont posés dans le <head> (build.py : gads_head) */
     if(!w.gtag){ w.dataLayer=w.dataLayer||[]; w.gtag=function(){w.dataLayer.push(arguments);}; }
     function grant(){ w.gtag("consent","update",{ad_storage:"granted",ad_user_data:"granted"}); w.gtag("set","ads_data_redaction",false); if(w.clarity) w.clarity("consentv2",{ad_Storage:"granted",analytics_Storage:"granted"}); }
-    function conv(label){ if(label&&w.gtag) w.gtag("event","conversion",{send_to:cfg.id+"/"+label}); }
+    /* 30/12 : une même action ne compte qu'une fois par visite (deux touchers sur le numéro = une conversion, pas deux).
+       Un clic n'est jamais un appel réel : les vrais appels sont mesurés à part par le numéro de renvoi Google. */
+    var sent={};
+    function conv(label){ if(!label||!w.gtag) return; var k="abs-conv-"+label;
+      try{ if(sent[label]||sessionStorage.getItem(k)) return; sessionStorage.setItem(k,"1"); }catch(e){ if(sent[label]) return; }
+      sent[label]=1; w.gtag("event","conversion",{send_to:cfg.id+"/"+label}); }
+    /* repères dans Clarity (sans donnée personnelle) : permet de filtrer les visites avec clic ou demande */
+    function mark(n){ if(w.clarity) try{ w.clarity("event",n); }catch(e){} }
+    w.addEventListener("abs:wa",function(){ conv(cfg.wa); mark("clic_whatsapp"); });
+    w.addEventListener("abs:step",function(ev){ mark("devis_etape_"+ev.detail); });
     d.addEventListener("click",function(ev){
       var a=ev.target.closest&&ev.target.closest("a[href]"); if(!a) return;
       var h=a.getAttribute("href")||"";
-      if(h.indexOf("tel:")===0) conv(cfg.call);
-      else if(h.indexOf("wa.me/")>-1||h.indexOf("whatsapp")>-1) conv(cfg.wa);
+      if(h.indexOf("tel:")===0){ conv(cfg.call); mark("clic_appel"); }
+      else if(h.indexOf("sms:")===0) mark("clic_sms");
+      else if(h.indexOf("wa.me/")>-1||h.indexOf("whatsapp")>-1){ conv(cfg.wa); mark("clic_whatsapp"); }
     },true);
     /* demande envoyée au serveur par le formulaire (une seule fois par demande) */
-    w.addEventListener("abs:lead",function(){ conv(cfg.form); });
+    w.addEventListener("abs:lead",function(){ conv(cfg.form); mark("demande_envoyee"); });
     function hide(){ bar.classList.remove("show"); setTimeout(function(){bar.hidden=true;},350); }
     if(st==="1"||st==="0") return;
     /* le bandeau arrive après un petit défilement : il ne cache jamais le titre ni le bouton d'appel */
@@ -534,8 +544,11 @@
 
     /* ---- validation ---- */
     var cpOk=function(v){ return /^[1-9][0-9]{3}$/.test(v); };
-    function telNorm(v){ return String(v||"").replace(/[\s.\-\/()]/g,""); }
-    var telOk=function(v){ var t=telNorm(v); return /^(\+|00)[1-9][0-9]{7,14}$/.test(t)||/^0[1-9][0-9]{7,8}$/.test(t); };
+    /* mêmes règles que functions/api/demande.js : un GSM belge a toujours 10 chiffres (un chiffre oublié = client injoignable) */
+    function telNorm(v){ return String(v||"").replace(/[\s.\-\/()]/g,"").replace(/^(\+|00)320/,"$132"); }
+    var telOk=function(v){ var t=telNorm(v), b=/^(?:\+|00)32(.*)$/.exec(t); if(b) t="0"+b[1];
+      if(/^04[5-9]/.test(t)) return /^04[5-9][0-9]{7}$/.test(t);
+      return b?/^0[1-9][0-9]{7}$/.test(t):(/^(\+|00)[1-9][0-9]{7,14}$/.test(t)||/^0[1-9][0-9]{7,8}$/.test(t)); };
     var mailOk=function(v){ return !v||/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
     function region(cp){ var n=parseInt(cp,10); if(!n) return "";
       if(n>=1000&&n<=1299) return "bxl"; if((n>=1300&&n<=1499)||(n>=4000&&n<=7999)) return "wal"; return "vl"; }
@@ -567,7 +580,7 @@
       if(n===T) recap();
       if(focus){ var h=p.querySelector(".rq-q"); if(h) h.focus({preventScroll:true});
         if(box.getBoundingClientRect().top<headerBottom()) box.scrollIntoView({behavior:reduceBig?"auto":"smooth",block:"start"}); }
-      if(typeof n==="number"){ st.step=n; save(); }
+      if(typeof n==="number"){ st.step=n; save(); if(focus) try{ w.dispatchEvent(new CustomEvent("abs:step",{detail:n})); }catch(e){} }
     }
     function next(){ if(!checks[cur]()){ firstInvalid(cur); return; } if(editing&&cur<T){ editing=false; go(T,true); return; } go(cur+1,true); }
     box.querySelectorAll("[data-next]").forEach(function(b){ b.addEventListener("click",next); });
@@ -670,7 +683,7 @@
       box.querySelector("[data-sendlbl]").textContent=ready?U.send:U.send_wa;
       box.querySelector("[data-submit]").classList.toggle("btn-wa",!ready);
       box.querySelector("[data-wanote]").hidden=ready;
-      var cb=box.querySelector("[data-callbox]"); if(cb) cb.hidden=ready;
+      var cb=box.querySelector("[data-callbox]"); if(cb){ cb.hidden=ready&&st.urgency!=="urgent"; var orl=cb.querySelector(".rq-or"); if(orl) orl.hidden=ready; }
       box.querySelector("[data-submit]").classList.toggle("rq-send-alt",!ready);
       var sm=box.querySelector("[data-smsline]"); if(sm){ sm.hidden=ready; smsRef(); }
     }
@@ -680,13 +693,13 @@
     /* ---- envoi ---- */
     function waText(){
       var W=U.wa, P=probs[st.problem], sit=(st.sit!=null&&P.sits[st.sit])?" ("+P.sits[st.sit][1]+")":"";
-      var L=[W.hello,"","• "+W.prob+" : "+P.label+sit,"• "+W.urg+" : "+urgLabel(),"• "+W.where+" : "+locLine()];
+      var L=(st.urgency==="urgent"?["🔴 URGENT"]:[]).concat([W.hello,"","• "+W.prob+" : "+P.label+sit,"• "+W.urg+" : "+urgLabel(),"• "+W.where+" : "+locLine()]);
       if(st.desc.trim()) L.push("• "+W.desc+" : "+st.desc.trim());
       L.push("• "+W.name+" : "+st.name.trim(),"• "+W.tel+" : "+st.tel.trim()); if(st.mail.trim()) L.push("• "+W.mail+" : "+st.mail.trim());
       if(photos.length) L.push("",W.photos);
       return L.join("\n");
     }
-    function openWa(){ var A=w.ABS_ADS; if(A&&A.id&&A.wa&&w.gtag) w.gtag("event","conversion",{send_to:A.id+"/"+A.wa});
+    function openWa(){ try{ w.dispatchEvent(new CustomEvent("abs:wa")); }catch(e){}
       /* même onglet : une fenêtre ouverte par window.open peut être bloquée sur mobile, et le visiteur ne voit alors rien se passer */
       var u="https://wa.me/"+D.num+"?text="+encodeURIComponent(waText()); setTimeout(function(){ location.href=u; },150); }
     function allValid(){ for(var n=1;n<=T;n++) if(!checks[n]()){ editing=false; go(n,true); firstInvalid(n); return false; } return true; }
@@ -726,7 +739,7 @@
     });
 
     /* ---- le serveur sait-il recevoir les demandes ? (sinon : WhatsApp, comme avant) ---- */
-    try{ fetch(D.api,{headers:{"Accept":"application/json"},cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ ready=!!(j&&j.ready); if(cur===6) recap(); },function(){}); }catch(e){}
+    try{ fetch(D.api,{headers:{"Accept":"application/json"},cache:"no-store"}).then(function(r){ return r.ok?r.json():null; }).then(function(j){ ready=!!(j&&j.ready); if(cur===T) recap(); },function(){}); }catch(e){}
 
     /* ---- reprise d'une demande en cours (même onglet) ---- */
     load();
