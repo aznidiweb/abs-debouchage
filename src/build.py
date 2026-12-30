@@ -1080,7 +1080,7 @@ def layout(L, page, title, desc, body, alt_page, schemas=(), current="", noindex
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{f'<link rel="preload" as="image" media="(min-width:1100px)" imagesrcset="{hero_ph_set((520, 760, 1040), 1.158)}" imagesizes="min(520px,38vw)" fetchpriority="high">' if page == "" else ""}
+<link rel="preload" href="/assets/fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>{f'<link rel="preload" as="image" media="(min-width:1100px)" type="image/avif" imagesrcset="{hero_set("evier-eau", HERO_W, "avif")}" imagesizes="min(520px,38vw)" fetchpriority="high">' if page == "" else ""}
 <link rel="stylesheet" href="/assets/styles.css?v={VERSION}">
 <script>document.documentElement.classList.add("js")</script>{gads_head()}
 {ld}
@@ -1319,15 +1319,15 @@ def urgent_card(L, sub=False):
   {('<button type="button" class="urgc-f urgc-g" data-urg><span class="urgc-dot" aria-hidden="true"></span><span>' + URG[L]["btn"] + '</span>' + ico("chevr") + '</button>') if sub else ('<p class="urgc-f"><span class="urgc-dot" aria-hidden="true"></span>' + e(line) + '</p>')}
  </div>'''
 
-HERO_PH = "https://images.unsplash.com/photo-1775359924006-557dba8c862b?auto=format&fit=crop"
-def hero_ph(w, h): return f"{HERO_PH}&crop=focalpoint&fp-x=.46&fp-y=.55&w={w}&h={h}&q=65"
-def hero_ph_set(sizes, r): return ", ".join(f"{hero_ph(w, round(w*r))} {w}w" for w in sizes)
+def hero_set(name, sizes, ext): return ", ".join(f"/assets/img/{name}-{w}.{ext} {w}w" for w in sizes)
+HERO_W, HERO_M = (520, 760, 895), (480, 720, 895)  # nouveau contenu = nouveau nom (cache 1 an)
 
 def hero_photo(L):
-    """30/12 (Rayane : « l'image qui fait IA, ça me gave, mets un truc simple ») : une vraie photo d'évier propre
-    (Franco Debartolo, Unsplash, décor), cadre droit, sans relief, sans carte logo. À remplacer par une photo d'ABS dès qu'il y en a une."""
-    alt = "Évier propre dans une cuisine claire" if L == "fr" else "Schone gootsteen in een lichte keuken"
-    return f'''<figure class="hs-ph"><picture><source media="(max-width:1099px)" srcset="{hero_ph_set((480, 720, 1040), .56)}" sizes="(max-width:560px) calc(100vw - 36px), 520px"><img src="{hero_ph(760, 880)}" srcset="{hero_ph_set((520, 760, 1040), 1.158)}" sizes="min(520px,38vw)" alt="{alt}" width="760" height="880" decoding="async"></picture></figure>'''
+    """30/12 (12h43) : image choisie et générée par Rayane, décor (eau qui s'écoule dans un évier). Cadre droit, sans relief.
+    À remplacer par une photo d'ABS dès qu'il y en a une."""
+    alt = "L'eau s'écoule librement dans un évier propre" if L == "fr" else "Het water loopt vlot weg in een schone gootsteen"
+    mq, ms, ds = 'media="(max-width:1099px)"', 'sizes="(max-width:560px) calc(100vw - 36px), 520px"', 'sizes="min(520px,38vw)"'
+    return f'''<figure class="hs-ph"><picture><source {mq} type="image/avif" srcset="{hero_set("evier-eau-large", HERO_M, "avif")}" {ms}><source {mq} type="image/webp" srcset="{hero_set("evier-eau-large", HERO_M, "webp")}" {ms}><source type="image/avif" srcset="{hero_set("evier-eau", HERO_W, "avif")}" {ds}><img src="/assets/img/evier-eau-760.webp" srcset="{hero_set("evier-eau", HERO_W, "webp")}" {ds} alt="{alt}" width="760" height="880" decoding="async"></picture></figure>'''
 
 def hero_quick(L):
     """Bas du héros (ordinateur/tablette) : accès direct au bon service, sans chercher."""
