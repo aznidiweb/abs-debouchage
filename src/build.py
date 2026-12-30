@@ -2078,7 +2078,7 @@ def page_legal(L):
                 ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
                 ("Activité", "Débouchage de canalisations et petits travaux de plomberie"),
                 ("Hébergement", "Cloudflare, Inc. (cloudflare.com)")]
-        extra = ["Photos d'illustration : Unsplash. Les textes et le logo appartiennent à ABS Débouchage ; toute reproduction demande notre accord.",
+        extra = ["Photos d'illustration : Unsplash et image générée par IA. Les textes et le logo appartiennent à ABS Débouchage ; toute reproduction demande notre accord.",
                  "Les informations du site sont données à titre indicatif ; le prix exact est annoncé avant chaque intervention."]
         desc = "Mentions légales d'ABS Débouchage : éditeur, siège, numéro d'entreprise, TVA, contact et hébergement du site."
         priv = f'Pour vos données personnelles, voir notre <a href="{url(L, u["privacy_slug"])}">politique de confidentialité</a>.'
@@ -2092,7 +2092,7 @@ def page_legal(L):
                 ("E-mail", f'<a href="mailto:{EMAIL}">{EMAIL}</a>'),
                 ("Activiteit", "Ontstopping van leidingen en kleine loodgieterswerken"),
                 ("Hosting", "Cloudflare, Inc. (cloudflare.com)")]
-        extra = ["Illustratiefoto's: Unsplash. De teksten en het logo zijn eigendom van ABS Débouchage; overname alleen met onze toestemming.",
+        extra = ["Illustratiefoto's: Unsplash en een met AI gemaakt beeld. De teksten en het logo zijn eigendom van ABS Débouchage; overname alleen met onze toestemming.",
                  "De informatie op de site is indicatief; de juiste prijs wordt vóór elke interventie meegedeeld."]
         desc = "Wettelijke vermeldingen van ABS Débouchage: uitgever, zetel, ondernemingsnummer, btw, contact en hosting van de site."
         priv = f'Voor je persoonsgegevens, zie ons <a href="{url(L, u["privacy_slug"])}">privacybeleid</a>.'
