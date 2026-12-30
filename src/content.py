@@ -79,7 +79,7 @@ SERVICES = [
   "fr": {
    "name": "Débouchage WC",
    "card": "Cuvette qui déborde ou se vide mal : on débouche sans abîmer la faïence.",
-   "title": "WC bouché ? Débouchage WC 7j/7 en Wallonie et à Bruxelles | ABS Débouchage",
+   "title": "WC bouché ? Débouchage WC 7j/7, Wallonie, Bruxelles | ABS",
    "desc": "WC ou toilette bouchée ? Départ dès votre appel, 7j/7 de 6h à 21h, à Charleroi, Namur, Mons, La Louvière et partout en Belgique. Déplacement 50 €, garantie 6 mois.",
    "h1": "WC bouché, toilette bouchée ? Débouchage 7j/7",
    "lead": "Un technicien part dès votre appel. Le prix vous est annoncé au téléphone avant le départ.",
@@ -139,7 +139,7 @@ SERVICES = [
   "fr": {
    "name": "Débouchage évier",
    "card": "Graisse et restes de repas : dégraissage complet du siphon et du tuyau.",
-   "title": "Évier bouché ? Débouchage évier 7j/7 en Wallonie et à Bruxelles | ABS Débouchage",
+   "title": "Évier bouché ? Débouchage 7j/7, Wallonie, Bruxelles | ABS",
    "desc": "Évier de cuisine bouché ? Débouchage et dégraissage, départ dès votre appel, 7j/7 à Charleroi, Namur, Mons et partout en Belgique. Déplacement 50 €, garantie 6 mois.",
    "h1": "Évier bouché ? Débouchage d'évier 7j/7",
    "lead": "Un technicien part dès votre appel. Le prix vous est annoncé au téléphone avant le départ.",
@@ -319,7 +319,7 @@ SERVICES = [
   "fr": {
    "name": "Vidange fosse septique",
    "card": "Fosse septique pleine, odeurs, débordement : vidange par camion.",
-   "title": "Vidange fosse septique 7j/7 en Wallonie – Fosse pleine ? | ABS Débouchage",
+   "title": "Vidange fosse septique 7j/7 en Wallonie | ABS Débouchage",
    "desc": "Fosse septique pleine ou qui déborde ? Vidange et curage par camion, 7j/7 à Charleroi, Namur, Mons et partout en Wallonie. Prix annoncé avant le départ.",
    "h1": "Fosse septique pleine ? Vidange et curage 7j/7",
    "lead": "Vidange par camion et curage des canalisations, en Wallonie, à Bruxelles et en Flandre. Le prix vous est annoncé au téléphone avant le départ.",

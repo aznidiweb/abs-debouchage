@@ -373,8 +373,11 @@
     function onS(){ if(w.scrollY>w.innerHeight*.6) show(); }
     /* téléphone : jamais au bout de 6 s, le bandeau recouvrait le bouton « Appeler maintenant » (vu dans Clarity le 25/12) */
     w.addEventListener("scroll",onS,{passive:true}); if(w.innerWidth>959) setTimeout(show,6000);
-    /* 30/12 : le bandeau ne se pose pas sur les avis (téléphone) */
-    var av=d.getElementById("avis"); if(av&&"IntersectionObserver" in w) new IntersectionObserver(function(es){ bar.classList.toggle("ck-wait",es[es.length-1].isIntersecting); },{rootMargin:"0px 0px -25% 0px"}).observe(av);
+    /* 30/12 (téléphone) : le bandeau s'efface tant qu'un bouton d'appel ou les avis se trouvent dessous */
+    var under=[].slice.call(d.querySelectorAll('main a[href^="tel:"], footer a[href^="tel:"], #avis')), tick=false;
+    function clear(){ tick=false; if(bar.hidden||w.innerWidth>959) return; var k=bar.getBoundingClientRect();
+      bar.classList.toggle("ck-wait",under.some(function(x){ var r=x.getBoundingClientRect(); return r.width>0&&r.top<k.bottom+8&&r.bottom>k.top-8; })); }
+    w.addEventListener("scroll",function(){ if(!tick){ tick=true; requestAnimationFrame(clear); } },{passive:true});
     bar.querySelectorAll("[data-ck]").forEach(function(btn){ btn.addEventListener("click",function(){
       var v=btn.getAttribute("data-ck"); try{localStorage.setItem(KEY,v);}catch(e){}
       if(v==="1") grant(); hide();
