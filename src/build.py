@@ -2324,7 +2324,7 @@ def page_guide(L, g):
         svc_link = f'<a class="more" href="{url(L, sv["slug"][L])}">{e(sv[L]["name"])}{ico("arrow")}</a>'
     others = " · ".join(f'<a href="{url(L, x["slug"][L])}">{e(x[L]["nav"])}</a>' for x in GUIDES if x is not g)
     slide = [(g["photo"], "Guide" if fr else "Gids", e(c["h1"]), c["lead"], c["nav"])]
-    body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["nav"], None)], h1=("Guide pratique" if fr else "Praktische gids"), cls="sv-hero", big_h1=True) + f"""
+    body = hero(L, slide, crumbs=[(u["home"], url(L)), (c["nav"], None)], h1=("Guide pratique" if fr else "Praktische gids"), cls="sv-hero", big_h1=True) + (price_grid(L) if g.get("grid") else "") + f"""
 <section class="section"><div class="wrap gd">
  <article class="gd-body">{"".join(out)}</article>
  <aside class="gd-side"><div class="box">
