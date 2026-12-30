@@ -520,8 +520,8 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
  section.hero.sv-hero .crumbs{margin-bottom:4px!important}
 }
 
-/* 30/12 : sur téléphone, le bandeau cookies s'efface quand il recouvrirait un bouton d'appel ou les avis */
-@media (max-width:959px){.ck-bar.ck-wait{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}
+/* 30/12 : le bandeau cookies s'efface quand il recouvrirait un bouton d'appel ou les avis */
+.ck-bar.ck-wait{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 
 /* 30/12 : avis sur une seule ligne, sans cartes */
 .rv3-g{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 40px}

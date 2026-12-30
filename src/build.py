@@ -2169,7 +2169,7 @@ def page_commune(L, c):
    <p class="lc-cp"><b>{"Codes postaux" if fr else "Postcodes"} :</b> {e(cps)}</p></div>
   <div class="box reveal" data-d="1"><h2><span class="ic">{ico("alert")}</span>{("Ce qu'on y rencontre souvent" if fr else "Wat we er vaak tegenkomen")}</h2><ul class="list">{habl}</ul></div>
  </div>
-</div></section>""" + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
+</div></section>""" + (price_grid(L) if any(x["price"] for x in SERVICES) else "") + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
 <section class="section-sm"><div class="wrap">
  <p class="sv-communes"><b>{"Communes voisines" if fr else "Buurgemeenten"} :</b> {near}.</p>
  <p class="sv-communes"><b>{"Guides pratiques" if fr else "Praktische gidsen"} :</b> {guide_links(L)}.</p>
@@ -2274,7 +2274,7 @@ def page_ville(L, v):
    <a class="btn btn-call btn-lg lp-call" href="tel:{PHONE_TEL}">{ico("phone")}<span>{u["call"]} · {PHONE_DISPLAY}</span></a></div>
   <div class="box reveal" data-d="1"><h2><span class="ic">{ico("euro")}</span>{("Comment ça se passe" if fr else "Hoe het werkt")}</h2><ul class="list lp-how">{how_li}</ul></div>
  </div>
-{ville_local(L, v)}</div></section>""" + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
+{ville_local(L, v)}</div></section>""" + (price_grid(L) if any(x["price"] for x in SERVICES) else "") + diagnostic(L) + gmb_section(L) + faq_section(L, faq, title=(f"Débouchage à {e(name)} : vos questions" if fr else f"Ontstopping in {e(name)}: je vragen")) + f"""
 <section class="section-sm"><div class="wrap">
  <p class="sv-communes"><b>{"Tous nos services" if L == "fr" else "Al onze diensten"} :</b> {service_links(L)}.</p>
  <p class="sv-communes"><b>{("Wallonie" if fr else "Wallonië") if v[2] == "wal" else ("Flandre" if fr else "Vlaanderen")} :</b> {ville_links(L, v[2], v)}.</p>
