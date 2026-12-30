@@ -2464,7 +2464,7 @@ def build():
     write("sitemap.xml", "\n".join(sm))
     llms = ["# ABS Débouchage", "",
             "> " + PRESENTATION["fr"], "",
-            "- Entreprise familiale : un père et son fils. Site en français et en néerlandais.",
+            "- Entreprise familiale : Saïd, le père, et Houssam, son fils. Site en français et en néerlandais.",
             f"- Téléphone : {PHONE_DISPLAY} (aussi sur WhatsApp)",
             "- Horaires : tous les jours, de 6h à 21h",
             *([f"- Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement) : " + " ; ".join(f"{n} {p} €" for n, p in sorted(PRICE_GRID["fr"], key=lambda x: x[1]))] if SHOW_PRICES else []),
