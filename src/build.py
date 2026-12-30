@@ -1326,7 +1326,7 @@ def hero_photo(L):
     """30/12 (Rayane : « l'image qui fait IA, ça me gave, mets un truc simple ») : une vraie photo d'évier propre
     (Franco Debartolo, Unsplash, décor), cadre droit, sans relief, sans carte logo. À remplacer par une photo d'ABS dès qu'il y en a une."""
     alt = "Évier propre dans une cuisine claire" if L == "fr" else "Schone gootsteen in een lichte keuken"
-    return f'''<figure class="hs-ph"><picture><source media="(max-width:1099px)" srcset="{hero_ph_set((480, 720, 1040), .56)}" sizes="(max-width:560px) calc(100vw - 36px), 520px"><img src="{hero_ph(760, 880)}" srcset="{hero_ph_set((520, 760, 1040), 1.158)}" sizes="min(520px,38vw)" alt="{alt}" width="760" height="880" decoding="async"></picture><a class="hp-rev" href="{GBP_MAPS_URL}" target="_blank" rel="noopener">{STAR}<span>{GBP_RATING} · {GBP_COUNT} {"avis Google" if L=="fr" else "Google-reviews"}</span></a></figure>'''
+    return f'''<figure class="hs-ph"><picture><source media="(max-width:1099px)" srcset="{hero_ph_set((480, 720, 1040), .56)}" sizes="(max-width:560px) calc(100vw - 36px), 520px"><img src="{hero_ph(760, 880)}" srcset="{hero_ph_set((520, 760, 1040), 1.158)}" sizes="min(520px,38vw)" alt="{alt}" width="760" height="880" decoding="async"></picture></figure>'''
 
 def hero_quick(L):
     """Bas du héros (ordinateur/tablette) : accès direct au bon service, sans chercher."""

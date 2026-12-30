@@ -518,7 +518,6 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 @media (min-width:1100px){
  .hs .hp-copy{max-width:600px;position:relative;z-index:2}
  .hs .hs-ph{position:absolute;z-index:1;right:max(36px,calc((100vw - 1240px)/2 + 36px));top:50%;width:min(520px,38vw);aspect-ratio:760/880;max-height:calc(100% - 150px);transform:translateY(calc(-50% + 34px))}
- .hero.hv-v3.hs .hp-rev{position:absolute;top:auto;bottom:20px;right:20px;left:auto}
 }
 @media (max-width:1099px){
  .hs .hs-ph{order:2;width:calc(100% - 36px);max-width:520px;margin:0 auto 34px;aspect-ratio:1/.56;border-radius:20px}
@@ -534,3 +533,6 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
  .hero .slide-txt h1,.hero .slide-txt .t{font-size:27px!important;line-height:1.1!important}
  section.hero.sv-hero .crumbs{margin-bottom:4px!important}
 }
+
+/* 30/12 : sur téléphone, le bandeau cookies s'efface pendant qu'on lit les avis */
+@media (max-width:959px){.ck-bar.ck-wait{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}

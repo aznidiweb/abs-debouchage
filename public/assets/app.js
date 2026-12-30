@@ -373,6 +373,8 @@
     function onS(){ if(w.scrollY>w.innerHeight*.6) show(); }
     /* téléphone : jamais au bout de 6 s, le bandeau recouvrait le bouton « Appeler maintenant » (vu dans Clarity le 25/12) */
     w.addEventListener("scroll",onS,{passive:true}); if(w.innerWidth>959) setTimeout(show,6000);
+    /* 30/12 : le bandeau ne se pose pas sur les avis (téléphone) */
+    var av=d.getElementById("avis"); if(av&&"IntersectionObserver" in w) new IntersectionObserver(function(es){ bar.classList.toggle("ck-wait",es[es.length-1].isIntersecting); },{rootMargin:"0px 0px -25% 0px"}).observe(av);
     bar.querySelectorAll("[data-ck]").forEach(function(btn){ btn.addEventListener("click",function(){
       var v=btn.getAttribute("data-ck"); try{localStorage.setItem(KEY,v);}catch(e){}
       if(v==="1") grant(); hide();
