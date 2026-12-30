@@ -513,11 +513,12 @@ def footer(L):
 
 # ---------------------------------------------------------------- héros diaporama
 def hero_trust(L):
-    # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, déplacement 50 €, garantie 6 mois, Bancontact/cash)
+    # 15/12/2026 : chiffres confirmés par Rayane (départ dès l'appel, garantie 6 mois, Bancontact/cash)
+    # 30/12/2026 : déplacement offert quand l'intervention est faite (Rayane, 14h59)
     # 23/12/2026 : promesse confirmée par Rayane : si ce n'est pas débouché, le client ne paie rien, même pas le déplacement
     promise = "Pas débouché ? Vous ne payez rien." if L == "fr" else "Niet ontstopt? Je betaalt niets."
-    items = (("Départ dès votre appel", "Déplacement 50 €", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
-             else ("Vertrek meteen na je oproep", "Verplaatsing € 50", "6 maanden garantie", "Bancontact of cash"))
+    items = (("Départ dès votre appel", "Déplacement offert", "Garantie 6 mois", "Bancontact ou cash") if L == "fr"
+             else ("Vertrek meteen na je oproep", "Verplaatsing gratis", "6 maanden garantie", "Bancontact of cash"))
     # 29/12/2026 : plus de prix « dès » ici (go de Rayane) ; les prix restent dans le tableau plus bas
     return (f'<p class="hero-promise">{ico("check")}<b>{e(promise)}</b></p>'
             + '<ul class="hero-trust">' + "".join(f'<li>{ico("check")}{e(t)}</li>' for t in items) + '</ul>')
@@ -1711,8 +1712,8 @@ def faq_html(items):
 # FAQ de l'accueil : les questions qu'on pose vraiment au téléphone, rangées par thème
 # phrase de prix des questions fréquentes (accueil et villes), vide si les prix sont masqués
 _MINP = min((x["price"] for x in SERVICES if x["price"]), default=None)
-FAQ_FROM = {"fr": f"À partir de {_MINP} €, TVA 6 % comprise, plus 50 € de déplacement. " if _MINP else "",
-            "nl": f"Vanaf {_MINP} €, btw 6 % inbegrepen, plus 50 € verplaatsing. " if _MINP else ""}
+FAQ_FROM = {"fr": f"À partir de {_MINP} €, TVA 6 % comprise, déplacement offert. " if _MINP else "",
+            "nl": f"Vanaf {_MINP} €, btw 6 % inbegrepen, gratis verplaatsing. " if _MINP else ""}
 HOME_FAQ = {
  "fr": [
   ("Prix et délai", [
@@ -1843,8 +1844,8 @@ def plomberie_strip(L):
  <span class="pl-go" aria-hidden="true">{ico("arrow")}</span>
 </a>'''
 
-# Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement). À faire valider par ABS.
-TRAVEL_FEE = 50
+# Prix indicatifs « à partir de » (TVA 6 % comprise, déplacement offert). À faire valider par ABS.
+TRAVEL_FEE = 50  # 30/12/2026 : offert quand l'intervention est faite ; dû seulement si le client refuse le prix une fois le technicien sur place
 PRICE_GRID = {
  "fr": [("Débouchage à la pompe", 197), ("Débouchage au furet électrique", 239),
         ("Débouchage au nettoyeur haute pression", 281), ("Débouchage à haute pression (égout, colonne)", 371),
@@ -1854,15 +1855,15 @@ PRICE_GRID = {
         ("Leidingreiniging, 6 maanden garantie", 292), ("Camera-inspectie", 159)],
 }
 PRICE_NOTE = {
- "fr": f"Prix indicatifs, TVA 6 % comprise (habitation de plus de 10 ans), hors déplacement ({TRAVEL_FEE} €). Le prix exact dépend de la situation, de l'accès et de l'heure : il vous est annoncé au téléphone avant l'intervention, et c'est ce prix qui figure sur la facture.",
- "nl": f"Richtprijzen, btw 6 % inbegrepen (woning ouder dan 10 jaar), exclusief verplaatsing ({TRAVEL_FEE} €). De exacte prijs hangt af van de situatie, de toegang en het uur: je krijgt hem telefonisch vóór de interventie, en die prijs staat op de factuur.",
+ "fr": f"Prix indicatifs, TVA 6 % comprise (habitation de plus de 10 ans), déplacement offert quand l'intervention est faite. Si le technicien est venu et que vous refusez le prix, seul le déplacement de {TRAVEL_FEE} € est dû. Le prix exact dépend de la situation, de l'accès et de l'heure : il vous est annoncé au téléphone avant l'intervention, et c'est ce prix qui figure sur la facture.",
+ "nl": f"Richtprijzen, btw 6 % inbegrepen (woning ouder dan 10 jaar), gratis verplaatsing als de interventie wordt uitgevoerd. Is de technieker ter plaatse en weiger je de prijs, dan betaal je alleen de verplaatsing van {TRAVEL_FEE} €. De exacte prijs hangt af van de situatie, de toegang en het uur: je krijgt hem telefonisch vóór de interventie, en die prijs staat op de factuur.",
 }
 
 def price_grid(L, cls="", hl=None):
     fr = L == "fr"
     frm = "dès" if fr else "vanaf"
     rows = "".join(('<li class="hl">' if hl == v else '<li>') + f'<span>{e(n)}</span><b><small>{frm}</small> {v} €</b></li>' for n, v in sorted(PRICE_GRID[L], key=lambda x: x[1]))
-    rows += f'<li class="tr"><span>{"Déplacement" if fr else "Verplaatsing"}</span><b>{TRAVEL_FEE} €</b></li>'
+    rows += f'<li class="tr"><span>{"Déplacement" if fr else "Verplaatsing"}</span><b>{"offert" if fr else "gratis"}</b></li>'
     title = "Nos prix <em>à partir de</em>" if fr else "Onze prijzen <em>vanaf</em>"
     lead = ("Tarif d'un débouchage de WC, d'évier, de canalisation ou d'égout. Le prix exact vous est donné au téléphone." if fr
             else "Tarief voor het ontstoppen van een wc, gootsteen, leiding of riool. De exacte prijs krijg je aan de telefoon.")
@@ -1943,12 +1944,12 @@ def quick_answer(L, s):
     if fr:
         zone = "en Wallonie, à Bruxelles et en Flandre" if c.get("lead") and "Charleroi" in c["intro"] else "en Wallonie (Charleroi, Namur, Mons, La Louvière, Tournai, Wavre, Nivelles…), à Bruxelles et en Flandre"
         t = (f"{BRAND} intervient pour : {n[0].lower() + n[1:]}, {zone}, tous les jours de 6h à 21h, week-end compris. "
-             + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, hors déplacement ({TRAVEL_FEE} €). " if s["price"] else "Le prix dépend de la situation. ")
+             + (f"Prix indicatif : à partir de {s['price']} € TVA comprise, déplacement offert. " if s["price"] else "Le prix dépend de la situation. ")
              + f"Appelez le {PHONE_DISPLAY} ou envoyez une photo sur WhatsApp : on vous donne le prix et l'heure d'arrivée avant le départ du technicien, et on vient au plus vite.")
         h = "En bref"
     else:
         t = (f"{BRAND} komt voor: {n[0].lower() + n[1:]}, in Brussel, Vlaanderen (Antwerpen, Gent, Brugge, Leuven, Mechelen, Hasselt, Kortrijk…) en Wallonië, elke dag van 6 tot 21 uur, ook in het weekend. "
-             + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, exclusief verplaatsing ({TRAVEL_FEE} €). " if s["price"] else "De prijs hangt af van de situatie. ")
+             + (f"Richtprijs: vanaf {s['price']} € btw inbegrepen, gratis verplaatsing. " if s["price"] else "De prijs hangt af van de situatie. ")
              + f"Bel {PHONE_DISPLAY} of stuur een foto via WhatsApp: je krijgt de prijs en het aankomstuur voor de technieker vertrekt, en we komen zo snel mogelijk.")
         h = "In het kort"
     upd = "Page mise à jour en décembre 2026." if fr else "Pagina bijgewerkt in december 2026."
@@ -2108,6 +2109,7 @@ def page_legal(L):
 # ---------------------------------------------------------------- pages locales et guides
 import unicodedata
 from local_data import LOCAL, HABITAT, GUIDES
+if not SHOW_PRICES: GUIDES = [g for g in GUIDES if not g.get("grid")]  # la page des prix n'existe que si les prix sont affichés
 
 def slugify(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
@@ -2341,7 +2343,7 @@ def page_guide(L, g):
 </div></section>""" + band(L)
     crumbs = [(u["home"], abs_url(L)), (c["nav"], abs_url(L, g["slug"][L]))]
     art = {"@context": "https://schema.org", "@type": "Article", "headline": c["h1"], "description": c["desc"], "inLanguage": "fr-BE" if fr else "nl-BE",
-           "mainEntityOfPage": abs_url(L, g["slug"][L]), "image": photo_url(g["photo"], 1200), "datePublished": "2026-11-17",
+           "mainEntityOfPage": abs_url(L, g["slug"][L]), "image": photo_url(g["photo"], 1200), "datePublished": g.get("date", "2026-11-17"),
            "author": {"@id": SITE_URL + "/#business"}, "publisher": {"@id": SITE_URL + "/#business"}}
     return layout(L, g["slug"][L], c["title"], c["desc"], body, g["slug"][other], [business_schema(L), art, crumbs_schema(crumbs)])
 
@@ -2378,21 +2380,7 @@ def page_404():
 # Vide quand le site est servi à la racine d'un domaine (absdebouchage.be).
 BASE = os.environ.get("BASE_PATH", "").rstrip("/")
 
-# 25/12/2026 : offre « déplacement offert si on débouche », PRÊTE MAIS PAS CONFIRMÉE par ABS (Houssam).
-# Mettre True seulement après son accord : ABS renonce alors vraiment aux 50 € sur la facture, sans augmenter le prix du débouchage
-# (un service annoncé gratuit ne peut pas être caché dans le prix). Activer pour un essai : OFFRE_DEPLACEMENT=1 python3 src/build.py
-OFFRE_DEPLACEMENT = os.environ.get("OFFRE_DEPLACEMENT") == "1" or False
-OFFRE_TEXTES = [
-    ("Déplacement 50 €, garantie 6 mois", "Déplacement offert si on débouche, garantie 6 mois"),
-    ("Le déplacement est de 50 €.", "Le déplacement est offert si on débouche. Si le technicien est venu et que vous refusez le prix, seul le déplacement de 50 € est dû."),
-    ("Déplacement 50 €", "Déplacement offert si on débouche"),
-    ("Verplaatsing € 50", "Verplaatsing gratis bij ontstopping"),
-]
-
 def write(rel, content):
-    if OFFRE_DEPLACEMENT and isinstance(content, str):
-        for x, y in OFFRE_TEXTES:
-            content = content.replace(x, y)
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if BASE and rel.endswith((".html", ".webmanifest")):
@@ -2484,8 +2472,8 @@ def build():
             "- Entreprise familiale : Saïd, le père, et Houssam, son fils. Site en français et en néerlandais.",
             f"- Téléphone : {PHONE_DISPLAY} (aussi sur WhatsApp)",
             "- Horaires : tous les jours, de 6h à 21h",
-            *([f"- Prix indicatifs « à partir de » (TVA 6 % comprise, hors déplacement) : " + " ; ".join(f"{n} {p} €" for n, p in sorted(PRICE_GRID["fr"], key=lambda x: x[1]))] if SHOW_PRICES else []),
-            f"- Déplacement : {TRAVEL_FEE} €. Garantie 6 mois. Paiement par Bancontact ou cash. Pas débouché, pas payé.",
+            *([f"- Prix indicatifs « à partir de » (TVA 6 % comprise, déplacement offert) : " + " ; ".join(f"{n} {p} €" for n, p in sorted(PRICE_GRID["fr"], key=lambda x: x[1]))] if SHOW_PRICES else []),
+            f"- Déplacement offert quand l'intervention est faite ({TRAVEL_FEE} € seulement si le client refuse le prix une fois le technicien sur place). Garantie 6 mois. Paiement par Bancontact ou cash. Pas débouché, pas payé.",
             "- Zone : toute la Belgique (Bruxelles, Wallonie, Flandre), base à Bruxelles",
             "- Méthodes : furet électrique, hydrocurage haute pression, inspection caméra HD avec rapport vidéo ; pas de produits chimiques corrosifs.", "",
             "## Services (FR)"] + [f"- [{s['fr']['name']}]({abs_url('fr', s['slug']['fr'])}): {s['fr']['card']}" for s in SERVICES] + ["",

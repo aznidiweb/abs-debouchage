@@ -36,7 +36,7 @@ SHOW_PRICES=0 python3 src/build.py            # construit sans aucun prix
 - Ne rien inventer : ni prix, ni avis, ni chiffre, ni photo de chantier. Une photo de banque d'images n'est jamais présentée comme un travail d'ABS.
 - Horaires : 7j/7, de 6h à 21h, jamais « 24h/24 ».
 - Aucun délai chiffré, matériel, agrément ou assurance ajouté sans vérifier les notes privées du projet.
-- Déplacement 50 €, garantie 6 mois, Bancontact ou cash.
+- Déplacement offert quand l'intervention est faite (50 € seulement si le client refuse le prix une fois le technicien sur place), garantie 6 mois, Bancontact ou cash.
 - Prix à deux endroits, à changer ensemble : `price` dans `SERVICES` (`src/content.py`) et `PRICE_GRID` (`src/build.py`).
 - Tout changement FR doit être fait aussi en NL.
 

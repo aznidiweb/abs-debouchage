@@ -539,3 +539,6 @@ section.hero.sv-hero::after{background:linear-gradient(90deg,rgba(255,255,255,.9
 /* 30/12/2026 : promesse sous le tableau des prix */
 .pg-free{display:flex;gap:10px;align-items:flex-start;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:#eaf2fe;border:1px solid #c9dcfa;font-weight:700;font-size:15.5px;line-height:1.4;color:#0a111a}
 .pg-free svg{flex:none;width:20px;height:20px;margin-top:1px;color:#1156c7}
+/* 30/12 : liens du pied de page à la ligne sur petit écran ; texte d'introduction un peu plus serré à 360 px */
+.footer.fc .fc-links{flex-wrap:wrap;gap:4px 18px!important}
+@media (min-width:341px) and (max-width:375px){.hero.sv-hero .hp-lead,.hero.sv-hero .slide-txt p{font-size:16.5px!important;line-height:1.45!important}}
