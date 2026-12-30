@@ -2016,7 +2016,9 @@ def page_about(L):
         f'<section class="section"><div class="wrap"><div class="blocks">{blocks}</div></div></section>' + \
         steps_section(L) + band(L)
     crumbs = [(u["home"], abs_url(L)), (u["nav_about"], abs_url(L, u["about_slug"]))]
-    return layout(L, u["about_slug"], a["title"], a["desc"], body, UI[other]["about_slug"], [business_schema(L), crumbs_schema(crumbs)], current="about")
+    return layout(L, u["about_slug"], a["title"], a["desc"], body, UI[other]["about_slug"], [business_schema(L), crumbs_schema(crumbs),
+               {"@context": "https://schema.org", "@type": "AboutPage", "url": abs_url(L, u["about_slug"]), "name": u["nav_about"], "inLanguage": f"{L}-BE",
+                "mainEntity": {"@type": "Organization", "@id": SITE_URL + "/#business", "name": BRAND, "legalName": LEGAL_NAME}}], current="about")
 
 def page_contact(L):
     u = UI[L]; other = u["other"]
