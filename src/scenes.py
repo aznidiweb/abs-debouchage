@@ -36,7 +36,7 @@ STEPS = {
     "C": (("Grille ouverte, crochet dans le siphon", "Rooster open, haak in de sifon"),
           ("Cheveux et savon retirés", "Haren en zeep verwijderd"),
           ("L'eau s'écoule à nouveau", "Het water loopt weer weg")),
-    "D": (("Hydrocureuse haute pression", "Hogedrukreiniger"),
+    "D": (("Nettoyeur haute pression", "Hogedrukreiniger"),
           ("Racines coupées, dépôts décollés", "Wortels weggesneden, afzetting los"),
           ("Égout propre : ça s'écoule", "Riool proper: het loopt weer")),
     "E": (("Images en direct sur l'écran", "Live beelden op het scherm"),

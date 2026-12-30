@@ -420,7 +420,7 @@ TX = {
   "hq": ("Zone d'intervention", "Toute la Belgique", "7j/7, 6h–21h"),
   "stats": [("6h–21h", "7 jours sur 7"), ("Gratuit", "Devis sur demande"), ("10 + 1", "Provinces + Bruxelles")],
   "cards_chip": "Nos interventions", "cards_title": "Tous les bouchons, <em>toutes les canalisations.</em>",
-  "cards_lead": "Choisissez votre problème : on a le bon matériel pour chacun.",
+  "cards_lead": "ABS Débouchage est une société de débouchage belge. Choisissez votre problème : on a le bon matériel pour chacun.",
   "card_eta": "Intervention rapide", "all": "Voir tous les services",
   "steps_chip": "Comment ça se passe", "steps_title": "Comment se passe <em>une intervention.</em>",
   "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le devis express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
@@ -443,7 +443,7 @@ TX = {
   "hq": ("Werkgebied", "Heel België", "7/7, 6–21 uur"),
   "stats": [("6–21 uur", "7 dagen op 7"), ("Gratis", "Offerte op aanvraag"), ("10 + 1", "Provincies + Brussel")],
   "cards_chip": "Onze interventies", "cards_title": "Alle verstoppingen, <em>alle leidingen.</em>",
-  "cards_lead": "Kies je probleem: we hebben voor elk het juiste materiaal.",
+  "cards_lead": "ABS Débouchage is een Belgisch ontstoppingsbedrijf. Kies je probleem: we hebben voor elk het juiste materiaal.",
   "card_eta": "Snelle interventie", "all": "Alle diensten",
   "steps_chip": "Hoe het werkt", "steps_title": "Zo verloopt <em>een interventie.</em>",
   "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle offerte, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
@@ -1143,7 +1143,7 @@ TX = {
   "hq": ("Zone d'intervention", "Toute la Belgique", "7j/7, 6h–21h"),
   "stats": [("6h–21h", "7 jours sur 7"), ("Gratuit", "Devis sur demande"), ("10 + 1", "Provinces + Bruxelles")],
   "cards_chip": "Nos interventions", "cards_title": "Tous les bouchons, <em>toutes les canalisations.</em>",
-  "cards_lead": "Choisissez votre problème : on a le bon matériel pour chacun.",
+  "cards_lead": "ABS Débouchage est une société de débouchage belge. Choisissez votre problème : on a le bon matériel pour chacun.",
   "card_eta": "Intervention rapide", "all": "Voir tous les services",
   "steps_chip": "Comment ça se passe", "steps_title": "Comment se passe <em>une intervention.</em>",
   "steps": [("phone", "Vous nous contactez", "Par téléphone ou via le devis express, 7j/7."), ("euro", "Prix annoncé", "On vous donne le prix avant de partir. Vous décidez."),
@@ -1166,7 +1166,7 @@ TX = {
   "hq": ("Werkgebied", "Heel België", "7/7, 6–21 uur"),
   "stats": [("6–21 uur", "7 dagen op 7"), ("Gratis", "Offerte op aanvraag"), ("10 + 1", "Provincies + Brussel")],
   "cards_chip": "Onze interventies", "cards_title": "Alle verstoppingen, <em>alle leidingen.</em>",
-  "cards_lead": "Kies je probleem: we hebben voor elk het juiste materiaal.",
+  "cards_lead": "ABS Débouchage is een Belgisch ontstoppingsbedrijf. Kies je probleem: we hebben voor elk het juiste materiaal.",
   "card_eta": "Snelle interventie", "all": "Alle diensten",
   "steps_chip": "Hoe het werkt", "steps_title": "Zo verloopt <em>een interventie.</em>",
   "steps": [("phone", "Je neemt contact op", "Telefonisch of via de snelle offerte, 7/7."), ("euro", "Prijs vooraf", "Je krijgt de prijs voor we vertrekken. Jij beslist."),
@@ -1864,10 +1864,13 @@ def price_grid(L, cls="", hl=None):
     rows = "".join(('<li class="hl">' if hl == v else '<li>') + f'<span>{e(n)}</span><b><small>{frm}</small> {v} €</b></li>' for n, v in sorted(PRICE_GRID[L], key=lambda x: x[1]))
     rows += f'<li class="tr"><span>{"Déplacement" if fr else "Verplaatsing"}</span><b>{TRAVEL_FEE} €</b></li>'
     title = "Nos prix <em>à partir de</em>" if fr else "Onze prijzen <em>vanaf</em>"
-    lead = "Pour vous faire une idée avant d'appeler." if fr else "Om je een idee te geven voor je belt."
+    lead = ("Tarif d'un débouchage de WC, d'évier, de canalisation ou d'égout. Le prix exact vous est donné au téléphone." if fr
+            else "Tarief voor het ontstoppen van een wc, gootsteen, leiding of riool. De exacte prijs krijg je aan de telefoon.")
+    # promesse confirmée par Rayane le 23/12/2026, déplacement compris
+    free = "Pas débouché ? Vous ne payez rien, même pas le déplacement." if fr else "Niet ontstopt? Je betaalt niets, ook de verplaatsing niet."
     sid = "tarifs" if fr else "prijzen"
     return (f'<section class="section {cls}" id="{sid}"><div class="wrap pg-wrap">\n {sh("Tarifs" if fr else "Prijzen", title, lead)}\n'
-            f' <div class="pg reveal"><ul class="pg-list">{rows}</ul><p class="pg-note">{e(PRICE_NOTE[L])}</p>\n'
+            f' <div class="pg reveal"><ul class="pg-list">{rows}</ul><p class="pg-free">{ico("check")}<span>{free}</span></p><p class="pg-note">{e(PRICE_NOTE[L])}</p>\n'
             f' {btn_call(L, "btn-lg", UI[L]["call_now"])}</div>\n</div></section>')
 
 def faq_with_price(L, faq, price):

@@ -429,7 +429,7 @@
     if(!("IntersectionObserver" in w)) return;
     var sel="main .sh p, main .sh .chip, main .cta-row, main .btn-lg:not(.cta-row .btn), main .zsearch, main .faq details, main .band p, .hp-lead, .hp-checks, .urg-btn, .hlabel";
     var els=[].slice.call(d.querySelectorAll(sel));
-    els.forEach(function(el){ if(!el.closest(".tw-on")) el.classList.add("rise"); });
+    els.forEach(function(el){ if(!el.closest(".tw-on")&&!el.matches(".btn-call")) el.classList.add("rise"); });
     var rio=new IntersectionObserver(function(en){en.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add("risen"); rio.unobserve(x.target);} });},{rootMargin:"0px 0px -8% 0px"});
     els.forEach(function(el,i){ var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0; el.style.setProperty("--rd",(Math.min(sib,6)*70)+"ms"); });
     /* héros : les éléments arrivent après le titre */
